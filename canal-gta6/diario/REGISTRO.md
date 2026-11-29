@@ -27,3 +27,5 @@
 | 2026-11-27 | s11-black-friday | ¿GTA 6 REBAJADO en Black Friday? 🏷️ #Shorts | Vie 27/11 · 21:00 |
 | 2026-11-28 | e12-que-hacer-ademas-historia | QUÉ HACER en GTA 6 además de la HISTORIA: actividades para el finde | Sáb 28/11 · 12:00 |
 | 2026-11-28 | s12-giro-sin-spoilers | Rockstar REZÓ para que no se filtrara ESTE giro 🤫 (sin spoilers) #Shorts | Sáb 28/11 · 20:00 |
+| 2026-11-29 | e13-trofeos-platino | TROFEOS de GTA 6: cuánto cuesta el PLATINO y el trofeo MÁS DIFÍCIL | Dom 29/11 · 12:00 |
+| 2026-11-29 | s13-record-directos | GTA 6 rompió el RÉCORD de directos 📺 #Shorts | Dom 29/11 · 20:00 |

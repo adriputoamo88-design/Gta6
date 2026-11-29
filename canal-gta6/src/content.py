@@ -332,4 +332,5 @@ PRON = [
  ("Miami Heat", "Miámi Jit"),
  ("Black Friday", "Black Fráidei"), ("Microsoft Store", "Máicrosoft Estor"),
  ("Rob Nelson", "Rob Nélson"), ("VGC", "uve ge ce"), ("Rockstar North", "Rócstar Norz"),
+ ("Valorant", "Válorant"),
 ]
