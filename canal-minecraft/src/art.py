@@ -323,6 +323,23 @@ def tex(name):
         a = _specks(_noise(rng, (14, 34, 42), 6), rng, [(30, 120, 130), (60, 200, 210), (10, 24, 30)], 26)
     elif name == "oxidized_copper":
         a = _specks(_noise(rng, (82, 162, 132), 8), rng, [(110, 190, 160), (60, 130, 104), (96, 176, 146)], 30)
+    elif name == "scaffolding":
+        a = np.zeros((16, 16, 3), np.int64) + np.array((86, 70, 38))
+        for k in range(16):
+            a[k, k] = (190, 160, 80); a[k, 15 - k] = (190, 160, 80)
+        a[:2, :] = (214, 184, 92); a[14:, :] = (176, 146, 70); a[:, :2] = (214, 184, 92); a[:, 14:] = (176, 146, 70)
+    elif name in ("barrel_side", "composter_side"):
+        a = _noise(rng, (142, 102, 60), 7)
+        for x in range(0, 16, 4): a[:, x] = (104, 74, 42)
+        if name == "barrel_side":
+            for y in (2, 3, 12, 13): a[y, :] = (72, 64, 56)
+    elif name == "barrel_top":
+        a = _noise(rng, (152, 112, 66), 6)
+        a[0, :] = a[15, :] = a[:, 0] = a[:, 15] = (72, 64, 56)
+        a[6:10, 6:10] = (96, 68, 40)
+    elif name == "composter_top":
+        a = _specks(_noise(rng, (110, 80, 52), 10), rng, [(80, 120, 50), (90, 64, 40)], 30)
+        a[:2, :] = a[14:, :] = (142, 102, 60); a[:, :2] = a[:, 14:] = (142, 102, 60)
     elif name == "sand": a = _specks(_noise(rng, (222, 210, 160), 8), rng, [(204, 190, 140), (236, 226, 182)], 30)
     elif name == "crystal":
         a = _noise(rng, (110, 220, 255), 14)
@@ -508,8 +525,8 @@ SPRITE_MAPS = {
     "disc": (["...kkkkk...", ".kkddddkk..", ".kdddddddk.", "kddddddwddk", "kddkrrkdwdk", "kddrkkrdddk", "kddkrrkdddk", "kdddddddddk",
               ".kdddddddk.", "..kkdddkk..", "....kkk...."],
              dict(k=(10, 10, 12), d=(40, 40, 48), w=(110, 110, 120), r=(80, 220, 240))),
-    "compass": ([".kkkkkk.", "kssssssk", "ksgwrgsk", "ksgrwgsk", "ksgwrgsk", "ksgggg sk".replace(" ", ""), "kssssssk", ".kkkkkk."],
-                dict(k=(30, 30, 36), s=(190, 190, 196), g=(80, 80, 90), w=(240, 240, 240), r=(220, 40, 40))),
+    "compass": (["..kkkk..", ".kssssk.", "ksgggrsk", "ksggrgsk", "ksgwggsk", "kswgggsk", ".kssssk.", "..kkkk.."],
+                dict(k=(30, 30, 36), s=(190, 190, 196), g=(60, 60, 70), w=(240, 240, 240), r=(220, 40, 40))),
     "book": (["kkkkkkkkk", "kppppppwk", "kpyyypppk", "kpppppppk", "kppyyyppk", "kpppppppk", "kpppppppk", "kddddddwk", "kkkkkkkkk"],
              dict(k=(30, 10, 40), p=(130, 60, 200), y=(255, 214, 64), d=(90, 30, 150), w=(240, 240, 240))),
     "bed": (["..........", "wwwwrrrrrr", "wwwwrrrrrr", "kkkkkkkkkk", "p........p", "p........p"],
