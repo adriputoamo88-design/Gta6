@@ -34,12 +34,13 @@ Marca con `[x]` lo publicado y pon el número del vídeo.
 - [x] 026 · Cómo domesticar animales: lobo, gato, caballo, loro y zorro (Short, 29/11/2026)
 - [x] 027 · Portal al Nether sin pico de diamante (Short, 30/11/2026)
 - [x] 028 · 5 bloques que casi nadie usa (Short, 30/11/2026)
+- [x] 029 · Templo del desierto: cómo sacar el tesoro sin explotar (Short, 01/12/2026)
+- [x] 030 · 5 mitos de Minecraft: ¿verdad o mentira? (Short, 01/12/2026)
 
 ## Próximos (en orden de prioridad)
 ### Guías con muchas búsquedas
 - [ ] Granja de cultivos automática con aldeanos (comprobar bien cómo se recogen los cultivos en Java y en Bedrock antes de hacerla)
 
-- [ ] Cómo encontrar un templo del desierto y no caer en la trampa de dinamita
 - [ ] Cómo conseguir un tridente (ahogados) y sus encantamientos
 - [ ] Incursiones: cómo ganarlas y qué premios dan
 - [ ] Cómo encontrar un monumento oceánico y qué hay dentro
@@ -55,7 +56,6 @@ Marca con `[x]` lo publicado y pon el número del vídeo.
 - [ ] Cómo conseguir manzanas de oro (normales y encantadas)
 
 ### Curiosidades (buenas para el segundo vídeo del día)
-- [ ] Mitos de Minecraft: ¿verdad o mentira?
 - [ ] Los mobs más raros de encontrar
 - [ ] Los mobs más peligrosos, del menos al más letal
 - [ ] Java vs Bedrock: todas las diferencias que importan
