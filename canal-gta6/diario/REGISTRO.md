@@ -29,3 +29,5 @@
 | 2026-11-28 | s12-giro-sin-spoilers | Rockstar REZÓ para que no se filtrara ESTE giro 🤫 (sin spoilers) #Shorts | Sáb 28/11 · 20:00 |
 | 2026-11-29 | e13-trofeos-platino | TROFEOS de GTA 6: cuánto cuesta el PLATINO y el trofeo MÁS DIFÍCIL | Dom 29/11 · 12:00 |
 | 2026-11-29 | s13-record-directos | GTA 6 rompió el RÉCORD de directos 📺 #Shorts | Dom 29/11 · 20:00 |
+| 2026-11-30 | e14-noticias-que-te-perdiste | 8 NOTICIAS de GTA 6 que quizá te PERDISTE (resumen de sus primeras semanas) | Lun 30/11 · 18:00 |
+| 2026-11-30 | s14-pistola-silenciador | PISTOLA con SILENCIADOR GRATIS al principio de GTA 6 🔫 #Shorts | Lun 30/11 · 21:00 |

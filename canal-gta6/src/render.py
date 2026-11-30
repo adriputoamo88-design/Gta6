@@ -105,7 +105,7 @@ def build_scene(sc, th, dur, vid):
     elif t == "tip":
         num = text_img(f"#{sc['n']}", ANTON, 330, fill=acc, glow=acc, glow_r=24)
         items.append(Item(num, 200, 500 - num.height // 2, 0.0, "pop", 0.45))
-        items.append(Item(text_img("CONSEJO", MB, 44, fill=acc2), 760, 290, 0.15, "fade"))
+        items.append(Item(text_img(sc.get("label", "CONSEJO"), MB, 44, fill=acc2), 760, 290, 0.15, "fade"))
         h = text_img(wrap(sc["h"].upper(), ANTON, 120, 950), ANTON, 120, max_w=1000, spacing=-0.05)
         items.append(Item(h, 760, 350, 0.25, "left"))
         items.append(Item(text_img(wrap(sc["s"], MX, 46, 980), MX, 46, fill=(230, 230, 240), max_w=1000), 765, 380 + h.height, 0.6, "up"))
