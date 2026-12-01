@@ -619,6 +619,8 @@ SPRITE_MAPS = {
               dict(g=(90, 150, 50), y=(200, 220, 120))),
     "honeycomb": (["..kkkk..", ".kyyyyk.", "kyyoyyyk", "kyoyyoyk", "kyyyoyyk", ".kyyyyk.", "..kkkk.."],
                   dict(k=(120, 70, 10), y=(250, 190, 40), o=(220, 140, 20))),
+    "trident": (["c..c..c", "c..c..c", "cc.c.cc", ".ccccc.", "...c...", "...s...", "...s...", "...s...", "...s...", "...c..."],
+                dict(c=(80, 190, 176), s=(60, 110, 120))),
     "hourglass": (["kkkkkkkkk", "kwwwwwwwk", ".kyyyyyk.", "..kyyyk..", "...kyk...", "...kyk...", "..kgygk..", ".kggyggk.", "kgyyyyygk", "kwwwwwwwk", "kkkkkkkkk"],
                   dict(k=(40, 26, 12), w=(150, 108, 60), y=(240, 200, 90), g=(200, 230, 255))),
     "map": (["kkkkkkkkkk", "kppppppppk", "kpggpbbppk", "kpgggpbbpk", "kppgpppbpk", "kpbbppggpk", "kppbbpgppk", "kppppppppk", "kkkkkkkkkk"],

@@ -37,6 +37,8 @@ Vídeo vertical de 1080x1920 que dura menos de 60 s. El diseño respeta las zona
 | 028 | 30/11 19:00 | 5 BLOQUES que casi nadie usa (y son muy útiles) 🧱 | 35 s |
 | 029 | 01/12 14:00 | TEMPLO DEL DESIERTO: cómo sacar el tesoro sin EXPLOTAR 💥 | 39 s |
 | 030 | 01/12 19:00 | 5 MITOS de Minecraft: ¿VERDAD o MENTIRA? 🤔 | 34 s |
+| 031 | 02/12 14:00 | Cómo conseguir un TRIDENTE en Minecraft (y sus encantamientos) 🔱 | 39 s |
+| 032 | 02/12 19:00 | 5 formas de proteger tu casa de los CREEPERS 💣 | 29 s |
 
 - `shorts/NNN-....mp4`: el Short listo para subir.
 - `shorts/metadatos/NNN-....txt`: título (con #shorts), descripción, etiquetas y hora de publicación.
