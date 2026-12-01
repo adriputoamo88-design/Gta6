@@ -17,5 +17,5 @@ ARCHIVOS:
   short: shorts/031-conseguir-tridente.mp4
   portada: shorts/portadas/031-conseguir-tridente.jpg
   subtítulos: shorts/subtitulos/031-conseguir-tridente.srt
-DURACIÓN: 39 s
+DURACIÓN: 46 s
 CONFIGURACIÓN: Idioma: Español · No es contenido para niños · Contenido alterado o sintético: SÍ (voz generada por IA)

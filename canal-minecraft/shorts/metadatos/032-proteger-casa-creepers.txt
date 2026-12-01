@@ -17,5 +17,5 @@ ARCHIVOS:
   short: shorts/032-proteger-casa-creepers.mp4
   portada: shorts/portadas/032-proteger-casa-creepers.jpg
   subtítulos: shorts/subtitulos/032-proteger-casa-creepers.srt
-DURACIÓN: 29 s
+DURACIÓN: 36 s
 CONFIGURACIÓN: Idioma: Español · No es contenido para niños · Contenido alterado o sintético: SÍ (voz generada por IA)

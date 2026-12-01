@@ -55,6 +55,33 @@ def speak(say, out, voice=VOICE, speed=SPEED):
     return a
 
 
+# Cadena de "estudio" para la voz (ffmpeg): quita graves sucios, da cuerpo y presencia,
+# suaviza las eses, comprime como en una locución profesional y añade una sala muy sutil.
+VOICE_FX = ("highpass=f=70,equalizer=f=190:t=q:w=1.0:g=1.8,equalizer=f=3200:t=q:w=1.4:g=2.2,"
+            "equalizer=f=7500:t=q:w=1.0:g=-1.5,deesser=i=0.35,"
+            "acompressor=threshold=0.09:ratio=3:attack=8:release=160:makeup=1.6,"
+            "aecho=0.92:0.6:24|39:0.07|0.04")
+
+_PAUSE = {".": 0.30, "?": 0.34, "!": 0.32, ":": 0.20, ";": 0.18}
+
+
+def speak_natural(say, out, voice=VOICE, speed=SPEED):
+    """Genera la voz frase a frase y une las frases con pausas naturales (suena menos robótico que todo seguido)."""
+    parts = [p.strip() for p in re.split(r"(?<=[.!?:;])\s+", say.strip()) if p.strip()]
+    if len(parts) <= 1:
+        return speak(say, out, voice, speed)
+    chunks = []
+    for k, p in enumerate(parts):
+        a = speak(p, f"{out}-{k}", voice, speed)
+        fade = int(0.012 * SR)
+        if len(a) > 2 * fade:
+            a = a.copy(); a[:fade] *= np.linspace(0, 1, fade); a[-fade:] *= np.linspace(1, 0, fade)
+        chunks.append(a)
+        if k < len(parts) - 1:
+            chunks.append(np.zeros(int(_PAUSE.get(p[-1], 0.22) * SR), np.float32))
+    return np.concatenate(chunks).astype(np.float32)
+
+
 # ================================================================ música chiptune original
 NOTE = {"C": 0, "C#": 1, "D": 2, "D#": 3, "E": 4, "F": 5, "F#": 6, "G": 7, "G#": 8, "A": 9, "A#": 10, "B": 11}
 

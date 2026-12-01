@@ -192,8 +192,27 @@ def _ore(base_arr, rng, c_dark, c_mid, c_light, clusters=5):
     return arr
 
 
+def _crack(a, stage, seed=5):
+    """Grietas propias (10 etapas) dibujadas sobre una textura 16x16."""
+    rng = random.Random(seed); pts = []
+    for _ in range(5):
+        x, y = 8, 8
+        for _ in range(9):
+            x = max(0, min(15, x + rng.choice((-1, 0, 1)))); y = max(0, min(15, y + rng.choice((-1, 0, 1, 1))))
+            pts.append((x, y))
+    rng.shuffle(pts) if False else None
+    n = int(len(pts) * stage / 9)
+    for (x, y) in pts[:n]:
+        a[y, x] = (a[y, x] * 0.25).astype(a.dtype)
+    return a
+
+
 @lru_cache(None)
 def tex(name):
+    if "#c" in name:
+        base, st = name.split("#c")
+        a = np.array(tex(base)).astype(np.int64)
+        return Image.fromarray(np.clip(_crack(a, int(st)), 0, 255).astype(np.uint8), "RGB")
     rng = np.random.default_rng(abs(hash(name)) % (2 ** 31) if False else sum(map(ord, name)) * 7919)
     stone = _specks(_noise(rng, (122, 122, 124), 9), rng, [(98, 98, 100), (140, 140, 142), (108, 108, 110)], 22)
     deep = _noise(rng, (72, 72, 80), 7)
@@ -346,6 +365,15 @@ def tex(name):
     elif name == "terracotta_blue":
         a = _noise(rng, (60, 70, 120), 5)
         a[3:13, 3:13] = (90, 110, 170); a[5:11, 5:11] = (230, 220, 190); a[7:9, 7:9] = (60, 70, 120)
+    elif name in ("crate_side", "crate_top"):
+        a = _noise(rng, (196, 44, 40), 6)
+        if name == "crate_side":
+            a[6:10, :] = (236, 236, 230); a[7:9, 2:14:3] = (40, 40, 40)
+        else:
+            a[5:11, 5:11] = (236, 236, 230); a[7:9, 7:9] = (40, 40, 40)
+        a[0, :] = a[15, :] = (120, 20, 20)
+    elif name == "fence":
+        a = _noise(rng, (176, 140, 88), 8)
     elif name == "sand": a = _specks(_noise(rng, (222, 210, 160), 8), rng, [(204, 190, 140), (236, 226, 182)], 30)
     elif name == "crystal":
         a = _noise(rng, (110, 220, 255), 14)

@@ -15,6 +15,7 @@ import art
 from art import (THEMES, GOLD, WHITE, INK, text_img, wrap, add_glow, bevel_box, label_box, gui_panel, slot, sprite,
                  cube, tile, SILK, MB, MX, MR)
 import audio
+import anim
 from render import Item, clamp, ease, back, reveal_times, hero_dyn, badge, srt_time, lerp_col
 from content import SHORTS, CHANNEL, HANDLE
 
@@ -23,8 +24,10 @@ BUILD = os.path.join(ROOT, "build"); OUT = os.path.join(ROOT, "shorts"); SUBS = 
 COV = os.path.join(OUT, "portadas")
 W, H = 1080, 1920
 FPS = 30
-PAD_BEFORE, PAD_AFTER = 0.08, 0.22
-SPEED = 1.12
+PAD_BEFORE, PAD_AFTER = 0.08, 0.25
+SCENE_Y = 430        # dónde empieza la capa de la escena animada
+SCENE_H = 880
+SPEED = 1.04
 PANEL = (50, 250, 1030, 1110)
 CX = 520            # centro horizontal del contenido (un poco a la izquierda por los botones de la app)
 CAP_Y = 1270
@@ -44,7 +47,9 @@ def build_scene(sc, th, dur):
         items += [Item(st, PANEL[0] + 5, PANEL[1] + 5, 0.0, "fade"), Item(st, PANEL[0] + 5, PANEL[3] - 31, 0.0, "fade")]
     if t == "title":
         if sc.get("badge"): items.append(Item(badge(sc["badge"], acc), CX, 300, 0.0, "pop", center=True))
+        dyn.append(anim.rays_dyn(CX, 640, 380, acc))
         dyn.append(hero_dyn(sc["hero"], 430, CX, 640, 0.0, glow=acc, glint=glint))
+        dyn.append(anim.sparkle_dyn(CX, 640, 260, 0.3))
         for fs in (120, 104, 92, 80):
             big = text_img(wrap(sc["h"], SILK, fs, 900), SILK, fs, fill=WHITE, max_w=940, align="center", glow=(0, 0, 0), glow_r=14)
             if big.height <= 300: break
@@ -61,7 +66,9 @@ def build_scene(sc, th, dur):
         y = 290
         if sc.get("badge"):
             b = badge(sc["badge"], acc); items.append(Item(b, CX, y, 0.0, "pop", center=True)); y += b.height + 10
+        dyn.append(anim.rays_dyn(CX, y + 210, 300, sc.get("glowcol", acc), 0.05))
         dyn.append(hero_dyn(sc["hero"], 360, CX, y + 210, 0.05, glow=sc.get("glowcol", acc) if sc.get("glow", True) else None, glint=glint))
+        dyn.append(anim.sparkle_dyn(CX, y + 210, 220, 0.4))
         y += 440
         h = text_img(wrap(sc["h"], SILK, 76, 900), SILK, 76, fill=WHITE, max_w=920, align="center")
         items.append(Item(h, CX, y, 0.2, "drop", 0.55, center=True, sfx="place")); y += h.height + 16
@@ -70,7 +77,9 @@ def build_scene(sc, th, dur):
     elif t == "tip":
         num = text_img(sc["n"], SILK, 250, fill=acc, glow=acc, glow_r=20, max_w=420)
         items.append(Item(num, 300 - num.width // 2, 470 - num.height // 2, 0.0, "pop", 0.45, sfx="ding"))
-        if sc.get("hero"): dyn.append(hero_dyn(sc["hero"], 300, 760, 470, 0.15, glint=glint))
+        if sc.get("hero"):
+            dyn.append(anim.rays_dyn(760, 470, 260, acc, 0.15))
+            dyn.append(hero_dyn(sc["hero"], 300, 760, 470, 0.15, glint=glint))
         y = 700
         if sc.get("badge"):
             b = badge(sc["badge"], acc2); items.append(Item(b, CX, y, 0.1, "pop", center=True)); y += b.height + 14
@@ -79,6 +88,7 @@ def build_scene(sc, th, dur):
         if sc.get("s"):
             items.append(Item(text_img(wrap(sc["s"], MX, 40, 880), MX, 40, fill=acc2, max_w=900, align="center"), CX, y, 0.5, "up", center=True))
     elif t == "stat":
+        dyn.append(anim.rays_dyn(CX, 470, 280, acc))
         dyn.append(hero_dyn(sc["hero"], 300, CX, 470, 0.0, glow=acc, glint=glint))
         big = text_img(sc["big"], SILK, 190, fill=acc, glow=acc, glow_r=18, max_w=900)
         items.append(Item(big, CX, 650, 0.2, "pop", 0.5, center=True, sfx="ding"))
@@ -140,6 +150,19 @@ def build_scene(sc, th, dur):
             tx = int(min(max(60, x + S // 2 - tb.width // 2), 1000 - tb.width)); fr.paste(tb, (tx, y0 - 30 - tb.height), tb)
             ds = descs[cur]; fr.paste(ds, (CX - ds.width // 2, y0 + S + 50), ds)
         dyn.append(dhot); sfx += [(tt + 0.1, "click") for tt in times]
+    elif t == "scene":
+        y = 285
+        if sc.get("badge"):
+            b = badge(sc["badge"], acc); items.append(Item(b, CX, y, 0.0, "pop", center=True)); y += b.height + 8
+        h = text_img(wrap(sc["h"], SILK, 72, 900), SILK, 72, fill=WHITE, max_w=920, align="center", glow=(0, 0, 0), glow_r=10)
+        items.append(Item(h, CX, y, 0.1, "drop", 0.5, center=True, sfx="place")); y += h.height + 6
+        if sc.get("s"):
+            items.append(Item(text_img(wrap(sc["s"], MX, 40, 880), MX, 40, fill=acc2, max_w=900, align="center", glow=(0, 0, 0), glow_r=8), CX, y, 0.4, "up", center=True))
+        S = anim.make(sc, th, dur, W, SCENE_H)
+        def dscene(fr, lt, S=S):
+            fr.alpha_composite(S.frame(lt), (0, SCENE_Y))
+        dscene.bg = True
+        dyn.append(dscene); sfx += S.sfx
     elif t == "ylevel":
         dyn += ylevel(sc, th, dur, items, sfx)
     elif t == "branch":
@@ -239,7 +262,7 @@ def render(v):
     for p in (os.path.join(BUILD, "tts-short", slug), OUT, SUBS, COV): os.makedirs(p, exist_ok=True)
     segs = []; t = 0.15; voice = [np.zeros(int(0.15 * audio.SR), np.float32)]
     for i, sc in enumerate(v["scenes"]):
-        a = audio.speak(sc["say"], os.path.join(BUILD, "tts-short", slug, f"{i:02}"), speed=SPEED)
+        a = audio.speak_natural(sc["say"], os.path.join(BUILD, "tts-short", slug, f"{i:02}"), speed=SPEED)
         last = i == len(v["scenes"]) - 1
         d = PAD_BEFORE + len(a) / audio.SR + PAD_AFTER + (1.2 if last else 0)
         segs.append((t, d, PAD_BEFORE, len(a) / audio.SR))
@@ -269,6 +292,8 @@ def render(v):
     json.dump(dict(duration=total), open(os.path.join(BUILD, f"short-{slug}-meta.json"), "w"))
     bg = art.Background(v["theme"], seed=zlib.crc32(slug.encode()) % 1000, w=W, h=H)
     panel = gui_panel(PANEL[2] - PANEL[0], PANEL[3] - PANEL[1], th["panel"], 182)
+    topshade = Image.new("RGBA", (W, H), (0, 0, 0, 0)); tsd = ImageDraw.Draw(topshade)
+    for yy in range(160, 620): tsd.line([(0, yy), (W, yy)], fill=(0, 0, 0, int(120 * max(0, 1 - abs(yy - 360) / 260))))
     wm = Image.new("RGBA", (520, 70), (0, 0, 0, 0)); wm.alpha_composite(cube("grass_top", "grass_side", 54), (0, 6))
     wm.alpha_composite(text_img(CHANNEL, SILK, 30, fill=WHITE), (64, 18))
     follow = bevel_box(620, 120, fill=(214, 32, 40), b=9); fd = ImageDraw.Draw(follow)
@@ -276,7 +301,7 @@ def render(v):
     out = os.path.join(OUT, f"{slug}.mp4")
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
            "-i", vwav, "-i", mwav, "-i", fwav, "-filter_complex",
-           "[1:a]aresample=48000,asplit=2[v][sc];[2:a]aresample=48000,volume=0.55[m];[3:a]aresample=48000,volume=0.9[fx];"
+           "[1:a]aresample=48000," + audio.VOICE_FX + ",asplit=2[v][sc];[2:a]aresample=48000,volume=0.55[m];[3:a]aresample=48000,volume=0.9[fx];"
            "[m][sc]sidechaincompress=threshold=0.02:ratio=9:attack=15:release=300[md];"
            "[v][md][fx]amix=inputs=3:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]",
            "-map", "0:v", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p",
@@ -296,9 +321,13 @@ def render(v):
             if si > 0: built[si - 1] = None
         items, dyn, _ = built[si]; lt = tt - segs[si][0]; sc = v["scenes"][si]
         fr = bg.frame(tt).convert("RGBA")
-        if sc["t"] != "title": fr.alpha_composite(panel, PANEL[:2])
+        if sc["t"] not in ("title", "scene"): fr.alpha_composite(panel, PANEL[:2])
+        if sc["t"] == "scene": fr.alpha_composite(topshade)
+        for f in dyn:
+            if getattr(f, "bg", False): f(fr, lt)
         for it in items: it.draw(fr, lt)
-        for f in dyn: f(fr, lt)
+        for f in dyn:
+            if not getattr(f, "bg", False): f(fr, lt)
         last_content = fr.copy()
         if si > 0 and tiles is not None and lt < 0.55:
             for (c, r, im, dl) in tiles:
