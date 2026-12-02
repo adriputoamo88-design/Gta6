@@ -1,0 +1,20 @@
+{
+  "CasaCaja": "Primera persona: caminas hacia una casa caja de tablones; la barra de objetos solo tiene ese bloque.",
+  "MismoError": "La cámara sube y aparecen más casas caja iguales alrededor; Brote se encoge de hombros.",
+  "PlanoUnMaterial": "Primera persona pegada a la fachada plana, recorriéndola; cruz roja sobre la pared.",
+  "SeisPasos": "Primera persona: golpeas la casa caja, salta por los aires bloque a bloque y la barra se llena de materiales.",
+  "OlvidaCuadrado": "Paso 1, vista cenital: se marca un cuadrado de lana blanca en el suelo, se tacha y desaparece.",
+  "PlantaEnU": "Vista aérea: se traza con lana cian el rectángulo de 21 × 15 (con cotas) y las dos alas en U.",
+  "Cimientos": "Paso 2: en primera persona colocas los cimientos de piedra; corte a vista lateral con la cota +1.",
+  "MezclaMateriales": "Paso 3, primera persona: con roble oscuro colocas el primer pilar y con tablones claros la primera pared.",
+  "PilaresParedes": "Tercera persona: crecen los pilares cada 4 bloques (con cota) y se rellenan las paredes claras; Brote construye.",
+  "Profundidad": "Paso 4: travelling lento a lo largo de la fachada en U.",
+  "VentanasVoladizo": "Ventanas de dos de alto, contraventanas que se abren y segundo piso que sobresale un bloque (cota +1).",
+  "TejadoPlano": "Paso 5: aparece un tejado plano, se tacha y se derrumba.",
+  "TejadoPendiente": "Se construye el tejado de pizarra en pendiente, capa a capa, y las dos buhardillas.",
+  "Detalles": "Paso 6: plano general de la mansión; Brote saluda.",
+  "DetallesLista": "Cuatro cortes: balcón, chimenea con humo, faroles en la entrada y camino con setos.",
+  "Secreto": "Dron que se aleja hasta ver la mansión entera; Brote levanta el pulgar.",
+  "NochePelicula": "Atardecer y noche: se encienden las ventanas una a una; primer plano de Brote con farol pidiendo silencio.",
+  "ParteDos": "Plano nocturno con «PARTE 2» y fundido a negro."
+}
