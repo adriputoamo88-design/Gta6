@@ -51,101 +51,105 @@ solo votan compradores, está cerca del
 cuatro coma ocho sobre cinco.
 
 14
-00:00:28,627 --> 00:00:30,878
-Tres. Las estimaciones hablan de más de
+00:00:28,627 --> 00:00:30,702
+Tres. Según las cifras oficiales de
 
 15
-00:00:30,878 --> 00:00:33,071
-mil ochocientos millones de dólares el
+00:00:30,702 --> 00:00:32,776
+Take-Two, vendió treinta y dos coma
 
 16
-00:00:33,071 --> 00:00:35,091
-primer día. Rockstar aún no ha dado
+00:00:32,776 --> 00:00:34,851
+cinco millones de unidades antes de
 
 17
-00:00:35,091 --> 00:00:36,073
-cifras oficiales.
+00:00:34,851 --> 00:00:37,044
+salir, y tres mil setecientos noventa
 
 18
-00:00:36,773 --> 00:00:38,822
-Cuatro. El lanzamiento reunió a casi
+00:00:37,044 --> 00:00:39,059
+millones de dólares el primer día.
 
 19
-00:00:38,822 --> 00:00:40,644
-ocho millones de personas viendo
+00:00:39,759 --> 00:00:41,809
+Cuatro. El lanzamiento reunió a casi
 
 20
-00:00:40,644 --> 00:00:42,295
-directos a la vez, un récord.
+00:00:41,809 --> 00:00:43,631
+ocho millones de personas viendo
 
 21
-00:00:42,995 --> 00:00:44,788
-Cinco. Llegó el primer parche, que
+00:00:43,631 --> 00:00:45,282
+directos a la vez, un récord.
 
 22
-00:00:44,788 --> 00:00:46,792
-arregla cierres, el autoguardado y las
+00:00:45,982 --> 00:00:47,775
+Cinco. Llegó el primer parche, que
 
 23
-00:00:46,792 --> 00:00:48,691
-llamadas que bloqueaban la historia.
+00:00:47,775 --> 00:00:49,779
+arregla cierres, el autoguardado y las
 
 24
-00:00:49,391 --> 00:00:51,602
-Seis. Hay sesenta y un trucos, incluido
+00:00:49,779 --> 00:00:51,678
+llamadas que bloqueaban la historia.
 
 25
-00:00:51,602 --> 00:00:53,812
-uno de dinero, pero solo se desbloquean
+00:00:52,378 --> 00:00:54,588
+Seis. Hay sesenta y un trucos, incluido
 
 26
-00:00:53,812 --> 00:00:55,172
-al terminar la historia.
+00:00:54,588 --> 00:00:56,799
+uno de dinero, pero solo se desbloquean
 
 27
-00:00:55,872 --> 00:00:58,170
-Siete. Los ports no oficiales para PC se
+00:00:56,799 --> 00:00:58,159
+al terminar la historia.
 
 28
-00:00:58,170 --> 00:01:00,123
-han cerrado tras las peticiones de
+00:00:58,859 --> 00:01:01,157
+Siete. Los ports no oficiales para PC se
 
 29
-00:01:00,123 --> 00:01:02,018
-Take-Two. Sigue sin haber versión
+00:01:01,157 --> 00:01:03,109
+han cerrado tras las peticiones de
 
 30
-00:01:02,018 --> 00:01:03,339
-oficial para ordenador.
+00:01:03,109 --> 00:01:05,005
+Take-Two. Sigue sin haber versión
 
 31
-00:01:04,039 --> 00:01:06,141
-Y ocho. El álbum oficial de la banda
+00:01:05,005 --> 00:01:06,326
+oficial para ordenador.
 
 32
-00:01:06,141 --> 00:01:08,302
-sonora sumó veintitrés temas extra en
+00:01:07,026 --> 00:01:09,128
+Y ocho. El álbum oficial de la banda
 
 33
-00:01:08,302 --> 00:01:09,820
-las plataformas de música.
+00:01:09,128 --> 00:01:11,289
+sonora sumó veintitrés temas extra en
 
 34
-00:01:10,520 --> 00:01:12,804
-Si te ha servido, suscríbete y activa la
+00:01:11,289 --> 00:01:12,807
+las plataformas de música.
 
 35
-00:01:12,804 --> 00:01:14,917
-campanita: esta semana subimos guías,
+00:01:13,507 --> 00:01:15,791
+Si te ha servido, suscríbete y activa la
 
 36
-00:01:14,917 --> 00:01:17,201
-trucos verificados y todo lo que vayamos
+00:01:15,791 --> 00:01:17,903
+campanita: esta semana subimos guías,
 
 37
-00:01:17,201 --> 00:01:18,571
-descubriendo en Leonida.
+00:01:17,903 --> 00:01:20,187
+trucos verificados y todo lo que vayamos
 
 38
-00:01:18,571 --> 00:01:20,398
+00:01:20,187 --> 00:01:21,557
+descubriendo en Leonida.
+
+39
+00:01:21,557 --> 00:01:23,384
 Nos vemos en el siguiente vídeo.

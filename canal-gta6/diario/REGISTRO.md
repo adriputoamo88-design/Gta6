@@ -31,3 +31,7 @@
 | 2026-11-29 | s13-record-directos | GTA 6 rompió el RÉCORD de directos 📺 #Shorts | Dom 29/11 · 20:00 |
 | 2026-11-30 | e14-noticias-que-te-perdiste | 8 NOTICIAS de GTA 6 que quizá te PERDISTE (resumen de sus primeras semanas) | Lun 30/11 · 18:00 |
 | 2026-11-30 | s14-pistola-silenciador | PISTOLA con SILENCIADOR GRATIS al principio de GTA 6 🔫 #Shorts | Lun 30/11 · 21:00 |
+| 2026-12-01 | — | (sin episodio: el aviso de producción llegó con retraso) | — |
+| 2026-12-02 | e15-ventas-oficiales | OFICIAL: GTA 6 vendió 32,5 MILLONES antes de salir y 3.790 MILLONES el primer día | Mié 02/12 · 18:00 |
+| 2026-12-02 | s15-banda-sonora-justice | La BANDA SONORA de GTA 6 la ha hecho JUSTICE 🎧 #Shorts | Mié 02/12 · 21:00 |
+| 2026-12-02 | e14 (corregido) | Re-render de e14 con las cifras oficiales | — |
