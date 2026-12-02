@@ -88,7 +88,9 @@ const Cielo: React.FC<{ noche: number }> = ({ noche }) => {
     (halLuna.material as THREE.SpriteMaterial).opacity = 0.5 * suave((noche - 0.6) / 0.35);
     (estrellas.material as THREE.PointsMaterial).opacity = suave((noche - 0.65) / 0.3);
     niebla.color.copy(hor);
-    niebla.near = 45 - 15 * noche; niebla.far = 150 - 40 * noche;
+    // en los planos aéreos la niebla se aleja para que el suelo no se vea lavado
+    const alto = Math.max(0, camera.position.y - 10);
+    niebla.near = 45 - 15 * noche + alto * 2.2; niebla.far = 150 - 40 * noche + alto * 3.5;
     scene.fog = niebla;
     scene.background = hor;
   });
