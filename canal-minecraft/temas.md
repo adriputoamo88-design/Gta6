@@ -42,6 +42,13 @@ Marca con `[x]` lo publicado y pon el número del vídeo.
 - [x] 034 · Manzanas de oro y el truco del aldeano zombi (Short animado, 03/12/2026)
 
 ## Próximos (en orden de prioridad)
+### ⭐ Ideas del usuario (van primero) · guiones de ~1 minuto en guiones/guiones-1-minuto.md
+- [ ] Curiosidades: 5 curiosidades que casi nadie sabe (guion 1)
+- [ ] Entretenimiento: 5 retos para jugar con tus amigos (guion 2)
+- [ ] Comparación: diamante vs. netherita (guion 3)
+- [ ] Construcción: cómo construir una mansión paso a paso (guion 4)
+- [ ] Comparación: Java vs. Bedrock (guion 5)
+
 ### Guías con muchas búsquedas
 - [ ] Granja de cultivos automática con aldeanos (comprobar bien cómo se recogen los cultivos en Java y en Bedrock antes de hacerla)
 
