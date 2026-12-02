@@ -1,0 +1,20 @@
+{
+  "CasaCaja": "El personaje entra andando y se rasca la cabeza delante de una casa con forma de caja.",
+  "MismoError": "La cámara se aleja y aparecen más casas caja iguales; el personaje se encoge de hombros.",
+  "PlanoUnMaterial": "Primer plano de la pared: una regla muestra que es plana y una cruz roja la descarta.",
+  "SeisPasos": "La casa caja se derrumba bloque a bloque y el personaje salta de alegría.",
+  "OlvidaCuadrado": "Paso 1 sobre un plano azul: se dibuja un cuadrado y se tacha.",
+  "PlantaEnU": "Se traza el rectángulo de 21 × 15, aparecen las cotas y las dos alas forman la U.",
+  "Cimientos": "Paso 2: la fila de cimientos de piedra cae bloque a bloque y una flecha marca el +1.",
+  "MezclaMateriales": "Paso 3: aparecen las muestras de roble oscuro y tablones claros.",
+  "PilaresParedes": "Crecen los pilares cada 4 bloques (con su cota) y después se rellenan las paredes claras.",
+  "Profundidad": "Paso 4: zoom lento sobre la fachada terminada del primer piso.",
+  "VentanasVoladizo": "Ventanas de dos de alto, contraventanas que se abren y un segundo piso que sobresale con su sombra.",
+  "TejadoPlano": "Paso 5: aparece un tejado plano, se tacha y se cae.",
+  "TejadoPendiente": "El tejado de pizarra se construye en escalera y aparecen las dos buhardillas.",
+  "Detalles": "Paso 6: plano general de la mansión con el personaje animado.",
+  "DetallesLista": "Cortes rápidos a cada detalle: balcón, chimenea con humo, faroles, camino y setos.",
+  "Secreto": "La cámara se aleja hasta mostrar la mansión entera; el personaje levanta el pulgar.",
+  "NochePelicula": "Se hace de noche, se encienden las ventanas con haces de luz y el personaje pide silencio con un farol.",
+  "ParteDos": "Cierre nocturno con «PARTE 2» y fundido a negro."
+}

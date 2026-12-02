@@ -1,0 +1,132 @@
+{
+  "config": {
+    "canal": "BLOQUE A BLOQUE",
+    "titulo": "Cómo construir una mansión paso a paso",
+    "fecha": "2026-12-02",
+    "audio": "audio/narracion.mp3",
+    "musica": "audio/musica.mp3",
+    "fuente": "fonts/Montserrat-Black.ttf",
+    "colores": {
+      "fondo": "#0E1A2B",
+      "principal": "#2EC4F1",
+      "acento": "#FFB703",
+      "texto": "#F5F7FA"
+    }
+  },
+  "escenas": [
+    {
+      "id": "e01",
+      "texto": "¿Tu casa de Minecraft parece una caja de cartón?",
+      "animacion": "CasaCaja",
+      "titular": "¿UNA CAJA?"
+    },
+    {
+      "id": "e02",
+      "texto": "No es culpa tuya: casi todos cometemos el mismo error.",
+      "animacion": "MismoError",
+      "titular": "EL MISMO ERROR"
+    },
+    {
+      "id": "e03",
+      "texto": "Construimos plano y con un solo material.",
+      "animacion": "PlanoUnMaterial",
+      "titular": "PLANO · 1 MATERIAL"
+    },
+    {
+      "id": "e04",
+      "texto": "Hoy lo arreglamos en seis pasos.",
+      "animacion": "SeisPasos",
+      "titular": "6 PASOS"
+    },
+    {
+      "id": "e05",
+      "texto": "Paso uno: olvida el cuadrado.",
+      "animacion": "OlvidaCuadrado",
+      "paso": 1,
+      "titular": "LA PLANTA"
+    },
+    {
+      "id": "e06",
+      "texto": "Marca un rectángulo de veintiuno por quince bloques y añade un ala a cada lado, en forma de U.",
+      "animacion": "PlantaEnU",
+      "titular": "21 × 15 · EN U"
+    },
+    {
+      "id": "e07",
+      "texto": "Paso dos: levanta la casa del suelo con cimientos de piedra, un bloque más altos que el terreno.",
+      "animacion": "Cimientos",
+      "paso": 2,
+      "titular": "+1 BLOQUE"
+    },
+    {
+      "id": "e08",
+      "texto": "Paso tres: mezcla materiales.",
+      "animacion": "MezclaMateriales",
+      "paso": 3,
+      "titular": "MATERIALES"
+    },
+    {
+      "id": "e09",
+      "texto": "Pilares de roble oscuro cada cuatro bloques y, entre ellos, paredes de tablones claros.",
+      "animacion": "PilaresParedes",
+      "titular": "OSCURO + CLARO"
+    },
+    {
+      "id": "e10",
+      "texto": "Paso cuatro: dale profundidad.",
+      "animacion": "Profundidad",
+      "paso": 4,
+      "titular": "PROFUNDIDAD"
+    },
+    {
+      "id": "e11",
+      "texto": "Ventanas de dos de alto con trampillas como contraventanas, y que el segundo piso sobresalga un bloque.",
+      "animacion": "VentanasVoladizo",
+      "titular": "SOBRESALE 1"
+    },
+    {
+      "id": "e12",
+      "texto": "Paso cinco: nada de tejados planos.",
+      "animacion": "TejadoPlano",
+      "paso": 5,
+      "titular": "TEJADO"
+    },
+    {
+      "id": "e13",
+      "texto": "Escaleras de pizarra profunda en pendiente y un par de buhardillas.",
+      "animacion": "TejadoPendiente",
+      "titular": "EN PENDIENTE"
+    },
+    {
+      "id": "e14",
+      "texto": "Paso seis: los detalles.",
+      "animacion": "Detalles",
+      "paso": 6,
+      "titular": "DETALLES"
+    },
+    {
+      "id": "e15",
+      "texto": "Un balcón, una chimenea, faroles en la entrada y un camino con setos.",
+      "animacion": "DetallesLista",
+      "titular": ""
+    },
+    {
+      "id": "e16",
+      "texto": "Ese es el secreto: profundidad y contraste.",
+      "animacion": "Secreto",
+      "titular": "PROFUNDIDAD + CONTRASTE"
+    },
+    {
+      "id": "e17",
+      "texto": "Pero hay un truco de luz que hace que de noche parezca sacada de una película… y casi nadie lo usa.",
+      "animacion": "NochePelicula",
+      "titular": ""
+    },
+    {
+      "id": "e18",
+      "texto": "Te lo enseño en la parte dos.",
+      "animacion": "ParteDos",
+      "titular": "PARTE 2"
+    }
+  ]
+}
