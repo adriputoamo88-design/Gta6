@@ -39,6 +39,8 @@ Vídeo vertical de 1080x1920 que dura menos de 60 s. El diseño respeta las zona
 | 030 | 01/12 19:00 | 5 MITOS de Minecraft: ¿VERDAD o MENTIRA? 🤔 | 34 s |
 | 031 | 02/12 14:00 | Cómo conseguir un TRIDENTE en Minecraft (y sus encantamientos) 🔱 | 46 s |
 | 032 | 02/12 19:00 | 5 formas de proteger tu casa de los CREEPERS 💣 | 36 s |
+| 033 | 03/12 14:00 | Cómo ganar una INCURSIÓN en Minecraft (y sus premios) ⚔️ | 39 s |
+| 034 | 03/12 19:00 | MANZANAS DE ORO en Minecraft: cómo se hacen y el truco del ZOMBI 🍎 | 38 s |
 
 - `shorts/NNN-....mp4`: el Short listo para subir.
 - `shorts/metadatos/NNN-....txt`: título (con #shorts), descripción, etiquetas y hora de publicación.

@@ -112,6 +112,8 @@ SKINS = {
                    eyes=(34, 34, 44), hair=(90, 56, 30)),
     "zombi": dict(skin=(98, 150, 86), shirt=(86, 96, 104), pants=(62, 62, 74), boots=(48, 48, 56), eyes=(24, 34, 24), hair=(66, 104, 58)),
     "ahogado": dict(skin=(86, 156, 150), shirt=(60, 112, 120), pants=(46, 84, 96), boots=(36, 60, 70), eyes=(160, 240, 255), hair=(50, 110, 100)),
+    "saqueador": dict(skin=(128, 134, 132), shirt=(58, 58, 66), pants=(40, 40, 48), boots=(30, 30, 34), eyes=(40, 70, 50), hair=(36, 36, 40)),
+    "aldeano": dict(skin=(196, 146, 112), shirt=(118, 84, 58), pants=(118, 84, 58), boots=(84, 60, 44), eyes=(40, 130, 60), hair=(92, 62, 40)),
     "frostbite": dict(skin=(140, 182, 212), shirt=(214, 232, 248), pants=(108, 140, 172), boots=(70, 96, 130), eyes=(120, 224, 255), hair=(242, 248, 255)),
 }
 
@@ -643,28 +645,47 @@ class Mob(Scene):
         self.hpos = tuple(sc.get("hero_pos", (1.5, 0.5, 1.5)))
         self.tt = sc.get("act_t", min(1.6, dur * 0.4))
         if self.action == "throw": self.sfx.append((self.tt, "pop"))
+        if sc.get("cure"):
+            tc = self.tt + 0.75
+            self.parts.burst(tc, (self.mpos[0], 1.2, self.mpos[2]), [(255, 150, 210), (255, 210, 240)], n=24, speed=1.2, up=2.0, g=-1.0)
+            self.parts.smoke(tc + 1.55, (self.mpos[0], 0.6, self.mpos[2]), n=10, col=(220, 220, 230))
+            self.sfx += [(tc, "ding"), (tc + 1.6, "pop")]
         if self.action == "storm": self.sfx += [(self.tt, "break"), (self.tt + 0.05, "ding")]
 
     def objects(self, t):
         o = []; cam = self.cam; x, y, z = self.mpos
         if self.action == "walk":
             x = x + 0.5 * math.sin(t * 0.8)
-            pose = walk_pose(t, 6, 0.6); pose.update(arm_l=1.4, arm_r=1.4)
+            pose = walk_pose(t, 6, 0.6)
+            if self.sc.get("mob", "zombi") in ("zombi", "ahogado", "frostbite"): pose.update(arm_l=1.4, arm_r=1.4)
+        elif self.action == "throw" and self.sc.get("thrower") == "hero":
+            pose = dict(arm_l=1.4, arm_r=1.4, head=0.05 * math.sin(t * 2))
         elif self.action == "throw":
             ph = clamp((t - self.tt + 0.35) / 0.35)
             pose = dict(arm_r=2.6 - 2.0 * ph if t > self.tt - 0.35 else 0.4 + 0.1 * math.sin(t * 2), arm_l=0.1)
         else:
             pose = dict(arm_l=1.4, arm_r=1.4, head=0.1 * math.sin(t * 1.5), leg_l=0.05 * math.sin(t * 2))
         aura = (120, 200, 255) if self.action == "storm" and t > self.tt else None
+        if self.sc.get("cure"):
+            tc = self.tt + 0.75
+            if tc <= t < tc + 1.6: aura = (255, 120, 200)
+            self.fig.sk = SKINS["aldeano"] if t >= tc + 1.6 else SKINS[self.sc.get("mob", "zombi")]
+            self.fig.boxes = _part_boxes(self.fig.sk); self.fig.dec = {b[0]: _decals(b[0], self.fig.sk) for b in self.fig.boxes}
+            if t >= tc + 1.6: pose = dict(arm_l=0.6, arm_r=0.6, head=0.1 * math.sin(t * 2))
         self.fig.aura = aura
         o.append((cam.depth(x, y, z) + 0.5, lambda lay, pose=pose, p=(x, y, z): self.fig.draw(lay, cam, p, self.sc.get("mob_yaw", 45), pose,
                                                                                          flash=max(0, 1 - (t - self.tt) / 0.3) if self.action == "storm" and t > self.tt else 0)))
         if self.hero:
             hp = dict(arm_l=1.3 if self.hero.shield else 0.1, arm_r=0.2)
+            if self.sc.get("thrower") == "hero":
+                ph = clamp((t - self.tt + 0.35) / 0.35)
+                hp = dict(arm_r=2.6 - 2.0 * ph if t > self.tt - 0.35 else 0.4, arm_l=0.1)
             o.append((cam.depth(*self.hpos) + 0.5, lambda lay: self.hero.draw(lay, cam, self.hpos, self.sc.get("hero_yaw", 225), hp)))
         if self.action == "throw" and t > self.tt:
             a = clamp((t - self.tt) / 0.7)
             p0 = (x + 0.3, 1.8, z + 0.3); p1 = self.hpos if self.hero else (x + 3, 1.0, z + 3)
+            if self.sc.get("thrower") == "hero":
+                p0, p1 = (self.hpos[0], 1.8, self.hpos[2]), (x, 0.5, z)
             pos = (p0[0] + (p1[0] - p0[0]) * a, p0[1] + (p1[1] + 1.0 - p0[1]) * a + 1.8 * math.sin(math.pi * a), p0[2] + (p1[2] - p0[2]) * a)
             if a < 1:
                 o.append((cam.depth(*pos) + 1, lambda lay, pos=pos: draw_item(lay, cam, pos, t * 4, self.sc.get("projectile", "iceball"), int(cam.bs * 0.4), spin=False)))
@@ -679,6 +700,53 @@ class Mob(Scene):
             k = 1 - (t - self.tt) / 0.45
             fl = Image.new("RGBA", lay.size, (235, 240, 255, 0)); fl.putalpha(lay.getchannel("A").point(lambda v: int(v * 0.6 * k)))
             lay.alpha_composite(fl)
+
+
+class Horde(Scene):
+    """Oleadas de enemigos que avanzan hacia el minero y caen uno a uno."""
+    def __init__(self, sc, th, dur, W, H):
+        super().__init__(sc, th, dur, W, H, kind=sc.get("ground", "grass"))
+        self.fig = Figure(sc.get("mob", "saqueador"), held=sc.get("mob_held"))
+        self.hero = Figure("minero", held=sc.get("held", "sword_iron"))
+        self.hpos = (1.3, 0.5, 1.3)
+        self.waves = sc.get("waves", 2); self.n = sc.get("per_wave", 3)
+        self.wd = (dur - 0.6) / self.waves
+        r = random.Random(7); self.mobs = []
+        for w in range(self.waves):
+            t0 = 0.4 + w * self.wd
+            for i in range(self.n):
+                start = (-2.0 + r.uniform(-0.2, 0.3), 0.5, -2.0 + i * 1.3 + r.uniform(-0.2, 0.2))
+                tk = t0 + self.wd * (0.45 + 0.45 * i / max(1, self.n - 1))
+                self.mobs.append((t0, tk, start))
+                self.parts.smoke(tk, (start[0] + 1.0, 0.7, start[2] + 0.5), n=7, col=(200, 200, 210))
+                self.sfx += [(tk - 0.15, "click"), (tk, "pop")]
+            self.sfx.append((t0, "ding"))
+        self.labels = [art.text_img(f"OLEADA {w + 1}", art.SILK, 54, fill=GOLD, glow=(0, 0, 0), glow_r=8) for w in range(self.waves)]
+
+    def objects(self, t):
+        o = []; cam = self.cam
+        for (t0, tk, st) in self.mobs:
+            if t < t0 or t > tk + 0.05: continue
+            p = clamp((t - t0) / (tk - t0))
+            pos = (st[0] + 1.0 * p, 0.5, st[2] + 0.5 * p)
+            pose = walk_pose(t + st[2], 7, 0.5); pose.update(arm_r=0.6)
+            fl = 1.0 if tk - 0.15 < t <= tk else 0.0
+            o.append((cam.depth(*pos) + 0.5, lambda lay, pos=pos, pose=pose, fl=fl: self.fig.draw(lay, cam, pos, 30, pose, flash=fl)))
+        sw = 0.4
+        hits = [tk for (_, tk, _) in self.mobs if tk - 0.3 < t < tk + 0.1]
+        if hits:
+            ph = clamp((t - hits[0] + 0.3) / 0.35); sw = 2.5 - 2.1 * ph
+        pose = dict(arm_r=sw, arm_l=0.2)
+        o.append((cam.depth(*self.hpos) + 0.5, lambda lay: self.hero.draw(lay, cam, self.hpos, 210, pose)))
+        return o
+
+    def overlay(self, lay, t):
+        w = min(self.waves - 1, int(max(0.0, t - 0.4) // self.wd))
+        a = (t - 0.4 - w * self.wd)
+        if 0 <= a < 1.4:
+            im = self.labels[w]; k = back(a / 0.35) if a < 0.35 else 1.0
+            im2 = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))), Image.BILINEAR)
+            lay.alpha_composite(im2, (int(lay.width / 2 - im2.width / 2), int(lay.height * 0.80)))
 
 
 class Walk(Scene):
@@ -791,7 +859,7 @@ def sparkle(lay, c, t, R, n=8, col=(255, 250, 200), seed=3):
         d.polygon([(x, y - s), (x + s * 0.3, y - s * 0.3), (x + s, y), (x + s * 0.3, y + s * 0.3), (x, y + s), (x - s * 0.3, y + s * 0.3), (x - s, y), (x - s * 0.3, y - s * 0.3)], fill=col + (230,))
 
 
-SCENES = dict(mine=Mine, build=Build, torch=Torch, explode=Explode, mob=Mob, walk=Walk, craft=Craft)
+SCENES = dict(mine=Mine, build=Build, torch=Torch, explode=Explode, mob=Mob, walk=Walk, craft=Craft, horde=Horde)
 
 
 def make(sc, th, dur, W, H):

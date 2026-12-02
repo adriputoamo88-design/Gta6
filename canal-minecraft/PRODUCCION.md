@@ -28,6 +28,8 @@ curl -sSLO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-f
   - `explode`: una caja explosiva estalla. `wall=[...]`: la madera, la tierra y el cristal salen volando y la piedra aguanta. `shield=True`: el minero se protege con el escudo.
   - `mob`: un mob en la isla. `mob` (zombi, ahogado o frostbite), `held` (sprite), `action` (idle, walk, throw o storm), `projectile`, `hero=True`, `shield`, `water`, `mob_pos`, `mob_yaw`, `hero_pos` y `hero_yaw`.
   - `walk`: el minero camina y el paisaje pasa. `props=[(x, z, "tree" o (arriba, lado))]`.
+  - `horde`: oleadas de enemigos (`mob`: saqueador, zombi…; `waves`, `per_wave`) que caen ante el minero (`held`).
+  - `mob` con `thrower="hero"` (el minero lanza el proyectil) y `cure=True` (el aldeano zombi se cura y pasa a aldeano).
   - `craft`: mesa de trabajo animada. `grid` (9 casillas con ("sprite", nombre), ("cube", textura) o None), `result` y `count`.
 - Plantillas de tarjeta: `title`, `card`, `tip`, `stat`, `bullets`, `vs`, `mob`, `hotbar`, `ylevel`, `branch`. Opciones: `warn=True` (franjas de peligro) y `glint=True` (brillo de encantamiento).
 - Para ver una escena antes de renderizar, saca un fotograma con `render_short.build_scene(...)` o usa la hoja de contactos con ffmpeg.

@@ -38,12 +38,13 @@ Marca con `[x]` lo publicado y pon el número del vídeo.
 - [x] 030 · 5 mitos de Minecraft: ¿verdad o mentira? (Short, 01/12/2026)
 - [x] 031 · Cómo conseguir un tridente y sus encantamientos (Short, 02/12/2026)
 - [x] 032 · 5 formas de proteger tu casa de los creepers (Short, 02/12/2026)
+- [x] 033 · Cómo ganar una incursión y sus premios (Short animado, 03/12/2026)
+- [x] 034 · Manzanas de oro y el truco del aldeano zombi (Short animado, 03/12/2026)
 
 ## Próximos (en orden de prioridad)
 ### Guías con muchas búsquedas
 - [ ] Granja de cultivos automática con aldeanos (comprobar bien cómo se recogen los cultivos en Java y en Bedrock antes de hacerla)
 
-- [ ] Incursiones: cómo ganarlas y qué premios dan
 - [ ] Cómo encontrar un monumento oceánico y qué hay dentro
 - [ ] Cómo hacer un conducto (conduit) y para qué sirve
 - [ ] Cómo encontrar una mansión del bosque
@@ -53,7 +54,6 @@ Marca con `[x]` lo publicado y pon el número del vídeo.
 - [ ] Cajas de shulker: cómo conseguirlas y por qué cambian el juego
 - [ ] Cómo sobrevivir en hardcore: 10 reglas
 
-- [ ] Cómo conseguir manzanas de oro (normales y encantadas)
 
 ### Curiosidades (buenas para el segundo vídeo del día)
 - [ ] Los mobs más raros de encontrar
