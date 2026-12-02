@@ -61,23 +61,25 @@ Comprobados el 02/12/2026; las cifras de herramientas son de Java y Bedrock salv
 
 ---
 
-## 4. CONSTRUCCIÓN · «Cómo construir una mansión paso a paso»
+## 4. CONSTRUCCIÓN · «Cómo construir una mansión paso a paso» (versión con gancho y final intrigante)
 
-**[0:00 · GANCHO]** Así construyes una mansión que parezca de profesional, en seis pasos. *[Título con bloque de ladrillos de piedra]*
+**[0:00 · GANCHO]** ¿Tu casa de Minecraft parece una caja de cartón? No es culpa tuya: casi todos cometemos el mismo error. Construimos plano y con un solo material. Hoy lo arreglamos en seis pasos. *[Caja de tierra que se desmorona; título con ladrillos de piedra]*
 
-**[0:05]** Paso uno: la planta. Marca un rectángulo de veintiuno por quince bloques y añade un ala a cada lado, en forma de U. *[Contorno de bloques apareciendo]*
+**[0:10]** Paso uno: olvida el cuadrado. Marca un rectángulo de veintiuno por quince bloques y añade un ala a cada lado, en forma de U. *[Contorno de bloques apareciendo]*
 
-**[0:14]** Paso dos: cimientos de piedra, un bloque por encima del suelo. Así la casa no parece pegada al terreno. *[Fila de ladrillos de piedra cayendo]*
+**[0:18]** Paso dos: levanta la casa del suelo con cimientos de piedra, un bloque más altos que el terreno. *[Fila de ladrillos de piedra cayendo]*
 
-**[0:21]** Paso tres: pilares de troncos de roble oscuro cada cuatro bloques, y entre ellos paredes de tablones claros. El contraste es la clave. *[Pilares y paredes alternando]*
+**[0:24]** Paso tres: mezcla materiales. Pilares de roble oscuro cada cuatro bloques y, entre ellos, paredes de tablones claros. *[Pilares y paredes alternando]*
 
-**[0:31]** Paso cuatro: ventanas de dos de alto con trampillas como contraventanas. Y que el segundo piso sobresalga un bloque. *[Cristales y trampillas]*
+**[0:32]** Paso cuatro: dale profundidad. Ventanas de dos de alto con trampillas como contraventanas, y que el segundo piso sobresalga un bloque. *[Cristales y trampillas]*
 
-**[0:40]** Paso cinco: tejado inclinado con escaleras de pizarra profunda, y un par de buhardillas para romper la línea. *[Tejado construyéndose]*
+**[0:40]** Paso cinco: nada de tejados planos. Escaleras de pizarra profunda en pendiente y un par de buhardillas. *[Tejado construyéndose]*
 
-**[0:48]** Paso seis: los detalles. Un balcón, una chimenea, faroles en la entrada y un camino con setos. *[Antorchas y faroles encendiéndose]*
+**[0:46]** Paso seis: los detalles. Un balcón, una chimenea, faroles en la entrada y un camino con setos. *[Faroles encendiéndose]*
 
-**[0:56 · CIERRE]** ¿Quieres la parte del interior? Sígueme y te la enseño.
+**[0:52 · SOLUCIÓN]** Ese es el secreto: profundidad y contraste.
+
+**[0:55 · INTRIGA]** Pero hay un truco de luz que hace que de noche parezca sacada de una película… y casi nadie lo usa. Te lo enseño en la parte dos.
 
 ---
 
