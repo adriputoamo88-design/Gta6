@@ -1,0 +1,105 @@
+{
+  "config": {
+    "canal": "BLOQUE A BLOQUE",
+    "titulo": "La ciudad donde un ruido es mortal",
+    "fecha": "2026-12-03",
+    "nicho": "Tecnología",
+    "audio": "audio/narracion.mp3",
+    "musica": "audio/musica.mp3",
+    "efectos": {
+      "chillido": "audio/efectos/chillido.mp3",
+      "latido": "audio/efectos/latido.mp3",
+      "retumbo": "audio/efectos/retumbo.mp3",
+      "rugido": "audio/efectos/rugido.mp3",
+      "paso": "audio/efectos/paso.mp3",
+      "golpe": "audio/efectos/golpe.mp3",
+      "muerte": "audio/efectos/muerte.mp3",
+      "lanzar": "audio/efectos/lanzar.mp3",
+      "nieve": "audio/efectos/nieve.mp3",
+      "acierto": "audio/efectos/acierto.mp3",
+      "error": "audio/efectos/error.mp3",
+      "zumbido": "audio/efectos/zumbido.mp3",
+      "sensor": "audio/efectos/sensor.mp3",
+      "brillo": "audio/efectos/brillo.mp3"
+    },
+    "fuente": "fonts/Montserrat-Black.ttf",
+    "colores": {
+      "fondo": "#060B12",
+      "principal": "#2DE2D0",
+      "acento": "#FF3D6E",
+      "texto": "#EEF6F7"
+    }
+  },
+  "escenas": [
+    {
+      "id": "e01",
+      "texto": "¿Sabías que, muy por debajo de tus pies, hay una ciudad donde un solo ruido puede ser mortal?",
+      "animacion": "CiudadBajoTusPies"
+    },
+    {
+      "id": "e02",
+      "texto": "Pico la encontró: una ciudad antigua, perdida en la oscuridad profunda y llena de cofres con botín.",
+      "animacion": "CiudadAntigua"
+    },
+    {
+      "id": "e03",
+      "texto": "Corrió hacia el primero… y pisó un bloque extraño: un chillador de sculk.",
+      "animacion": "PisaChillador"
+    },
+    {
+      "id": "e04",
+      "texto": "Chilló, y todo se volvió más oscuro.",
+      "animacion": "TodoMasOscuro"
+    },
+    {
+      "id": "e05",
+      "texto": "Pico, nervioso, siguió corriendo.",
+      "animacion": "SiguioCorriendo"
+    },
+    {
+      "id": "e06",
+      "texto": "Otro chillido.",
+      "animacion": "OtroChillido"
+    },
+    {
+      "id": "e07",
+      "texto": "Y otro.",
+      "animacion": "YOtro"
+    },
+    {
+      "id": "e08",
+      "texto": "Al cuarto, el suelo tembló… y salió el Warden.",
+      "animacion": "SaleElWarden"
+    },
+    {
+      "id": "e09",
+      "texto": "Es ciego, pero te encuentra por el ruido.",
+      "animacion": "EsCiego"
+    },
+    {
+      "id": "e10",
+      "texto": "Pico no tuvo ninguna oportunidad.",
+      "animacion": "SinOportunidad"
+    },
+    {
+      "id": "e11",
+      "texto": "En una ciudad antigua, camina siempre agachado: así el sculk no te detecta.",
+      "animacion": "CaminaAgachado"
+    },
+    {
+      "id": "e12",
+      "texto": "Y si aparece el Warden, lanza una bola de nieve lejos: irá a buscar el ruido.",
+      "animacion": "BolaDeNieve"
+    },
+    {
+      "id": "e13",
+      "texto": "¿Te has cruzado alguna vez con el Warden?",
+      "animacion": "TeHasCruzado"
+    },
+    {
+      "id": "e14",
+      "texto": "Cuéntamelo en comentarios, y sígueme para la próxima historia.",
+      "animacion": "Siguenos"
+    }
+  ]
+}

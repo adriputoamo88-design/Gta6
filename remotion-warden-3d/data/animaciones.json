@@ -1,0 +1,16 @@
+{
+  "CiudadBajoTusPies": "Gancho: Pico mira al suelo sobre la hierba; la cámara se hunde por un corte del terreno (tierra, piedra, pizarra) hasta una ciudad diminuta en el fondo, donde un anillo de sonido se expande. Titular «MORTAL».",
+  "CiudadAntigua": "Grúa desde detrás de Pico, en el mirador, hasta ver la caverna entera: la gran puerta de pizarra reforzada, torres, faroles de almas y sculk. Titular «CIUDAD ANTIGUA»; los cofres se iluminan con destellos dorados.",
+  "PisaChillador": "Travelling lateral bajo: Pico corre por la calle y pisa un bloque raro. La cámara baja al bloque, Pico mira hacia abajo y retrocede. Titular «CHILLADOR DE SCULK».",
+  "TodoMasOscuro": "El chillador se ilumina y lanza anillos de sonido hacia arriba; Pico da un respingo. Se enciende el primer aviso y todo se oscurece con una viñeta que late.",
+  "SiguioCorriendo": "Cámara delante de Pico, que corre asustado; a su paso los sensores de sculk se encienden y el suelo emite anillos de sonido.",
+  "OtroChillido": "Corte rápido: contrapicado inclinado sobre el segundo chillador, que chilla. Segundo aviso.",
+  "YOtro": "Corte rápido: picado inclinado sobre el tercer chillador, que chilla. Tercer aviso.",
+  "SaleElWarden": "Cuarto aviso en rojo. El suelo tiembla y salta en fragmentos; el Warden emerge del suelo entre polvo y ruge con los brazos abiertos. Titular «EL WARDEN».",
+  "EsCiego": "Primer plano del Warden, sin ojos, con el pecho latiendo. Titular «ES CIEGO». Pico se mueve, un anillo de ruido llega al Warden: sus tentáculos se encienden y gira la cabeza hacia él.",
+  "SinOportunidad": "Pico intenta huir, el Warden carga y golpea: destello, temblor, Pico cae y desaparece en una nube blanca. Fundido a negro.",
+  "CaminaAgachado": "Consejo 1: travelling lateral de Pico caminando agachado junto a los sensores, que no se encienden. Titular «CAMINA AGACHADO» y un check sobre el sensor.",
+  "BolaDeNieve": "Consejo 2, plano alto: el Warden entra en la calle, Pico lanza una bola de nieve en parábola lejos; al caer suena, el Warden se gira y va hacia el ruido mientras Pico se aleja agachado. Titular «BOLA DE NIEVE».",
+  "TeHasCruzado": "Pico en el mirador, de cara a la cámara, se encoge de hombros; al fondo el Warden ronda la ciudad. Titular «¿TE HAS CRUZADO CON EL WARDEN?».",
+  "Siguenos": "Mismo plano: Pico saluda. Titular «CUÉNTAMELO» y botón «¡SÍGUEME!». Fundido final a negro."
+}
