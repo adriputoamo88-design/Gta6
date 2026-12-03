@@ -175,7 +175,8 @@ export const TardeDeDiamantes: Animacion = {
     const f = useCurrentFrame();
     const recogidos = ROMPE4.filter((r) => f >= r + VUELO).length;
     const ultimo = Math.max(-99, ...ROMPE4.filter((r) => f >= r + VUELO).map((r) => r + VUELO));
-    return <Contador n={recogidos} desde={2} pulso={f - ultimo} />;
+    // el contador aparece con el primer diamante
+    return <Contador n={recogidos} desde={Math.round(ROMPE4[0] + VUELO)} pulso={f - ultimo} />;
   },
   sonidos: () => [...en(ROMPE4, "romper", 0.32), ...en(ROMPE4.map((r) => r + VUELO), "recoger", 0.3)],
 };
@@ -421,7 +422,8 @@ export const BajaEnEscalera: Animacion = {
     const yo: V3 = [OXM + xl, yObj, 0];
     const pose = anda > 0 && anda < 1 ? POSE.andar(f, 1) : POSE.reposo(f);
     return {
-      pos: [OXM + lerp(0.6, 1.6, easeIO(anda)), lerp(-3.0, -3.3, t), lerp(14, 12.8, t) - 1.6 * easeIO(anda)], mira: [OXM + lerp(0.6, 1.6, easeIO(anda)), -3.6, 0], kV: 1.7,
+      // encuadre con aire arriba: Pico (sobre la hierba) queda por debajo del titular
+      pos: [OXM + lerp(0.6, 1.6, easeIO(anda)), -1.2, lerp(18.4, 17.6, t) - 1.6 * easeIO(anda)], mira: [OXM + lerp(0.6, 1.6, easeIO(anda)), -1.6, 0], kV: 1.5,
       pico: { ...pico(yo, anda > 0 ? Math.PI / 2 : 0.3, pose), mano: null, armadura: false },
       particulas: [{ tipo: "chispas", pos: [OXM - 3, -8.2, 0], edad: f + 30, n: 10, radio: 1.4, fuerza: 0.6, semilla: 40 }],
       ...LUGAR.maqueta,
