@@ -20,6 +20,10 @@ curl -sSLO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-f
 - Un archivo por Short: `src/shorts/NNN-slug.py` (dict `SHORT`). Copia uno existente.
 - Pon las fuentes en un comentario. **Nada inventado**: lo que no esté confirmado se dice como tal. Las palabras en inglés se pronuncian según `PRON` (`src/audio.py`).
 - **Duración: 30-50 s** (6-8 escenas de una o dos frases). La primera frase es el gancho: un error común, una promesa o un dato que sorprenda.
+- **El gancho (primera frase) cumple estas tres cosas a la vez:**
+  1. **Abre una incógnita** que solo se resuelve viendo el vídeo. Ej.: «Lo que había debajo era mortal».
+  2. **Habla al espectador** con una pregunta o con «tú». Ej.: «¿Sabías que…?», «Imagina que…», «Si tienes…».
+  3. **Usa una palabra con fuerza:** peligroso, secreto, imposible, el mayor, mortal… Sin inventar: si dices «el mayor» o «el más», tiene que ser verdad.
 - **Cada Short debe tener al menos 3 escenas animadas** (`t="scene"`), además del título. Las tarjetas (`card`, `tip`, `stat`, `bullets`) completan la información.
 - Escenas animadas 3D (`t="scene"`, con `badge`, `h`, `s` y `anim`), definidas en `src/anim.py`:
   - `mine`: el minero pica un bloque, se agrieta, se rompe y salen objetos. Parámetros: `ground` (grass, stone, deep, ice, nether, end, sand, sculk), `block=(arriba, lado)`, `drop` (sprite), `count`, `tool`.
