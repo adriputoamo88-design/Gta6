@@ -27,7 +27,7 @@ curl -sSLO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-f
   - `torch`: isla a oscuras con monstruos; se colocan antorchas y los monstruos desaparecen.
   - `explode`: una caja explosiva estalla. `wall=[...]`: la madera, la tierra y el cristal salen volando y la piedra aguanta. `shield=True`: el minero se protege con el escudo.
   - `mob`: un mob en la isla. `mob` (zombi, ahogado o frostbite), `held` (sprite), `action` (idle, walk, throw o storm), `projectile`, `hero=True`, `shield`, `water`, `mob_pos`, `mob_yaw`, `hero_pos` y `hero_yaw`.
-  - `walk`: el minero camina y el paisaje pasa. `props=[(x, z, "tree" o (arriba, lado))]`.
+  - `walk`: el minero camina y el paisaje pasa. `props=[(x, z, "tree" o (arriba, lado))]`. `fade_left=-2.2` difumina la tira por arriba a la izquierda para que no pase por detrás del texto.
   - `horde`: oleadas de enemigos (`mob`: saqueador, zombi…; `waves`, `per_wave`) que caen ante el minero (`held`).
   - `mob` con `thrower="hero"` (el minero lanza el proyectil) y `cure=True` (el aldeano zombi se cura y pasa a aldeano).
   - `craft`: mesa de trabajo animada. `grid` (9 casillas con ("sprite", nombre), ("cube", textura) o None), `result` y `count`.

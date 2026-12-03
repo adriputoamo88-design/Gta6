@@ -28,7 +28,7 @@ SHORT = dict(
              say="Tres: los sonidos del ghast son de un gato: el de C418, el compositor de la música del juego."),
         dict(t="scene", anim="torch", badge="4 · EL TIEMPO", h="UN DÍA = 20 MINUTOS", s="10 de sol · 7 de noche · el resto, amanecer y atardecer",
              say="Cuatro: un día dura veinte minutos. Diez son de sol, y la noche, con sus monstruos, unos siete."),
-        dict(t="scene", anim="walk", props=[(2, -1, "tree"), (5, 1, "tree"), (8, -1, ("stone", None)), (10, 1, "tree")],
+        dict(t="scene", anim="walk", fade_left=-2.2, props=[(2, 1, ("leaves", None)), (5, 1, ("stone", None)), (8, 1, ("log_top", "log")), (11, 1, ("coal_ore", None))],
              badge="5 · EL BORDE", h="30 MILLONES DE BLOQUES", s="En Java: más de 2 meses andando hasta el borde",
              say="Y cinco: en Java, el borde del mundo está a casi treinta millones de bloques del centro. Andando sin parar, tardarías más de dos meses. Sígueme para más curiosidades."),
     ],

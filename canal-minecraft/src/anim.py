@@ -760,24 +760,31 @@ class Walk(Scene):
         self.props = sc.get("props", [])
         self.speed = 1.6
 
+    def fade(self, x):
+        """fade_left: a partir de esa x la tira se desvanece hacia arriba a la izquierda (deja libre la zona del texto)."""
+        f = self.sc.get("fade_left")
+        return 1.0 if f is None else clamp((x - (f - 1.2)) / 1.2)
+
     def objects(self, t):
         o = []; cam = self.cam; off = (t * self.speed) % 1.0; base = int(t * self.speed)
         for i in range(-5, 7):
             for z in (-1, 0, 1):
-                x = i - off
-                o.append(self.block_obj(x, 0, z, self.top[0], self.top[1]))
-                o.append(self.block_obj(x, -1, z, self.mid, None))
+                x = i - off; a = self.fade(x)
+                if a <= 0: continue
+                o.append(self.block_obj(x, 0, z, self.top[0], self.top[1], alpha=a))
+                o.append(self.block_obj(x, -1, z, self.mid, None, alpha=a))
         for (px, pz, kind) in self.props:
             x = px - t * self.speed
-            x = (x + 6) % 12 - 6
+            x = (x + 6) % 12 - 6; a = self.fade(x)
+            if a <= 0: continue
             if kind == "tree":
-                for k in range(1, 4): o.append(self.block_obj(x, k, pz, "log_top", "log"))
+                for k in range(1, 4): o.append(self.block_obj(x, k, pz, "log_top", "log", alpha=a))
                 for dx in (-1, 0, 1):
                     for dz in (-1, 0, 1):
-                        o.append(self.block_obj(x + dx, 4, pz + dz, "leaves"))
-                o.append(self.block_obj(x, 5, pz, "leaves"))
+                        o.append(self.block_obj(x + dx, 4, pz + dz, "leaves", alpha=a))
+                o.append(self.block_obj(x, 5, pz, "leaves", alpha=a))
             else:
-                o.append(self.block_obj(x, 1, pz, kind[0], kind[1] if len(kind) > 1 else None))
+                o.append(self.block_obj(x, 1, pz, kind[0], kind[1] if len(kind) > 1 else None, alpha=a))
         pose = walk_pose(t, 9, 0.7)
         o.append((cam.depth(0, 0.5, 0) + 0.5, lambda lay: self.fig.draw(lay, cam, (0, 0.5 + 0.04 * abs(math.sin(t * 9)), 0), 0, pose)))
         return o
