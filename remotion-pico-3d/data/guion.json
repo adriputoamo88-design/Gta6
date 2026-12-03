@@ -1,0 +1,113 @@
+{
+  "config": {
+    "canal": "BLOQUE A BLOQUE",
+    "titulo": "Lo que había debajo era mortal",
+    "fecha": "2026-12-03",
+    "nicho": "Tecnología",
+    "audio": "audio/narracion.mp3",
+    "musica": "audio/musica.mp3",
+    "efectos": {
+      "picar": "audio/efectos/picar.mp3",
+      "romper": "audio/efectos/romper.mp3",
+      "recoger": "audio/efectos/recoger.mp3",
+      "caida": "audio/efectos/caida.mp3",
+      "lava": "audio/efectos/lava.mp3",
+      "arder": "audio/efectos/arder.mp3",
+      "latido": "audio/efectos/latido.mp3",
+      "reaparecer": "audio/efectos/reaparecer.mp3",
+      "agua": "audio/efectos/agua.mp3",
+      "paso": "audio/efectos/paso.mp3",
+      "acierto": "audio/efectos/acierto.mp3",
+      "error": "audio/efectos/error.mp3"
+    },
+    "fuente": "fonts/Montserrat-Black.ttf",
+    "colores": {
+      "fondo": "#0B1020",
+      "principal": "#3FE0F0",
+      "acento": "#FF6B1A",
+      "texto": "#F4F7FB"
+    }
+  },
+  "escenas": [
+    {
+      "id": "e01",
+      "texto": "Imagina que llevas doce diamantes encima… y rompes un solo bloque.",
+      "animacion": "DoceDiamantes"
+    },
+    {
+      "id": "e02",
+      "texto": "Lo que había debajo era mortal.",
+      "animacion": "DebajoMortal"
+    },
+    {
+      "id": "e03",
+      "texto": "Eso le pasó a Pico.",
+      "animacion": "ConocePico"
+    },
+    {
+      "id": "e04",
+      "texto": "Llevaba toda la tarde en las profundidades, y cada bloque era un diamante más.",
+      "animacion": "TardeDeDiamantes"
+    },
+    {
+      "id": "e05",
+      "texto": "Entonces pensó: «Uno más y me voy».",
+      "animacion": "UnoMas"
+    },
+    {
+      "id": "e06",
+      "texto": "Y para bajar rápido, hizo lo que nunca hay que hacer: picar justo debajo de sus pies.",
+      "animacion": "PicaDebajo"
+    },
+    {
+      "id": "e07",
+      "texto": "Debajo había una cueva.",
+      "animacion": "HabiaCueva"
+    },
+    {
+      "id": "e08",
+      "texto": "Y al fondo… lava.",
+      "animacion": "AlFondoLava"
+    },
+    {
+      "id": "e09",
+      "texto": "Cayó, y todo ardió: los diamantes, el pico, la armadura.",
+      "animacion": "TodoArdio"
+    },
+    {
+      "id": "e10",
+      "texto": "En la lava solo se salvan los objetos de netherita.",
+      "animacion": "SoloNetherita"
+    },
+    {
+      "id": "e11",
+      "texto": "Reapareció en su cama, sin nada.",
+      "animacion": "Reaparece"
+    },
+    {
+      "id": "e12",
+      "texto": "Solo le quedaba una lección.",
+      "animacion": "LaLeccion"
+    },
+    {
+      "id": "e13",
+      "texto": "Nunca piques justo debajo de ti: baja en escalera.",
+      "animacion": "BajaEnEscalera"
+    },
+    {
+      "id": "e14",
+      "texto": "Y lleva siempre un cubo de agua: convierte la lava en obsidiana o en roca.",
+      "animacion": "CuboDeAgua"
+    },
+    {
+      "id": "e15",
+      "texto": "¿Te ha pasado algo así?",
+      "animacion": "TeHaPasado"
+    },
+    {
+      "id": "e16",
+      "texto": "Cuéntamelo en comentarios, y sígueme para la próxima historia.",
+      "animacion": "Siguenos"
+    }
+  ]
+}
