@@ -334,4 +334,5 @@ PRON = [
  ("Rob Nelson", "Rob Nélson"), ("VGC", "uve ge ce"), ("Rockstar North", "Rócstar Norz"),
  ("Valorant", "Válorant"),
  ("Justice", "Yustís"),
+ ("Digital Foundry", "Díyital Fáundri"), ("Stephen Donkin", "Stíven Dónkin"), ("Kotaku", "Kotáku"),
 ]

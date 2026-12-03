@@ -35,3 +35,5 @@
 | 2026-12-02 | e15-ventas-oficiales | OFICIAL: GTA 6 vendió 32,5 MILLONES antes de salir y 3.790 MILLONES el primer día | Mié 02/12 · 18:00 |
 | 2026-12-02 | s15-banda-sonora-justice | La BANDA SONORA de GTA 6 la ha hecho JUSTICE 🎧 #Shorts | Mié 02/12 · 21:00 |
 | 2026-12-02 | e14 (corregido) | Re-render de e14 con las cifras oficiales | — |
+| 2026-12-03 | e16-segundo-parche-graficos | NUEVO PARCHE de GTA 6: +100 arreglos… ¿y PEORES GRÁFICOS? | Jue 03/12 · 18:00 |
+| 2026-12-03 | s16-casinos-cerrados | ¿Por qué los CASINOS de GTA 6 están CERRADOS? 🎰 #Shorts | Jue 03/12 · 21:00 |
