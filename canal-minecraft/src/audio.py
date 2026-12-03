@@ -21,7 +21,7 @@ PRON = [
     ("Warden", "Uórden"), ("sculk", "esculk"), ("F3", "efe tres"), ("1.18", "uno punto dieciocho"),
     ("1.17", "uno punto diecisiete"), ("Netherite", "Néziraít"), ("Nether", "Néder"), ("End", "End"),
     ("Ender Dragon", "Énder Drágon"), ("Anti-creepers", "Anti crípers"), ("Herobrine", "Jérobrain"), ("Ghast feliz", "Gást feliz"), ("Pre-Release", "Pri rilís"), ("slimes", "esláims"), ("slime", "esláim"), ("chunks", "chonks"), ("chunk", "chonk"), ("seed", "sid"), ("Breeze", "Bris"), ("breeze", "bris"), ("MineCon", "Máincon"), ("Notch", "Noch"), ("Markus Persson", "Márkus Pérson"), ("1.0", "uno punto cero"), ("Dinnerbone", "Díner bon"), ("jeb", "yeb"), ("shulkers", "shúlkers"), ("shulker", "shúlker"), ("piglins", "píglins"), ("piglin", "píglin"), ("ghasts", "gásts"), ("ghast", "gást"), ("netherita", "neterita"), ("Enderman", "Énderman"), ("blaze", "bléis"), ("blazes", "bléises"), ("creeper", "críper"), ("creepers", "crípers"), ("Ender", "Énder"), ("YouTube", "Yutub"), ("mods", "mods"),
-    ("Toque de seda", "Toque de seda"), ("Bloque a Bloque", "Bloque a Bloque"), ("XP", "equis pe"),
+    ("Cave Game", "Kéiv Guéim"), ("Order of the Stone", "Órder of de Stóun"), ("C418", "Ce cuatro dieciocho"), ("Toque de seda", "Toque de seda"), ("Bloque a Bloque", "Bloque a Bloque"), ("XP", "equis pe"),
 ]
 
 
