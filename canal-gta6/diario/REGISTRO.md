@@ -37,3 +37,5 @@
 | 2026-12-02 | e14 (corregido) | Re-render de e14 con las cifras oficiales | — |
 | 2026-12-03 | e16-segundo-parche-graficos | NUEVO PARCHE de GTA 6: +100 arreglos… ¿y PEORES GRÁFICOS? | Jue 03/12 · 18:00 |
 | 2026-12-03 | s16-casinos-cerrados | ¿Por qué los CASINOS de GTA 6 están CERRADOS? 🎰 #Shorts | Jue 03/12 · 21:00 |
+| 2026-12-04 | e17-no-hubo-downgrade | GTA 6 NO ha empeorado sus gráficos: ERAN LAS NUBES (Digital Foundry lo explica) | Vie 04/12 · 18:00 |
+| 2026-12-04 | s17-parche-por-fases | ¿NO te llega el PARCHE de GTA 6? Es normal ⏳ #Shorts | Vie 04/12 · 21:00 |
