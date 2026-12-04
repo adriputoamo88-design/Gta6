@@ -182,3 +182,20 @@ El encargo pedía no hacer preguntas. Cuando algo no estaba claro, tomé la deci
 ## Render
 - `remotion.config.ts` usa el renderizador OpenGL «angle», con salida H.264, CRF 18 y fotogramas JPEG al 92 %.
 - Si un equipo sin tarjeta gráfica da error de WebGL o fotogramas en negro, añade `--gl=swangle`. Así se probó aquí: `npm run render -- --gl=swangle` y `npm run render -- Vertical --gl=swangle`.
+
+## Qué se ha comprobado
+- `npm run validar` muestra `OK`. Comprueba:
+  - que cada escena tiene su animación registrada en `data/animaciones.json` y exportada en `src/Animaciones.tsx`;
+  - que cada escena tiene su tramo;
+  - que los tramos no se solapan;
+  - que existen todos los archivos de `public/` a los que se hace referencia.
+- `tsc --noEmit` pasa sin errores.
+- Se revisaron fotogramas de todas las escenas en horizontal y en vertical:
+  - que ningún árbol ni bloque tape la cámara;
+  - que Pico no tape al enderman cuando los dos tienen que verse;
+  - que los textos no toquen los bordes ni tapen la cara de los personajes;
+  - que el enderman se lea sobre la noche;
+  - que el botón final no tape a Pico.
+- Se hicieron los dos renders completos y se comprobaron:
+  - duración de 42,2 s (1265 fotogramas) en los dos formatos;
+  - mezcla final a −16 LUFS con pico de −2 dBFS, sin saturar en los golpes ni en el chapuzón.
