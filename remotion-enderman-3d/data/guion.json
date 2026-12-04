@@ -1,0 +1,131 @@
+{
+  "config": {
+    "canal": "BLOQUE A BLOQUE",
+    "titulo": "Nunca lo mires a los ojos",
+    "fecha": "2026-12-04",
+    "nicho": "Historia",
+    "audio": "audio/narracion.mp3",
+    "musica": "audio/musica.mp3",
+    "efectos": {
+      "teletransporte": "audio/efectos/teletransporte.mp3",
+      "chillido": "audio/efectos/chillido.mp3",
+      "temblor": "audio/efectos/temblor.mp3",
+      "latido": "audio/efectos/latido.mp3",
+      "golpe": "audio/efectos/golpe.mp3",
+      "chapuzon": "audio/efectos/chapuzon.mp3",
+      "dano": "audio/efectos/dano.mp3",
+      "paso": "audio/efectos/paso.mp3",
+      "carrera": "audio/efectos/carrera.mp3",
+      "brillo": "audio/efectos/brillo.mp3",
+      "pop": "audio/efectos/pop.mp3",
+      "acierto": "audio/efectos/acierto.mp3",
+      "viento": "audio/efectos/viento.mp3",
+      "susto": "audio/efectos/susto.mp3",
+      "zumbido": "audio/efectos/zumbido.mp3"
+    },
+    "fuente": "fonts/Montserrat-Black.ttf",
+    "colores": {
+      "fondo": "#0B0817",
+      "principal": "#C77DFF",
+      "acento": "#FF9F1C",
+      "texto": "#F4F0FF"
+    }
+  },
+  "escenas": [
+    {
+      "id": "e01",
+      "texto": "Nunca lo mires a los ojos, si no quieres que te pase como a Pico.",
+      "animacion": "NuncaLoMires"
+    },
+    {
+      "id": "e02",
+      "texto": "A este mob le basta con medio segundo para elegirte como presa.",
+      "animacion": "MedioSegundo"
+    },
+    {
+      "id": "e03",
+      "texto": "Y Pico no lo sabía.",
+      "animacion": "PicoNoLoSabia"
+    },
+    {
+      "id": "e04",
+      "texto": "Era de noche.",
+      "animacion": "EraDeNoche"
+    },
+    {
+      "id": "e05",
+      "texto": "Entre los árboles, una figura negra, altísima, de ojos morados.",
+      "animacion": "FiguraEntreArboles"
+    },
+    {
+      "id": "e06",
+      "texto": "Pico la miró.",
+      "animacion": "PicoLaMiro"
+    },
+    {
+      "id": "e07",
+      "texto": "El enderman tembló, abrió la boca… y desapareció.",
+      "animacion": "TemblaYDesaparece"
+    },
+    {
+      "id": "e08",
+      "texto": "Pico se dio la vuelta.",
+      "animacion": "SeDaLaVuelta"
+    },
+    {
+      "id": "e09",
+      "texto": "Lo tenía justo detrás.",
+      "animacion": "JustoDetras"
+    },
+    {
+      "id": "e10",
+      "texto": "Corrió.",
+      "animacion": "Corrio"
+    },
+    {
+      "id": "e11",
+      "texto": "Pero el enderman se teletransportaba una y otra vez, cada vez más cerca.",
+      "animacion": "Teletransportes"
+    },
+    {
+      "id": "e12",
+      "texto": "Pico vio un río y saltó.",
+      "animacion": "SaltaAlRio"
+    },
+    {
+      "id": "e13",
+      "texto": "El enderman no lo siguió: el agua le hace daño.",
+      "animacion": "AguaLeHaceDano"
+    },
+    {
+      "id": "e14",
+      "texto": "Si ya lo has mirado, busca agua.",
+      "animacion": "BuscaAgua"
+    },
+    {
+      "id": "e15",
+      "texto": "¿Y para mirarlo sin peligro?",
+      "animacion": "SinPeligro"
+    },
+    {
+      "id": "e16",
+      "texto": "Una calabaza tallada en la cabeza.",
+      "animacion": "CalabazaTallada"
+    },
+    {
+      "id": "e17",
+      "texto": "¿Tú lo habrías mirado?",
+      "animacion": "TuLoHabriasMirado"
+    },
+    {
+      "id": "e18",
+      "texto": "Dímelo en comentarios y sígueme.",
+      "animacion": "DimeloYSigueme"
+    },
+    {
+      "id": "e19",
+      "texto": "Y recuerda…",
+      "animacion": "YRecuerda"
+    }
+  ]
+}
