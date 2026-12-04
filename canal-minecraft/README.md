@@ -43,6 +43,8 @@ Vídeo vertical de 1080x1920 que dura menos de 60 s. El diseño respeta las zona
 | 034 | 03/12 19:00 | MANZANAS DE ORO en Minecraft: cómo se hacen y el truco del ZOMBI 🍎 | 38 s |
 | 035 | 04/12 14:00 | 5 RETOS de Minecraft para jugar con tus AMIGOS 🎮 | 49 s |
 | 036 | 04/12 19:00 | 5 CURIOSIDADES de Minecraft que casi nadie sabe 🤯 | 50 s |
+| 037 | 05/12 14:00 | DIAMANTE vs NETHERITA: ¿merece la pena mejorar? ⚔️ | 48 s |
+| 038 | 05/12 19:00 | THE DEEP FREEZE, a un paso: sale la Release Candidate 🧊 | 39 s |
 
 - `shorts/NNN-....mp4`: el Short listo para subir.
 - `shorts/metadatos/NNN-....txt`: título (con #shorts), descripción, etiquetas y hora de publicación.

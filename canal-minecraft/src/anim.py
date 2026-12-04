@@ -477,9 +477,29 @@ class Build(Scene):
         self.fig = Figure("minero", held=sc.get("tool")) if sc.get("char", True) else None
         self.cpos = tuple(sc.get("char_pos", (-1.6, 0.5, 1.6)))
         self.cat = Cat() if sc.get("cat") else None
+        # objetos sueltos que caen (p. ej. a la lava). burn=True: se queman y desaparecen.
+        self.items = []
+        for it in sc.get("items", []):
+            it = dict(it); it.setdefault("t0", 0.6)
+            if it.get("burn"):
+                it["tb"] = it["t0"] + it.get("burn_after", 1.2)
+                p = (it["pos"][0], it["pos"][1] + 0.15, it["pos"][2])
+                self.parts.burst(it["tb"], p, [(255, 140, 30), (255, 205, 70), (230, 70, 20)], n=24, speed=1.0, up=2.8, size=(6, 12), life=(0.4, 0.9), g=-2.0)
+                self.parts.smoke(it["tb"] + 0.05, p, n=8, col=(120, 108, 102))
+                self.sfx.append((it["tb"], "break"))
+            self.sfx.append((it["t0"] + 0.4, "pop"))
+            self.items.append(it)
 
     def objects(self, t):
         o = []; cam = self.cam
+        for it in self.items:
+            if t < it["t0"] or ("tb" in it and t >= it["tb"] + 0.1): continue
+            x, y, z = it["pos"]; yy = y + (1 - ease((t - it["t0"]) / 0.45)) * 2.5
+            S = int(cam.bs * it.get("size", 0.6))
+            glow = it.get("glow")
+            if "tb" in it and t > it["tb"] - 0.5: glow = (255, 110, 20)
+            o.append((cam.depth(x, y, z) + 0.3, lambda lay, x=x, yy=yy, z=z, it=it, S=S, glow=glow:
+                      draw_item(lay, cam, (x, yy, z), t, it["name"], S, spin=False, glow=glow)))
         for (spec, tt) in zip(self.blocks, self.times):
             if t < tt: continue
             x, y, z, top = spec[:4]; side = spec[4] if len(spec) > 4 else None
@@ -635,13 +655,14 @@ class Explode(Scene):
 
 
 class Mob(Scene):
-    """Un mob en la isla. action: idle, walk, throw (lanza un proyectil), storm (cae un rayo)."""
+    """Un mob en la isla. action: idle, walk, throw (lanza un proyectil), storm (cae un rayo).
+    held: objeto en la mano del mob. hero_held: objeto en la mano del héroe."""
     def __init__(self, sc, th, dur, W, H):
         water = tuple(sc.get("water", ()))
         super().__init__(sc, th, dur, W, H, kind=sc.get("ground", "grass"), water=water)
         self.fig = Figure(sc.get("mob", "zombi"), held=sc.get("held"))
         self.action = sc.get("action", "idle"); self.mpos = tuple(sc.get("mob_pos", (-0.8, 0.5, -0.8)))
-        self.hero = Figure("minero", shield=sc.get("shield", False)) if sc.get("hero") else None
+        self.hero = Figure("minero", held=sc.get("hero_held"), shield=sc.get("shield", False)) if sc.get("hero") else None
         self.hpos = tuple(sc.get("hero_pos", (1.5, 0.5, 1.5)))
         self.tt = sc.get("act_t", min(1.6, dur * 0.4))
         if self.action == "throw": self.sfx.append((self.tt, "pop"))
@@ -676,7 +697,7 @@ class Mob(Scene):
         o.append((cam.depth(x, y, z) + 0.5, lambda lay, pose=pose, p=(x, y, z): self.fig.draw(lay, cam, p, self.sc.get("mob_yaw", 45), pose,
                                                                                          flash=max(0, 1 - (t - self.tt) / 0.3) if self.action == "storm" and t > self.tt else 0)))
         if self.hero:
-            hp = dict(arm_l=1.3 if self.hero.shield else 0.1, arm_r=0.2)
+            hp = dict(arm_l=1.3 if self.hero.shield else 0.1, arm_r=0.2 if not self.hero.held else 0.9 + 0.15 * math.sin(t * 3))
             if self.sc.get("thrower") == "hero":
                 ph = clamp((t - self.tt + 0.35) / 0.35)
                 hp = dict(arm_r=2.6 - 2.0 * ph if t > self.tt - 0.35 else 0.4, arm_l=0.1)

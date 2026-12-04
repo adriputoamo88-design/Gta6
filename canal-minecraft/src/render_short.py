@@ -58,6 +58,8 @@ def build_scene(sc, th, dur):
             sp = text_img(sc["splash"], SILK, 44, fill=GOLD, shadow_col=(62, 52, 0)).rotate(14, expand=True, resample=Image.BICUBIC)
             sps = {k: sp.resize((int(sp.width * (0.9 + k * 0.015)), int(sp.height * (0.9 + k * 0.015))), Image.BILINEAR) for k in range(12)}
             sx, sy = min(W - 120 - sp.width // 2, CX + big.width // 2 - 40), 880
+            if big.height > 170:  # título en dos líneas: el lema va encima, sin tapar el texto
+                sy = 900 - big.height // 2 - sp.height // 2 + 6
             def dsplash(fr, lt, sps=sps, sx=sx, sy=sy):
                 if lt < 0.8: return
                 im = sps[int((math.sin((lt - 0.8) * 7) * 0.5 + 0.5) * 11.99)]; fr.paste(im, (sx - im.width // 2, sy - im.height // 2), im)

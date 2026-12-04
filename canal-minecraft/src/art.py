@@ -532,6 +532,8 @@ def sprite_tool(kind, material="diamond"):
 
 
 SPRITE_MAPS = {
+    "netherite_scrap": (["...kkkk...", "..kmllmk..", ".kmlwlmdk.", "kmmllmmddk", "kdmmmmdmdk", "kmdmmdmmdk", ".kdmmmmdk.", "..kkdddk..", "....kkk..."],
+                        dict(k=(30, 22, 24), d=(70, 52, 50), m=(98, 74, 68), l=(132, 104, 94), w=(176, 150, 136))),
     "diamond": (["....kkkkkk....", "...kwllmmmk...", "..kwlllmmmdk..", ".kwllllmmmmdk.", "kkkkkkkkkkkkkk",
                  ".kllmmmmmmmdk.", "..kllmmmmmdk..", "...klmmmmdk...", "....klmmdk....", ".....klmdk....", "......kdk.....", ".......k......"],
                 dict(k=(14, 70, 66), w=(235, 255, 252), l=(160, 250, 236), m=(74, 222, 206), d=(30, 150, 140))),
