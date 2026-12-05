@@ -195,25 +195,25 @@ export const CadaTresNoches: Animacion = {
 // Contrapicado al cielo: se abren unos ojos verdes, la silueta da vueltas… y baja en picado hacia la cámara.
 const R3 = { ojos: 26, titular: 43, picado: 66, llega: 92 };
 const CAM3: V3 = [1.5, 1.7, 9.0];
-const CIELO3: V3 = [-1.0, 21.0, -9.0];
+const CIELO3: V3 = [0.0, 11.5, -8.0];
 export const AlgoMortal: Animacion = {
   plano: (f, d) => {
     const t = easeIO(f / d);
     const ojos = sube(f, R3.ojos, 10);
     let ph: EstadoPhantom;
-    if (f < R3.picado) ph = enCirculo(CIELO3, 5.5, 0.05, 1.2, f, { ojos: 0.4 + 1.3 * ojos, aparece: 1 });
+    if (f < R3.picado) ph = enCirculo(CIELO3, 4.2, 0.05, 1.2, f, { ojos: 0.4 + 1.3 * ojos, aparece: 1, escala: 1.5 });
     else {
-      const desde = enCirculo(CIELO3, 5.5, 0.05, 1.2, R3.picado).pos;
+      const desde = enCirculo(CIELO3, 4.2, 0.05, 1.2, R3.picado).pos;
       const k = clamp((f - R3.picado) / (R3.llega - R3.picado));
       const destino: V3 = [CAM3[0] - 0.1, CAM3[1] + 0.35, CAM3[2] - 0.9];
-      ph = enLinea(desde, destino, k * k, f, { ojos: 2, fuerzaAleteo: 0.35 });
+      ph = enLinea(desde, destino, k * k, f, { ojos: 2, fuerzaAleteo: 0.35, escala: 1.5 });
     }
-    const mira = mezclaV(CIELO3, [0, 16, -6], t);
+    const mira = mezclaV(CIELO3, [0.3, 10.5, -6], t);
     return {
       pos: CAM3, mira: f < R3.picado ? mira : mezclaV(mira, ph.pos, sube(f, R3.picado, 12) * 0.6), fov: 56, kV: 1, fovV: 76,
       phantoms: [ph],
       peligro: 0.25 + 0.6 * sube(f, R3.titular, 30),
-      destello: pulso(f, R3.llega, 8) * 0.8, colorDestello: COLORES.principal,
+      destello: pulso(f, R3.llega, 8) * 0.55, colorDestello: COLORES.principal,
       negro: f >= R3.llega ? 0.35 * pulso(f, R3.llega, 6) : 0,
       ...nocheCon(LUNA_N),
     };
@@ -580,7 +580,7 @@ export const SiNoQuieresVerlos: Animacion = {
       };
     }
     const g = f - R15.corte;
-    const tumb = lerp(0.25, 1, easeIO(clamp(g / 10)));
+    const tumb = lerp(0.55, 1, easeIO(clamp(g / 8)));
     const t = easeIO(g / (d - R15.corte));
     return {
       pos: mezclaV([8.0, 2.8, -0.1], [7.7, 2.6, -0.4], t), mira: [5.1, 0.85, -2.5], fov: 46, kV: 1, fovV: 72,
@@ -661,7 +661,7 @@ export const LeTienenMiedo: Animacion = {
       gato: gato(G16, mirarA(G16, [FUERA[0] - 1, 3, FUERA[2] - 3]), f < R17.bufa ? "sentado" : "erizado", f + 80, { boca: f >= R17.bufa && f < R17.bufa + 26 ? 1 : 0 }),
       phantoms: phs,
       peligro: 0.35 * (1 - sube(f, R17.huyen, 14)),
-      ...nocheCon(LUNA_N),
+      ...nocheCon([0.66, 0.37, -0.65]),
     };
   },
   Capa: ({ plano }) => {
