@@ -192,3 +192,6 @@ El encargo pedía no hacer preguntas. Cuando algo no estaba claro, tomé la deci
   - que los textos no toquen los bordes ni tapen a los personajes ni a los phantoms;
   - que el sol y la casa entren a la vez en el amanecer vertical;
   - que el botón final no tape a Pico ni al gato.
+- Se hicieron los dos renders completos (con `--gl=swangle`) y se comprobaron:
+  - 1288 fotogramas a 30 fps (42,9 s) en los dos formatos;
+  - mezcla final a −17,7 LUFS con pico de −2,6 dBFS, sin saturar en los golpes ni en el fuego.
