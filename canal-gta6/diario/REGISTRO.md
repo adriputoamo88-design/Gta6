@@ -39,3 +39,5 @@
 | 2026-12-03 | s16-casinos-cerrados | ¿Por qué los CASINOS de GTA 6 están CERRADOS? 🎰 #Shorts | Jue 03/12 · 21:00 |
 | 2026-12-04 | e17-no-hubo-downgrade | GTA 6 NO ha empeorado sus gráficos: ERAN LAS NUBES (Digital Foundry lo explica) | Vie 04/12 · 18:00 |
 | 2026-12-04 | s17-parche-por-fases | ¿NO te llega el PARCHE de GTA 6? Es normal ⏳ #Shorts | Vie 04/12 · 21:00 |
+| 2026-12-05 | e18-secretos-leonida | 5 SECRETOS de GTA 6 que los jugadores ya han encontrado (OVNI incluido) | Sáb 05/12 · 12:00 |
+| 2026-12-05 | s18-perro-rescatador | En GTA 6 te puede RESCATAR un PERRO… en moto de agua 🐶 #Shorts | Sáb 05/12 · 20:00 |
