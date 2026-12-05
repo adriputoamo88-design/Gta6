@@ -469,6 +469,7 @@ class Build(Scene):
         super().__init__(sc, th, dur, W, H, kind=sc.get("ground", "grass"), nx=sc.get("nx", 2), nz=sc.get("nz", 2),
                          bs=sc.get("bs", 190), lava=tuple(sc.get("lava", ())), water=tuple(sc.get("water", ())))
         self.blocks = sc["blocks"]
+        self.drop = sc.get("drop", 3.0)  # desde cuántos bloques de altura caen (menos en construcciones altas, para no pasar por el texto)
         n = len(self.blocks); end = sc.get("end_frac", 0.6) * dur
         self.times = [0.5 + i * (end - 0.5) / max(1, n - 1) for i in range(n)] if n > 1 else [0.6]
         self.sfx += [(tt + 0.25, "place") for tt in self.times]
@@ -504,7 +505,7 @@ class Build(Scene):
             if t < tt: continue
             x, y, z, top = spec[:4]; side = spec[4] if len(spec) > 4 else None
             a = (t - tt) / 0.5
-            dy = (1 - bounce(a)) * 3.0
+            dy = (1 - bounce(a)) * self.drop
             if top == "fence":
                 o.append((cam.depth(x, y, z), lambda lay, x=x, y=y, z=z, dy=dy: self.fence(lay, x, y + dy, z)))
             elif top == "torch":

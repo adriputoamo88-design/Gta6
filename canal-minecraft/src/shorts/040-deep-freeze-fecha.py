@@ -37,10 +37,10 @@ SHORT = dict(
              say="Y el Frostbite, un zombi congelado que te lanza bolas de hielo."),
         dict(t="scene", anim="build", ground="ice", end_frac=0.75, char_pos=(-1.6, 0.5, 1.6),
              blocks=[(-1, 1, -1, "ice_bricks"), (0, 1, -1, "ice_bricks"), (1, 1, -1, "ice_bricks"), (-1, 2, -1, "snow_bricks"), (0, 2, -1, "snow_bricks"),
-                     (1, 2, -1, "snow_bricks"), (-1, 3, -1, "calcite"), (1, 3, -1, "calcite")],
+                     (1, 2, -1, "snow_bricks"), (1, 1, 0, "calcite"), (1, 1, 1, "calcite")],
              badge="PARA CONSTRUIR", h="BLOQUES NUEVOS", s="Ladrillos de hielo y de nieve, y calcita",
              say="Además, trae bloques nuevos para construir: ladrillos de hielo compacto y de nieve, y bloques de calcita."),
-        dict(t="card", warn=True, h="HORA SIN CONFIRMAR", s="Mojang solo ha dado el día", hero=("sprite", "clock"), glowcol=(140, 210, 255),
+        dict(t="card", warn=True, h="HORA SIN CONFIRMAR", s="Mojang solo ha dado el día", hero=("sprite", "hourglass"), glowcol=(140, 210, 255),
              say="¿La hora? Mojang todavía no la ha dicho. Sígueme y te aviso en cuanto salga."),
     ],
 )
