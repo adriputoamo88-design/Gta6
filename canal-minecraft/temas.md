@@ -44,11 +44,13 @@ Marca con `[x]` lo publicado y pon el número del vídeo.
 - [x] 036 · 5 curiosidades que casi nadie sabe (Short animado, idea del usuario, 04/12/2026)
 - [x] 037 · Diamante vs. netherita: ¿merece la pena mejorar? (Short animado, idea del usuario, 05/12/2026)
 - [x] 038 · Noticia: sale la Release Candidate 1 de The Deep Freeze (Short animado, 05/12/2026)
+- [x] 039 · Cómo construir una mansión en 6 pasos (Short animado, idea del usuario, 06/12/2026)
+- [x] 040 · Noticia: The Deep Freeze ya tiene fecha, el 8 de diciembre (Short animado, 06/12/2026)
 
 ## Próximos (en orden de prioridad)
 ### ⭐ Ideas del usuario (van primero) · guiones de ~1 minuto en guiones/guiones-1-minuto.md
-- [ ] Construcción: cómo construir una mansión paso a paso (guion 4)
 - [ ] Comparación: Java vs. Bedrock (guion 5)
+- [ ] Mansión, parte 2: el truco de luz para que de noche parezca de película (prometido al final del Short 039)
 
 ### Guías con muchas búsquedas
 - [ ] Granja de cultivos automática con aldeanos (comprobar bien cómo se recogen los cultivos en Java y en Bedrock antes de hacerla)
@@ -72,6 +74,5 @@ Marca con `[x]` lo publicado y pon el número del vídeo.
 - [ ] Redstone para principiantes: puerta automática con 5 bloques
 
 ### Noticias (cuando toque)
-- [ ] The Deep Freeze: fecha de salida confirmada (cuando Mojang la anuncie)
 - [ ] The Deep Freeze ya disponible: cómo encontrar las cuevas de hielo
 - [ ] Resumen de cada snapshot o Preview nueva con cambios importantes
