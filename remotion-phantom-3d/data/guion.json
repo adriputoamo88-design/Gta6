@@ -1,0 +1,142 @@
+{
+  "config": {
+    "canal": "BLOQUE A BLOQUE",
+    "titulo": "Algo baja del cielo",
+    "fecha": "2026-12-05",
+    "nicho": "Historia",
+    "audio": "audio/narracion.mp3",
+    "musica": "audio/musica.mp3",
+    "efectos": {
+      "chillido": "audio/efectos/chillido.mp3",
+      "aleteo": "audio/efectos/aleteo.mp3",
+      "picado": "audio/efectos/picado.mp3",
+      "golpe": "audio/efectos/golpe.mp3",
+      "dano": "audio/efectos/dano.mp3",
+      "fuego": "audio/efectos/fuego.mp3",
+      "maullido": "audio/efectos/maullido.mp3",
+      "bufido": "audio/efectos/bufido.mp3",
+      "puerta": "audio/efectos/puerta.mp3",
+      "bloque": "audio/efectos/bloque.mp3",
+      "bostezo": "audio/efectos/bostezo.mp3",
+      "latido": "audio/efectos/latido.mp3",
+      "viento": "audio/efectos/viento.mp3",
+      "paso": "audio/efectos/paso.mp3",
+      "carrera": "audio/efectos/carrera.mp3",
+      "brillo": "audio/efectos/brillo.mp3",
+      "pop": "audio/efectos/pop.mp3",
+      "acierto": "audio/efectos/acierto.mp3",
+      "susto": "audio/efectos/susto.mp3",
+      "zumbido": "audio/efectos/zumbido.mp3",
+      "amanecer": "audio/efectos/amanecer.mp3"
+    },
+    "fuente": "fonts/Montserrat-Black.ttf",
+    "colores": {
+      "fondo": "#070C1C",
+      "principal": "#8CFF6B",
+      "acento": "#FFB238",
+      "texto": "#F2F6FF"
+    }
+  },
+  "escenas": [
+    {
+      "id": "e01",
+      "texto": "Duerme.",
+      "animacion": "Duerme"
+    },
+    {
+      "id": "e02",
+      "texto": "Aunque sea una vez cada tres noches.",
+      "animacion": "CadaTresNoches"
+    },
+    {
+      "id": "e03",
+      "texto": "Si no, algo mortal bajará del cielo a por ti.",
+      "animacion": "AlgoMortal"
+    },
+    {
+      "id": "e04",
+      "texto": "Pico no durmió.",
+      "animacion": "PicoNoDurmio"
+    },
+    {
+      "id": "e05",
+      "texto": "Llevaba tres noches construyendo su torre, sin pisar la cama.",
+      "animacion": "TresNochesTorre"
+    },
+    {
+      "id": "e06",
+      "texto": "Entonces oyó un chillido allá arriba.",
+      "animacion": "UnChillido"
+    },
+    {
+      "id": "e07",
+      "texto": "Miró al cielo: unos ojos verdes daban vueltas sobre él.",
+      "animacion": "OjosVerdes"
+    },
+    {
+      "id": "e08",
+      "texto": "Eran phantoms.",
+      "animacion": "EranPhantoms"
+    },
+    {
+      "id": "e09",
+      "texto": "Bajaron en picado.",
+      "animacion": "EnPicado"
+    },
+    {
+      "id": "e10",
+      "texto": "Uno le golpeó.",
+      "animacion": "UnoLeGolpeo"
+    },
+    {
+      "id": "e11",
+      "texto": "Luego otro.",
+      "animacion": "LuegoOtro"
+    },
+    {
+      "id": "e12",
+      "texto": "Pico corrió a su casa y se escondió bajo techo.",
+      "animacion": "BajoTecho"
+    },
+    {
+      "id": "e13",
+      "texto": "Aguantó hasta el amanecer.",
+      "animacion": "HastaElAmanecer"
+    },
+    {
+      "id": "e14",
+      "texto": "Con el primer rayo de sol, los phantoms ardieron.",
+      "animacion": "Ardieron"
+    },
+    {
+      "id": "e15",
+      "texto": "Si no quieres verlos, duerme.",
+      "animacion": "SiNoQuieresVerlos"
+    },
+    {
+      "id": "e16",
+      "texto": "Y si ya están ahí, un truco: ten un gato.",
+      "animacion": "TenUnGato"
+    },
+    {
+      "id": "e17",
+      "texto": "Los phantoms le tienen miedo.",
+      "animacion": "LeTienenMiedo"
+    },
+    {
+      "id": "e18",
+      "texto": "¿Cuántas noches aguantas tú sin dormir?",
+      "animacion": "CuantasNoches"
+    },
+    {
+      "id": "e19",
+      "texto": "Dímelo en comentarios y sígueme.",
+      "animacion": "DimeloYSigueme"
+    },
+    {
+      "id": "e20",
+      "texto": "Y esta noche, hazme caso…",
+      "animacion": "HazmeCaso"
+    }
+  ]
+}
