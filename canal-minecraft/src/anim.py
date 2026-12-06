@@ -463,9 +463,17 @@ class Mine(Scene):
             lay.alpha_composite(im, (int(sx - im.width / 2), int(sy - im.height / 2)))
 
 
+LIGHTS = {"glowstone": (1.0, False), "torch": (0.75, True), "lantern": (0.85, True), "glass_lit": (0.6, False)}  # radio relativo, parpadea
+
+
 class Build(Scene):
-    """Los bloques caen uno a uno y forman una estructura. effect: portal, beam, obsidian."""
+    """Los bloques caen uno a uno y forman una estructura. effect: portal, beam, obsidian.
+    night=0.75: escena de noche; los bloques de luz (piedra luminosa, antorchas, faroles, ventanas encendidas)
+    abren un círculo de luz cálida en la oscuridad, aunque queden tapados (luz escondida).
+    Tipos extra: (x, y, z, "carpet", textura) alfombra; (x, y, z, "lantern", n) farol colgado de n bloques de cadena."""
     def __init__(self, sc, th, dur, W, H):
+        self.night = sc.get("night", 0.0)
+        if self.night: sc = dict(sc, dark=sc.get("dark", 0.0))
         super().__init__(sc, th, dur, W, H, kind=sc.get("ground", "grass"), nx=sc.get("nx", 2), nz=sc.get("nz", 2),
                          bs=sc.get("bs", 190), lava=tuple(sc.get("lava", ())), water=tuple(sc.get("water", ())))
         self.blocks = sc["blocks"]
@@ -510,6 +518,10 @@ class Build(Scene):
                 o.append((cam.depth(x, y, z), lambda lay, x=x, y=y, z=z, dy=dy: self.fence(lay, x, y + dy, z)))
             elif top == "torch":
                 o.append((cam.depth(x, y, z), lambda lay, x=x, y=y, z=z, dy=dy: self.torch(lay, x, y + dy, z, t)))
+            elif top == "carpet":
+                o.append((cam.depth(x, y - 0.45, z), lambda lay, x=x, y=y, z=z, dy=dy, tx=side or "wool_red": self.carpet(lay, x, y + dy, z, tx)))
+            elif top == "lantern":
+                o.append((cam.depth(x, y, z) + 0.2, lambda lay, x=x, y=y, z=z, dy=dy, ch=(side or 0): self.lantern(lay, x, y + dy, z, t, ch)))
             else:
                 o.append(self.block_obj(x, y, z, top, side, dy=dy))
         if self.fig:
@@ -533,7 +545,81 @@ class Build(Scene):
         sp = sprite("torch", int(self.cam.bs * 0.55))
         lay.alpha_composite(sp, (int(sx - sp.width / 2), int(sy - sp.height * 0.75)))
 
+    def carpet(self, lay, x, y, z, tx):
+        """Alfombra: una capa fina (1/16 de bloque) sobre el bloque de abajo."""
+        cam = self.cam; y0 = y - 0.5; y1 = y0 + 0.07
+        P = lambda a, b, c: cam.p(a, b, c)[:2]
+        top = [P(x - 0.5, y1, z - 0.5), P(x + 0.5, y1, z - 0.5), P(x + 0.5, y1, z + 0.5), P(x - 0.5, y1, z + 0.5)]
+        fz = [P(x - 0.5, y1, z + 0.5), P(x + 0.5, y1, z + 0.5), P(x + 0.5, y0, z + 0.5), P(x - 0.5, y0, z + 0.5)]
+        fx = [P(x + 0.5, y1, z + 0.5), P(x + 0.5, y1, z - 0.5), P(x + 0.5, y0, z - 0.5), P(x + 0.5, y0, z + 0.5)]
+        xs = [p[0] for p in top + fz + fx]; ys = [p[1] for p in top + fz + fx]
+        bx, by = int(min(xs)) - 2, int(min(ys)) - 2; w, h = int(max(xs)) - bx + 3, int(max(ys)) - by + 3
+        im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); T = 64
+        k = 1 - self.dark
+        src = tex(tx).resize((T, T), Image.NEAREST).convert("RGBA")
+        loc = [(px - bx, py - by) for px, py in top]
+        warped = src.transform((w, h), Image.PERSPECTIVE, art._persp_coeffs(loc, [(0, 0), (T, 0), (T, T), (0, T)]), Image.NEAREST)
+        m = Image.new("L", (w, h), 0); ImageDraw.Draw(m).polygon(loc, fill=255); warped.putalpha(m)
+        if k < 1: warped = Image.fromarray((np.array(warped, np.float32) * [k, k, k, 1]).astype(np.uint8), "RGBA")
+        im.alpha_composite(warped)
+        d = ImageDraw.Draw(im); base = np.array(tex(tx)).reshape(-1, 3).mean(0)
+        for poly, sh in ((fz, 0.62), (fx, 0.8)):
+            d.polygon([(px - bx, py - by) for px, py in poly], fill=tuple(int(c * sh * k) for c in base) + (255,))
+        d.line(loc + [loc[0]], fill=(0, 0, 0, 70), width=2)
+        lay.alpha_composite(im, (bx, by)) if bx >= 0 and by >= 0 and bx + w <= lay.width and by + h <= lay.height else lay.paste(im, (bx, by), im)
+
+    def lantern(self, lay, x, y, z, t, chain=0):
+        """Farol colgado de una cadena que baja desde el bloque de arriba (chain: bloques de cadena entre medias)."""
+        cam = self.cam; s = cam.s
+        sx, sy, _ = cam.p(x, y - 0.1, z); hx, hy, _ = cam.p(x, y + 0.5 + chain, z)
+        sway = 0.04 * s * math.sin(t * 2.2 + x)
+        d = ImageDraw.Draw(lay)
+        bw, bh = 1.0 * s, 1.15 * s
+        top_y = sy - bh / 2 - 0.22 * s
+        n = max(2, int((top_y - hy) / (0.28 * s)))
+        for i in range(n):  # eslabones
+            cy_ = hy + (i + 0.5) * (top_y - hy) / n; cx_ = hx + (sx + sway - hx) * (i + 0.5) / n
+            if i % 2 == 0: d.ellipse([cx_ - 0.11 * s, cy_ - 0.17 * s, cx_ + 0.11 * s, cy_ + 0.17 * s], outline=(150, 156, 170), width=max(3, int(0.08 * s)))
+            else: d.line([(cx_, cy_ - 0.17 * s), (cx_, cy_ + 0.17 * s)], fill=(120, 126, 140), width=max(3, int(0.1 * s)))
+        cx = sx + sway
+        d.rectangle([cx - bw * 0.32, top_y, cx + bw * 0.32, top_y + 0.22 * s], fill=(58, 62, 72), outline=INK, width=2)
+        d.rectangle([cx - bw / 2, top_y + 0.22 * s, cx + bw / 2, top_y + 0.22 * s + bh], fill=(58, 62, 72), outline=INK, width=2)
+        f = 0.9 + 0.1 * math.sin(t * 9 + x * 3)
+        g = (255, int(190 * f), int(90 * f))
+        d.rectangle([cx - bw * 0.36, top_y + 0.22 * s + bh * 0.16, cx + bw * 0.36, top_y + 0.22 * s + bh * 0.84], fill=g)
+        d.rectangle([cx - bw * 0.14, top_y + 0.22 * s + bh * 0.3, cx + bw * 0.14, top_y + 0.22 * s + bh * 0.7], fill=(255, 240, 180))
+        d.line([(cx - bw / 2, top_y + 0.22 * s + bh * 0.5), (cx + bw / 2, top_y + 0.22 * s + bh * 0.5)], fill=(58, 62, 72), width=max(2, int(0.06 * s)))
+
+    def lights(self, t):
+        """Luces ya colocadas: (x, y, z, intensidad 0-1, radio relativo, parpadea)."""
+        out = []
+        for spec, tt in zip(self.blocks, self.times):
+            top = spec[3]
+            if top not in LIGHTS or t < tt + 0.3: continue
+            r, fl = LIGHTS[top]
+            out.append((spec[0], spec[1] - (0.1 if top == "lantern" else 0.0), spec[2], ease((t - tt - 0.3) / 0.5), r, fl))
+        return out
+
+    def night_overlay(self, lay, t):
+        base = 255 * self.night; q = 4
+        w, h = lay.width // q, lay.height // q
+        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+        dk = np.full((h, w), base, np.float32)
+        for (x, y, z, k, r, fl) in self.lights(t):
+            sx, sy, _ = self.cam.p(x, y, z)
+            R = (1.7 * r * self.cam.bs / q) * (0.94 + 0.06 * math.sin(t * 9 + x * 5) if fl else 1.0) * (0.35 + 0.65 * k)
+            dd = np.sqrt(((xx - sx / q) / R) ** 2 + ((yy - sy / q) / (R * 0.8)) ** 2)
+            v = np.clip((dd - 0.2) / 0.8, 0, 1); v = v * v * (3 - 2 * v)
+            dk = np.minimum(dk, base * (1 - k + k * v))
+        dk_im = Image.fromarray(dk.astype(np.uint8)).resize(lay.size, Image.BILINEAR)
+        A = np.array(lay.getchannel("A"), np.float32) / 255
+        dkA = np.array(dk_im, np.float32)
+        sh = Image.new("RGBA", lay.size, (6, 8, 24, 0)); sh.putalpha(Image.fromarray((dkA * A).astype(np.uint8))); lay.alpha_composite(sh)
+        warm = Image.new("RGBA", lay.size, (255, 172, 70, 0)); warm.putalpha(Image.fromarray(((base - dkA).clip(0, 255) * 0.3 * A).astype(np.uint8)))
+        lay.alpha_composite(warm)
+
     def overlay(self, lay, t):
+        if self.night: self.night_overlay(lay, t)
         if not self.effect or t < self.t_fx: return
         a = clamp((t - self.t_fx) / 0.6); cam = self.cam
         if self.effect == "portal":

@@ -46,11 +46,12 @@ Marca con `[x]` lo publicado y pon el número del vídeo.
 - [x] 038 · Noticia: sale la Release Candidate 1 de The Deep Freeze (Short animado, 05/12/2026)
 - [x] 039 · Cómo construir una mansión en 6 pasos (Short animado, idea del usuario, 06/12/2026)
 - [x] 040 · Noticia: The Deep Freeze ya tiene fecha, el 8 de diciembre (Short animado, 06/12/2026)
+- [x] 041 · Mansión, parte 2: el truco de la luz escondida (Short animado, idea del usuario, 07/12/2026)
+- [x] 042 · Comparación: Java vs. Bedrock (Short animado, idea del usuario, 07/12/2026)
 
 ## Próximos (en orden de prioridad)
 ### ⭐ Ideas del usuario (van primero) · guiones de ~1 minuto en guiones/guiones-1-minuto.md
-- [ ] Comparación: Java vs. Bedrock (guion 5)
-- [ ] Mansión, parte 2: el truco de luz para que de noche parezca de película (prometido al final del Short 039)
+- (Hechas todas las de esta lista: añade aquí las nuevas ideas del usuario.)
 
 ### Guías con muchas búsquedas
 - [ ] Granja de cultivos automática con aldeanos (comprobar bien cómo se recogen los cultivos en Java y en Bedrock antes de hacerla)
