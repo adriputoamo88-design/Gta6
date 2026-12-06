@@ -123,7 +123,7 @@ def build_scene(sc, th, dur):
             ln = text_img(wrap("\n".join(lines), MX, 48, 560), MX, 48, fill=WHITE, max_w=580)
             items.append(Item(ln, 124, y0 + 130, 0.45 + k * 0.5, "up"))
         vsb = bevel_box(130, 130, fill=GOLD, b=8); ImageDraw.Draw(vsb).text((65, 68), "VS", font=art.font(SILK, 56), fill=INK + (255,), anchor="mm")
-        items.append(Item(vsb, CX, 690, 0.4, "pop", 0.4, center=True, sfx="place"))
+        items.append(Item(vsb, 820, 670, 0.4, "pop", 0.4, center=True, sfx="place"))  # entre los dos cubos: no pisa etiquetas largas (BEDROCK, NETHERITA)
     elif t == "mob":
         items.append(Item(badge(sc.get("badge", "NUEVO MOB"), acc), CX, 290, 0.0, "pop", center=True))
         dyn.append(hero_dyn(("sprite", sc["sprite"]), 400, CX, 600, 0.05, bob=8))

@@ -360,6 +360,8 @@ class Scene:
     """Base: isla + objetos dinámicos ordenados por profundidad + zoom lento de cámara."""
     def __init__(self, sc, th, dur, W, H, bs=190, nx=2, nz=2, kind="grass", dark=0.0, oy=0.5, **kw):
         self.sc, self.th, self.dur = sc, th, dur
+        oy = sc.get("oy", oy)  # altura de la isla en pantalla (más alto = más abajo), para no pisar los textos
+        bs = sc.get("bs", bs)
         dark = sc.get("dark", dark if dark else (0.28 if th.get("music") == "noche" else 0.0))
         self.W, self.H = W, H
         self.cam = Cam(bs, W / 2, H * oy)
