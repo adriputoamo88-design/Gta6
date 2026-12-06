@@ -47,6 +47,8 @@ Vídeo vertical de 1080x1920 que dura menos de 60 s. El diseño respeta las zona
 | 038 | 05/12 19:00 | THE DEEP FREEZE, a un paso: sale la Release Candidate 🧊 | 39 s |
 | 039 | 06/12 14:00 | Tu casa de Minecraft parece una CAJA: haz una MANSIÓN en 6 pasos 🏰 | 45 s |
 | 040 | 06/12 19:00 | ¡YA ES OFICIAL! The Deep Freeze sale el 8 de diciembre 🧊 | 37 s |
+| 041 | 07/12 14:00 | Tu mansión de Minecraft brilla de noche SIN antorchas: la luz escondida ✨ | 41 s |
+| 042 | 07/12 19:00 | ¿Juegas a la edición EQUIVOCADA? Java vs Bedrock: lo que cambia ⚔️ | 47 s |
 
 - `shorts/NNN-....mp4`: el Short listo para subir.
 - `shorts/metadatos/NNN-....txt`: título (con #shorts), descripción, etiquetas y hora de publicación.
