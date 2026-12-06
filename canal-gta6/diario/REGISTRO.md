@@ -41,3 +41,5 @@
 | 2026-12-04 | s17-parche-por-fases | ¿NO te llega el PARCHE de GTA 6? Es normal ⏳ #Shorts | Vie 04/12 · 21:00 |
 | 2026-12-05 | e18-secretos-leonida | 5 SECRETOS de GTA 6 que los jugadores ya han encontrado (OVNI incluido) | Sáb 05/12 · 12:00 |
 | 2026-12-05 | s18-perro-rescatador | En GTA 6 te puede RESCATAR un PERRO… en moto de agua 🐶 #Shorts | Sáb 05/12 · 20:00 |
+| 2026-12-06 | e19-pc-insinua-take-two | ¿GTA 6 en PC? Take-Two lo INSINÚA en un documento legal | Dom 06/12 · 12:00 |
+| 2026-12-06 | s19-apps-movil | 3 APPS del móvil de GTA 6 que TIENES que usar 📱 #Shorts | Dom 06/12 · 20:00 |
