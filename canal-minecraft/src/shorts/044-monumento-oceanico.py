@@ -39,7 +39,7 @@ SHORT = dict(
              blocks=[(-1, 1, -1, "dark_prismarine"), (0, 1, -1, "dark_prismarine"), (1, 1, -1, "dark_prismarine"), (-1, 2, -1, "dark_prismarine"), (1, 2, -1, "dark_prismarine"),
                      (0, 1, 0, "gold_block"), (1, 1, 0, "gold_block"), (0, 1, 1, "gold_block"), (1, 1, 1, "gold_block"),
                      (0, 2, 0, "gold_block"), (1, 2, 0, "gold_block"), (0, 2, 1, "gold_block"), (1, 2, 1, "gold_block")],
-             badge="EL PREMIO", h="8 BLOQUES DE ORO", s="Dentro de prismarina oscura · y salas de esponjas",
+             badge="EL PREMIO", h="8 BLOQUES DE ORO", s="Escondidos en prismarina oscura",
              say="¿El premio? En la sala central hay ocho bloques de oro, escondidos dentro de prismarina oscura. Y en otras salas, esponjas."),
         dict(t="card", badge="¿YA LO HAS VISTO?", h="CUÉNTAMELO", s="Más guías de Minecraft, aquí", hero=("cube", "sea_lantern"), glint=True,
              say="¿Has entrado alguna vez en uno? Cuéntamelo en los comentarios. Sígueme para más guías."),

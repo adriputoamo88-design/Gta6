@@ -21,7 +21,7 @@ SHORT = dict(
     scenes=[
         dict(t="title", h="¡HOY SALE!", badge="THE DEEP FREEZE", splash="¡Martes 8!", hero=("cube", "packed_ice"),
              say="¿Estás listo? Hoy sale The Deep Freeze, y te digo cómo no morir en tu primera cueva de hielo."),
-        dict(t="card", badge="JAVA Y BEDROCK", h="LLEGA HOY", s="Java 26.4 · Bedrock 26.70 · hora sin confirmar", hero=("cube", "grass_top", "grass_side"),
+        dict(t="card", badge="JAVA Y BEDROCK", h="LLEGA HOY", s="Hora sin confirmar por Mojang", hero=("cube", "grass_top", "grass_side"),
              say="Llega hoy a Java y a Bedrock. Mojang no ha dicho la hora: si todavía no te sale, vuelve a mirar más tarde."),
         dict(t="scene", anim="torch", bs=189, oy=0.504, ground="ice", mob="frostbite", mobs=[(-1.8, -1.6, 200), (1.8, -1.6, 220), (1.8, 1.6, 250)], torches=[(-1.0, -0.9), (1.0, -1.1), (1.0, 0.9)],
              badge="CONSEJO 1", h="LLEVA ANTORCHAS", s="El Frostbite vive en lo más oscuro",
