@@ -43,3 +43,5 @@
 | 2026-12-05 | s18-perro-rescatador | En GTA 6 te puede RESCATAR un PERRO… en moto de agua 🐶 #Shorts | Sáb 05/12 · 20:00 |
 | 2026-12-06 | e19-pc-insinua-take-two | ¿GTA 6 en PC? Take-Two lo INSINÚA en un documento legal | Dom 06/12 · 12:00 |
 | 2026-12-06 | s19-apps-movil | 3 APPS del móvil de GTA 6 que TIENES que usar 📱 #Shorts | Dom 06/12 · 20:00 |
+| 2026-12-07 | e20-como-se-hizo | GTA 6 casi tuvo CUATRO protagonistas: lo que ha contado ROCKSTAR (sin spoilers) | Lun 07/12 · 18:00 |
+| 2026-12-07 | s20-online-40-dolares | ¿GTA 6 ONLINE costará 40 DÓLARES? Cuidado con este rumor ⚠️ #Shorts | Lun 07/12 · 21:00 |

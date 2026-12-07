@@ -337,4 +337,5 @@ PRON = [
  ("Digital Foundry", "Díyital Fáundri"), ("Stephen Donkin", "Stíven Dónkin"), ("Kotaku", "Kotáku"),
  ("Skunk Ape", "Esconk Eip"), ("Dexter", "Déxter"),
  ("GitHub", "Guítjab"),
+ ("Washington Post", "Uóshinton Póust"),
 ]
