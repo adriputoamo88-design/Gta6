@@ -49,6 +49,8 @@ Vídeo vertical de 1080x1920 que dura menos de 60 s. El diseño respeta las zona
 | 040 | 06/12 19:00 | ¡YA ES OFICIAL! The Deep Freeze sale el 8 de diciembre 🧊 | 37 s |
 | 041 | 07/12 14:00 | Tu mansión de Minecraft brilla de noche SIN antorchas: la luz escondida ✨ | 41 s |
 | 042 | 07/12 19:00 | ¿Juegas a la edición EQUIVOCADA? Java vs Bedrock: lo que cambia ⚔️ | 47 s |
+| 043 | 08/12 14:00 | ¡HOY sale The Deep Freeze! 3 consejos para no MORIR en las cuevas de hielo 🧊 | 39 s |
+| 044 | 08/12 19:00 | Hay 8 BLOQUES DE ORO escondidos bajo el mar: el monumento oceánico 🌊 | 45 s |
 
 - `shorts/NNN-....mp4`: el Short listo para subir.
 - `shorts/metadatos/NNN-....txt`: título (con #shorts), descripción, etiquetas y hora de publicación.
