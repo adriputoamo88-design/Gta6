@@ -465,7 +465,7 @@ class Mine(Scene):
             lay.alpha_composite(im, (int(sx - im.width / 2), int(sy - im.height / 2)))
 
 
-LIGHTS = {"glowstone": (1.0, False), "torch": (0.75, True), "lantern": (0.85, True), "glass_lit": (0.6, False)}  # radio relativo, parpadea
+LIGHTS = {"glowstone": (1.0, False), "torch": (0.75, True), "lantern": (0.85, True), "glass_lit": (0.6, False), "sea_lantern": (1.0, False)}  # radio relativo, parpadea
 
 
 class Build(Scene):
@@ -655,7 +655,7 @@ class Torch(Scene):
         self.torches = [(x, 0.5, z) for (x, z) in sc.get("torches", [(0.0, 0.0), (-1.3, -1.3), (1.6, 0.8)])]
         n = len(self.torches); self.tt = [0.9 + i * (dur * 0.55 - 0.9) / max(1, n - 1) for i in range(n)]
         self.sfx += [(t + 0.1, "place") for t in self.tt]
-        self.fig = Figure("zombi")
+        self.fig = Figure(sc.get("mob", "zombi"))
 
     def objects(self, t):
         o = []; cam = self.cam
