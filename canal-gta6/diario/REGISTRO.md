@@ -45,3 +45,5 @@
 | 2026-12-06 | s19-apps-movil | 3 APPS del móvil de GTA 6 que TIENES que usar 📱 #Shorts | Dom 06/12 · 20:00 |
 | 2026-12-07 | e20-como-se-hizo | GTA 6 casi tuvo CUATRO protagonistas: lo que ha contado ROCKSTAR (sin spoilers) | Lun 07/12 · 18:00 |
 | 2026-12-07 | s20-online-40-dolares | ¿GTA 6 ONLINE costará 40 DÓLARES? Cuidado con este rumor ⚠️ #Shorts | Lun 07/12 · 21:00 |
+| 2026-12-08 | e21-game-awards | GTA 6 es el MÁS NOMINADO de The Game Awards 2026: ¿se lleva el GOTY? | Mar 08/12 · 18:00 |
+| 2026-12-08 | s21-nieve-vice-city | ¿NIEVE en Vice City? Lo han encontrado en los archivos de GTA 6 ❄️ #Shorts | Mar 08/12 · 21:00 |
