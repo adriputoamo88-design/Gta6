@@ -37,9 +37,9 @@ SHORT = dict(
              say="Ponlos en la mesa de trabajo, con el corazón del mar en el centro."),
         dict(t="scene", anim="build", bs=110, oy=0.66, ground="sand", night=0.5, end_frac=0.7, char=False, drop=1.0,
              blocks=FRAME, items=[dict(name="conduit", pos=(0, 3, 0), size=0.75, glow=(120, 220, 255))],
-             badge="PASO 4", h="ACTÍVALO", s="Bajo el agua, con 16 bloques de prismarina",
+             badge="PASO 4", h="ACTÍVALO", s="Con 16 bloques de prismarina",
              say="Colócalo bajo el agua y rodéalo con un marco de prismarina: con dieciséis bloques ya se activa."),
-        dict(t="card", badge="PODER DEL CONDUCTO", h="RESPIRA, VE Y PICA", s="Y con el marco completo, ataca a los monstruos", hero=("sprite", "conduit"), glint=True,
+        dict(t="card", badge="PODER DEL CONDUCTO", h="RESPIRA, VE Y PICA", s="Con 42 bloques, ataca a los monstruos", hero=("sprite", "conduit"), glint=True,
              say="Bajo el agua respiras, ves mejor y picas más rápido. Y con el marco completo, ataca a los monstruos que se acerquen. Sígueme para más guías."),
     ],
 )
