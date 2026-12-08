@@ -50,6 +50,8 @@ Marca con `[x]` lo publicado y pon el número del vídeo.
 - [x] 042 · Comparación: Java vs. Bedrock (Short animado, idea del usuario, 07/12/2026)
 - [x] 043 · Noticia: hoy sale The Deep Freeze, 3 consejos para la primera cueva de hielo (Short animado, 08/12/2026)
 - [x] 044 · Cómo encontrar un monumento oceánico y qué hay dentro (Short animado, 08/12/2026)
+- [x] 045 · Cómo hacer un conducto y para qué sirve (Short animado, 09/12/2026)
+- [x] 046 · Cómo encontrar una mansión del bosque (Short animado, 09/12/2026)
 
 ## Próximos (en orden de prioridad)
 ### ⭐ Ideas del usuario (van primero) · guiones de ~1 minuto en guiones/guiones-1-minuto.md
@@ -59,8 +61,6 @@ Marca con `[x]` lo publicado y pon el número del vídeo.
 - [ ] Granja de cultivos automática con aldeanos (comprobar bien cómo se recogen los cultivos en Java y en Bedrock antes de hacerla).
   Revisado el 07/12/2026 y aplazado: en Java, según los informes de errores de Mojang, el granjero deja de cosechar con el inventario lleno y con trigo no comparte comida; en Bedrock funciona distinto. Hace falta una fuente clara (la página de la wiki) antes de explicar el diseño.
 
-- [ ] Cómo hacer un conducto (conduit) y para qué sirve
-- [ ] Cómo encontrar una mansión del bosque
 
 ### Supervivencia y principiantes
 - [ ] La mejor armadura y cómo encantarla
