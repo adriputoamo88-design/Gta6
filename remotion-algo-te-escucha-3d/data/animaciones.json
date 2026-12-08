@@ -1,0 +1,23 @@
+{
+  "OyesEso": "Primer plano de la cara sin ojos del Warden en la oscuridad. Sus tentáculos se encienden al oír un ruido y, en «estás muerto», gira la cabeza hacia la cámara y ruge (destello ámbar). Titulares ¿OYES ESO? y ESTÁS MUERTO.",
+  "MonstruoSinOjos": "Grúa hacia atrás que descubre al Warden, enorme, en una cueva inmensa de sculk; corte a su cara sin ojos (titular SIN OJOS). En «te encuentra igual» gira la cabeza hacia la cámara y da un paso.",
+  "PicoBaja": "Desde detrás de Pico, que baja una escalera de minero excavada en la roca: arriba, antorchas cálidas; abajo, el resplandor azul del sculk.",
+  "TodoSculk": "Pico llega al fondo y la cámara sube por encima de él: una cueva enorme cubierta de sculk, con estalactitas, columnas y motas de luz. En «azul», una ola de luz recorre el suelo.",
+  "PisaBloqueRaro": "A ras de suelo, la bota de Pico pisa un chillador de sculk y él lo mira extrañado. Corte: el chillido sube en anillos azules y Pico da un respingo. Se enciende la primera casilla del aviso.",
+  "OscuridadVista": "Primer plano de Pico, asustado: la pantalla se cierra y late (efecto de oscuridad) y la lámpara del casco parpadea.",
+  "OtroChillido": "Travelling lateral: Pico sigue andando a oscuras y pisa el segundo chillador. Segunda casilla del aviso.",
+  "YOtro": "Corte rápido con la cámara inclinada: el tercer chillador chilla. Tercera casilla.",
+  "SueloTiembla": "Pico pisa el cuarto chillador (anillos y casilla en ámbar). El suelo tiembla, cae polvo del techo y se agrieta delante de él.",
+  "SaleElWarden": "Contrapicado desde detrás de Pico: el Warden sale de la tierra entre fragmentos y humo, y ruge. Titular EL WARDEN.",
+  "CiegoEnorme": "Tres cortes, una palabra en cada uno: la cara sin ojos (CIEGO), un contrapicado con Pico diminuto delante (ENORME) y la cabeza que barre el aire con los tentáculos encendidos (BUSCÁNDOLO).",
+  "SeAgacha": "Pico se agacha y se queda quieto; el medidor de ruido baja hasta quedarse plano. El Warden olfatea al fondo.",
+  "Olfatea": "Por encima del hombro de Pico, agachado: el Warden avanza olfateando el suelo. Una etiqueta cuenta los bloques que los separan (cada vez menos) y la viñeta de peligro late.",
+  "LanzaBola": "Pico, agachado, lanza una bola de nieve muy lejos; la cámara sigue la bola a cámara lenta por encima de la cueva.",
+  "Plof": "La bola cae lejos: anillos de ruido, nieve y «¡PLOF!» de cómic. El Warden gira la cabeza, luego el cuerpo, y va hacia el ruido.",
+  "SeVaAgachado": "Travelling bajo: Pico se aleja agachado, paso a paso; detrás, el Warden se va hacia la bola. El medidor de ruido casi no se mueve.",
+  "VeAgachado": "Consejo: Pico pasa agachado junto a un sensor de sculk que no se activa. Check verde y titular VE AGACHADO.",
+  "RuidoLejosHuye": "Consejo, en plano general: sale el Warden, Pico lanza una bola de nieve lejos de él (anillos de ruido), el Warden se gira hacia allí y Pico huye corriendo. Titulares RUIDO LEJOS y ¡Y HUYE!",
+  "QuedarteALuchar": "Cara a cara: Pico, en guardia con su pico de diamante, frente al Warden. Titular ¿TE QUEDARÍAS A LUCHAR?",
+  "DimeloSigueme": "Pico saluda a cámara junto a la bajada; al fondo, el Warden olfatea en la oscuridad. Titular DÍMELO y botón ¡SÍGUEME!",
+  "AlgoTeEscucha": "La cámara baja la escalera a toda velocidad y cruza la cueva hasta la cara del Warden, que enciende los tentáculos: es el mismo encuadre con el que empieza el vídeo (bucle)."
+}
