@@ -699,8 +699,14 @@ class Explode(Scene):
         self.cr = tuple(sc.get("crate", (-0.5, 1, -0.5)))
         self.te = sc.get("boom_t", min(2.2, dur * 0.45))
         self.wall = sc.get("wall", [])
-        self.fig = Figure("minero", shield=True) if sc.get("shield") else None
+        # shield=True: el minero se protege con el escudo. hero=True: el minero, sin escudo, no aguanta la
+        # explosión: parpadea y desaparece en una nube de humo (como al morir en el juego).
+        self.fig = Figure("minero", shield=True) if sc.get("shield") else (Figure("minero") if sc.get("hero") else None)
+        self.dies = bool(sc.get("hero")) and not sc.get("shield")
         self.cpos = tuple(sc.get("char_pos", (1.7, 0.5, 1.5)))
+        if self.dies:
+            self.parts.smoke(self.te + 0.3, (self.cpos[0], 0.9, self.cpos[2]), n=16, col=(236, 236, 240))
+            self.sfx.append((self.te + 0.3, "pop"))
         self.parts.burst(self.te, self.cr, [(255, 220, 120), (255, 150, 40), (90, 90, 90), (200, 40, 40)], n=46, speed=5, up=5)
         self.parts.smoke(self.te + 0.05, self.cr, n=18)
         self.sfx += [(self.te - 1.0, "click"), (self.te - 0.5, "click"), (self.te, "break"), (self.te + 0.02, "break")]
@@ -728,10 +734,12 @@ class Explode(Scene):
                 o.append(self.block_obj(x + v[0] * a, y + v[1] * a - 4.5 * a * a, z + v[2] * a, top, side, scale=max(0.2, 1 - a * 0.4)))
             else:
                 o.append(self.block_obj(x, y, z, top, side))
-        if self.fig:
+        if self.fig and not (self.dies and t > self.te + 0.3):
             up = t > self.te - 0.9
             pose = dict(arm_l=1.3 if up else 0.1, arm_r=0.2, head=0)
-            o.append((cam.depth(*self.cpos) + 0.5, lambda lay, pose=pose: self.fig.draw(lay, cam, self.cpos, 225, pose)))
+            if self.dies: pose = dict(arm_l=0.6 if up else 0.1, arm_r=0.6 if up else 0.2, head=-0.15 if up else 0)
+            fl = 0.85 if self.dies and t > self.te else 0.0
+            o.append((cam.depth(*self.cpos) + 0.5, lambda lay, pose=pose, fl=fl: self.fig.draw(lay, cam, self.cpos, 225, pose, flash=fl)))
         return o
 
     def overlay(self, lay, t):
@@ -818,7 +826,7 @@ class Horde(Scene):
         super().__init__(sc, th, dur, W, H, kind=sc.get("ground", "grass"))
         self.fig = Figure(sc.get("mob", "saqueador"), held=sc.get("mob_held"))
         self.hero = Figure("minero", held=sc.get("held", "sword_iron"))
-        self.hpos = (1.3, 0.5, 1.3)
+        self.hpos = tuple(sc.get("hero_pos", (1.3, 0.5, 1.3)))
         self.waves = sc.get("waves", 2); self.n = sc.get("per_wave", 3)
         self.wd = (dur - 0.6) / self.waves
         r = random.Random(7); self.mobs = []

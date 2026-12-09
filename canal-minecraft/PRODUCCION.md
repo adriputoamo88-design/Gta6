@@ -29,10 +29,10 @@ curl -sSLO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-f
   - `mine`: el minero pica un bloque, se agrieta, se rompe y salen objetos. Parámetros: `ground` (grass, stone, deep, ice, nether, end, sand, sculk), `block=(arriba, lado)`, `drop` (sprite), `count`, `tool`.
   - `build`: los bloques caen uno a uno. `blocks=[(x, y, z, textura[, lado])]` (x y z van de -2 a 2; y de 1 hacia arriba; también admite "fence" y "torch"), `effect` ("portal" con `portal=(x0, x1, y0, y1, z)`, o "beam" con `beam=(x, y, z)`), `char`, `char_pos`, `cat=True`, `lava`, `water`.
   - `torch`: isla a oscuras con monstruos; se colocan antorchas y los monstruos desaparecen.
-  - `explode`: una caja explosiva estalla. `wall=[...]`: la madera, la tierra y el cristal salen volando y la piedra aguanta. `shield=True`: el minero se protege con el escudo.
+  - `explode`: una caja explosiva estalla. `wall=[...]`: la madera, la tierra y el cristal salen volando y la piedra aguanta. `shield=True`: el minero se protege con el escudo. `hero=True` (sin escudo): el minero no aguanta la explosión y desaparece en una nube de humo. `boom_t`: segundo en que explota; `char_pos`: dónde está el minero.
   - `mob`: un mob en la isla. `mob` (zombi, ahogado o frostbite), `held` (sprite), `action` (idle, walk, throw o storm), `projectile`, `hero=True`, `shield`, `water`, `mob_pos`, `mob_yaw`, `hero_pos` y `hero_yaw`.
   - `walk`: el minero camina y el paisaje pasa. `props=[(x, z, "tree" o (arriba, lado))]`. `fade_left=-2.2` difumina la tira por arriba a la izquierda para que no pase por detrás del texto.
-  - `horde`: oleadas de enemigos (`mob`: saqueador, zombi…; `waves`, `per_wave`) que caen ante el minero (`held`).
+  - `horde`: oleadas de enemigos (`mob`: saqueador, zombi…; `waves`, `per_wave`) que caen ante el minero (`held`, `hero_pos` para moverlo y que no se solape con los enemigos).
   - `mob` con `thrower="hero"` (el minero lanza el proyectil) y `cure=True` (el aldeano zombi se cura y pasa a aldeano).
   - `craft`: mesa de trabajo animada. `grid` (9 casillas con ("sprite", nombre), ("cube", textura) o None), `result` y `count`.
 - Plantillas de tarjeta: `title`, `card`, `tip`, `stat`, `bullets`, `vs`, `mob`, `hotbar`, `ylevel`, `branch`. Opciones: `warn=True` (franjas de peligro) y `glint=True` (brillo de encantamiento).
