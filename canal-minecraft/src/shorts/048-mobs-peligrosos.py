@@ -34,7 +34,7 @@ SHORT = dict(
              badge="3 · VINDICADOR", h="6,5 CORAZONES", s="Por cada hachazo",
              say="Tres: el vindicador. Con su hacha de hierro, te quita seis corazones y medio por golpe."),
         dict(t="scene", anim="explode", wall=[(-2, 1, 0, "planks"), (-2, 2, 0, "planks"), (0, 1, -2, "planks"), (1, 1, -2, "stone_bricks")],
-             char_pos=(0.8, 0.5, 0.7), hero=True, boom_t=4.2, badge="2 · CREEPER", h="MÁS DE 20 CORAZONES", s="Si explota pegado a ti, sin armadura",
+             char_pos=(1.1, 0.5, -0.3), hero=True, boom_t=4.2, badge="2 · CREEPER", h="MÁS DE 20 CORAZONES", s="Si explota pegado a ti, sin armadura",
              say="Dos: el creeper. Si explota pegado a ti y no llevas armadura, te quita más de veinte corazones. Y solo tienes diez."),
         dict(t="card", warn=True, badge="1 · WARDEN", h="15 CORAZONES POR GOLPE", s="Y su ataque sónico atraviesa paredes", hero=("sprite", "skull"), glowcol=(60, 200, 210),
              say="Y uno: el Warden. Quita quince corazones por golpe, tiene doscientos cincuenta de vida y su ataque sónico atraviesa las paredes. Sígueme para más."),

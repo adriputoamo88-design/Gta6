@@ -53,6 +53,8 @@ Vídeo vertical de 1080x1920 que dura menos de 60 s. El diseño respeta las zona
 | 044 | 08/12 19:00 | Hay 8 BLOQUES DE ORO escondidos bajo el mar: el monumento oceánico 🌊 | 45 s |
 | 045 | 09/12 14:00 | Respira bajo el agua SIN pociones: cómo hacer un CONDUCTO en Minecraft 🌊 | 44 s |
 | 046 | 09/12 19:00 | La estructura MÁS RARA de Minecraft regala TÓTEMS: la mansión del bosque 🌲 | 36 s |
+| 047 | 10/12 14:00 | La ARMADURA PERFECTA de Minecraft: el encantamiento de cada pieza 🛡️ | 47 s |
+| 048 | 10/12 19:00 | 5 mobs que te MATAN de un golpe (o casi) en Minecraft 💀 | 43 s |
 
 - `shorts/NNN-....mp4`: el Short listo para subir.
 - `shorts/metadatos/NNN-....txt`: título (con #shorts), descripción, etiquetas y hora de publicación.
