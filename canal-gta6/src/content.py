@@ -339,4 +339,5 @@ PRON = [
  ("GitHub", "Guítjab"),
  ("Washington Post", "Uóshinton Póust"),
  ("The Game Awards", "Ze Guéim Awords"), ("Resident Evil Requiem", "Résident Ivil Réquiem"), ("Control Resonant", "Control Résonant"), ("Phantom Blade Zero", "Fántom Bleid Zíro"), ("007 First Light", "cero cero siete Ferst Láit"), ("Manni L. Perez", "Máni el Pérez"), ("Zelda: Ocarina of Time", "Zelda, Ocarina of Táim"),
+ ("Fully Catered", "Fuli Kéiterd"), ("Power Play", "Páuer Pléi"), ("The Cartel Heist", "Ze Cartel Jáist"),
 ]

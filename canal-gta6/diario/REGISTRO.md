@@ -47,3 +47,5 @@
 | 2026-12-07 | s20-online-40-dolares | ¿GTA 6 ONLINE costará 40 DÓLARES? Cuidado con este rumor ⚠️ #Shorts | Lun 07/12 · 21:00 |
 | 2026-12-08 | e21-game-awards | GTA 6 es el MÁS NOMINADO de The Game Awards 2026: ¿se lleva el GOTY? | Mar 08/12 · 18:00 |
 | 2026-12-08 | s21-nieve-vice-city | ¿NIEVE en Vice City? Lo han encontrado en los archivos de GTA 6 ❄️ #Shorts | Mar 08/12 · 21:00 |
+| 2026-12-09 | e22-parche-1-003-001 | PARCHE 1.003.001 de GTA 6: arregla las MISIONES que se BLOQUEABAN | Mié 09/12 · 18:00 |
+| 2026-12-09 | s22-33000-npcs | GTA 6 tiene más de 33.000 PERSONAJES ÚNICOS 🤯 #Shorts | Mié 09/12 · 21:00 |
