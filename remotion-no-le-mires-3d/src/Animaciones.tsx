@@ -697,8 +697,8 @@ export const TechoDosBloques: Animacion = {
     const ePos = mezclaV(E17a, E17b, avanza);
     const choca = sube(f, R17.choca - 2, 6);
     return {
-      pos: mezclaV([DENTRO[0] + 1.6, 1.6, DENTRO[2] + 8.6], [DENTRO[0] + 1.9, 1.5, DENTRO[2] + 7.6], t), mira: [DENTRO[0] + 1.9, 1.35, DENTRO[2]], miraV: [DENTRO[0] + 0.95, 0.9, DENTRO[2]],
-      fov: 50, kV: 1.0, fovV: 90,
+      pos: mezclaV([DENTRO[0] + 1.6, 1.6, DENTRO[2] + 8.6], [DENTRO[0] + 1.9, 1.5, DENTRO[2] + 7.6], t), mira: [DENTRO[0] + 1.9, 1.35, DENTRO[2]], miraV: [DENTRO[0] + 1.5, 0.9, DENTRO[2]],
+      fov: 50, kV: 1.25, fovV: 90,
       pico: pico(pPos, dentro ? mirarA(DENTRO, E17b) : OESTE, dentro ? POSE.aSalvo(f) : POSE.correr(f), { susto: !dentro }),
       ender: f >= R17.ender ? ender(ePos, mirarA(ePos, DENTRO), f >= R17.choca - 2 ? POSE_E.choca(f, choca) : POSE_E.andar(f), { ira: 0.8, ojos: 1.8, aparece: tp(f, R17.ender), tiembla: 0.3 * choca }) : undefined,
       particulas: f >= R17.ender ? [estallido(E17a, f - R17.ender, 91), portal(ePos, f, 15, 12)] : [],
@@ -712,7 +712,7 @@ export const TechoDosBloques: Animacion = {
     return (
       <>
         <Regla plano={pl} base={[REFUGIO.x0 - 0.55, 0, REFUGIO.z1 + 0.55]} alto={REFUGIO.techo} p={clamp((f - R17.regla) / 14)} texto={L.vertical ? "2" : "2\nBLOQUES"} lado={-1} color={COLORES.acento} />
-        {pl.ender && <Regla plano={pl} base={[pl.ender.pos[0] + 0.75, 0, pl.ender.pos[2] + 0.3]} alto={2.9} p={clamp((f - R17.ender - 12) / 14)} texto={"CASI\n3"} color={COLORES.principal} />}
+        {pl.ender && <Regla plano={pl} base={[pl.ender.pos[0] + 0.75, 0, pl.ender.pos[2] + 0.3]} alto={2.9} p={clamp((f - R17.ender - (L.vertical ? 22 : 12)) / 14)} texto={"CASI\n3"} color={COLORES.principal} />}
         <Check plano={pl} en={arriba(DENTRO, 1.35)} tam={110} p={clamp((f - R17.choca - 2) / 12)} />
         <Titular texto="NO CABE" desde={R17.choca} resalta="NO CABE" color={COLORES.acento} />
       </>

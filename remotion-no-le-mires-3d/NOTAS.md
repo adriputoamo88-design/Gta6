@@ -184,7 +184,7 @@ Además, el verde `#4ADE80` marca «sin peligro» (la mirada con la calabaza y l
   - la cámara se aleja (`kV`) o abre el ángulo (`fovV`);
   - muchas escenas miran a otro punto (`miraV`) para que entren Pico y el Enderman a la vez, o para que el botón final no tape la cara de Pico;
   - la imagen baja un poco para dejar sitio al titular, que tiene su propia zona, más alta y estrecha;
-  - en el refugio, la regla del techo dice solo «2» en vertical, para que el texto no toque el borde.
+  - en el refugio, la regla del techo dice solo «2» en vertical, y la regla del Enderman aparece un poco más tarde, cuando ya se ha acercado, para que ningún texto toque el borde.
 - **Ningún plano atraviesa un bloque:** un script recorrió todos los fotogramas de los dos formatos y comprobó que la cámara nunca queda dentro de un árbol, una pared o el tejado. Para eso se quitaron dos árboles delante de la casa.
 
 ## Versiones
@@ -208,6 +208,9 @@ Además, el verde `#4ADE80` marca «sin peligro» (la mirada con la calabaza y l
   - que los tramos no se solapan;
   - que existen todos los archivos de `public/` a los que se hace referencia.
 - `tsc --noEmit` pasa sin errores.
+- Se renderizaron los dos vídeos completos y se revisaron enteros:
+  - 1793 fotogramas cada uno (59,8 s), H.264 con audio AAC;
+  - mezcla final de voz, música y efectos: −15,9 LUFS integrados, con un pico de −1,6 dBFS (no satura).
 - La cámara no queda dentro de ningún bloque, en ningún fotograma de los dos formatos.
 - Se revisaron fotogramas de todas las escenas en horizontal y en vertical:
   - que Pico no quede tapado cuando tiene que verse (por ejemplo, en «¡DETRÁS!» y en el refugio);
