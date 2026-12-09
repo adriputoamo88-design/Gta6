@@ -1,0 +1,143 @@
+{
+  "config": {
+    "canal": "BLOQUE A BLOQUE",
+    "titulo": "No le mires a los ojos",
+    "fecha": "2026-12-09",
+    "nicho": "Tecnología",
+    "audio": "audio/narracion.mp3",
+    "musica": "audio/musica.mp3",
+    "efectos": {
+      "teletransporte": "audio/efectos/teletransporte.mp3",
+      "chillido": "audio/efectos/chillido.mp3",
+      "temblor": "audio/efectos/temblor.mp3",
+      "latido": "audio/efectos/latido.mp3",
+      "golpe": "audio/efectos/golpe.mp3",
+      "chapuzon": "audio/efectos/chapuzon.mp3",
+      "dano": "audio/efectos/dano.mp3",
+      "paso": "audio/efectos/paso.mp3",
+      "carrera": "audio/efectos/carrera.mp3",
+      "brillo": "audio/efectos/brillo.mp3",
+      "pop": "audio/efectos/pop.mp3",
+      "acierto": "audio/efectos/acierto.mp3",
+      "viento": "audio/efectos/viento.mp3",
+      "susto": "audio/efectos/susto.mp3",
+      "zumbido": "audio/efectos/zumbido.mp3",
+      "colocar": "audio/efectos/colocar.mp3",
+      "quemadura": "audio/efectos/quemadura.mp3"
+    },
+    "fuente": "fonts/Montserrat-Black.ttf",
+    "colores": {
+      "fondo": "#07051A",
+      "principal": "#B26BFF",
+      "acento": "#33D1FF",
+      "texto": "#F1EEFF"
+    }
+  },
+  "escenas": [
+    {
+      "id": "e01",
+      "texto": "No le mires a los ojos. Nunca.",
+      "animacion": "NoLeMires"
+    },
+    {
+      "id": "e02",
+      "texto": "Porque si lo haces… viene a por ti, y no hay forma de escapar.",
+      "animacion": "NoHayEscape"
+    },
+    {
+      "id": "e03",
+      "texto": "Pico estaba terminando su casa al anochecer.",
+      "animacion": "TerminandoCasa"
+    },
+    {
+      "id": "e04",
+      "texto": "Solo le faltaba un bloque para el tejado.",
+      "animacion": "FaltaUnBloque"
+    },
+    {
+      "id": "e05",
+      "texto": "Entonces lo vio: alto, negro y quieto entre los árboles.",
+      "animacion": "LoVio"
+    },
+    {
+      "id": "e06",
+      "texto": "Un Enderman.",
+      "animacion": "UnEnderman"
+    },
+    {
+      "id": "e07",
+      "texto": "Pico levantó la vista… y le miró a los ojos.",
+      "animacion": "LeMiro"
+    },
+    {
+      "id": "e08",
+      "texto": "El Enderman empezó a temblar.",
+      "animacion": "Tiembla"
+    },
+    {
+      "id": "e09",
+      "texto": "Abrió la boca, chilló… y desapareció.",
+      "animacion": "ChillaYDesaparece"
+    },
+    {
+      "id": "e10",
+      "texto": "Pico se giró. Lo tenía detrás.",
+      "animacion": "LoTeniaDetras"
+    },
+    {
+      "id": "e11",
+      "texto": "Corrió hacia la casa, pero el Enderman aparecía delante.",
+      "animacion": "CorreALaCasa"
+    },
+    {
+      "id": "e12",
+      "texto": "Una y otra vez.",
+      "animacion": "UnaYOtraVez"
+    },
+    {
+      "id": "e13",
+      "texto": "Entonces Pico se acordó de algo: los Enderman odian el agua.",
+      "animacion": "OdianElAgua"
+    },
+    {
+      "id": "e14",
+      "texto": "Saltó al río sin pensarlo.",
+      "animacion": "SaltaAlRio"
+    },
+    {
+      "id": "e15",
+      "texto": "El Enderman fue tras él… y el agua le quemó.",
+      "animacion": "ElAguaLeQuema"
+    },
+    {
+      "id": "e16",
+      "texto": "Chilló, se teletransportó… y no volvió.",
+      "animacion": "NoVolvio"
+    },
+    {
+      "id": "e17",
+      "texto": "Si no tienes agua, métete bajo un techo de dos bloques: no cabe.",
+      "animacion": "TechoDosBloques"
+    },
+    {
+      "id": "e18",
+      "texto": "Y si te pones una calabaza en la cabeza, puedes mirarle sin peligro.",
+      "animacion": "Calabaza"
+    },
+    {
+      "id": "e19",
+      "texto": "¿Tú le habrías mirado?",
+      "animacion": "LeHabriasMirado"
+    },
+    {
+      "id": "e20",
+      "texto": "Dímelo en comentarios y sígueme.",
+      "animacion": "DimeloSigueme"
+    },
+    {
+      "id": "e21",
+      "texto": "Y esta noche, si ves algo alto entre los árboles… no le mires a los ojos.",
+      "animacion": "EstaNoche"
+    }
+  ]
+}
