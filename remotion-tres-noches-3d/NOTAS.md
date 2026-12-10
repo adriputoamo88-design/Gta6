@@ -208,3 +208,12 @@ El encargo pedía no hacer preguntas. Cuando algo no estaba claro, tomé la deci
   - que los textos, señales y la barra no toquen los bordes ni tapen a los personajes;
   - que la silueta y los ojos se lean bien contra la luna enorme;
   - que el último fotograma enlace con el primero.
+- Se hicieron los dos renders completos (con `--gl=swangle`) y se comprobaron fotograma a fotograma:
+  - 1899 fotogramas a 30 fps (63,3 s) en los dos formatos;
+  - mezcla final a −15,9 LUFS con pico real de −1,2 dBFS, sin saturar en los golpes ni en el fuego;
+  - el bucle: el último fotograma y el primero tienen el mismo encuadre de la luna y la silueta.
+- Tras esa revisión se mejoraron cuatro planos, comprobados después con fotogramas sueltos en los dos formatos:
+  - el gato que bufa (escena 13): ahora se ve de lado y en primer término, y los phantoms se alejan por el cielo;
+  - la cuenta a cero (escena 17): las lunas ya no tapan a Pico;
+  - en vertical, el segundo golpe (escena 10): la cámara ya no queda dentro del trigo;
+  - en vertical, las etiquetas del phantom (escena 8): «ALAS GRISES» va debajo del ala para no pisar a «OJOS VERDES».

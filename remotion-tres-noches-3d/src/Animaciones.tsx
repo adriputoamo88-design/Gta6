@@ -7,7 +7,7 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
 import { Bocadillo, BotonSeguir, Corazones, Durabilidad, Etiqueta, Lunas, Ondas, Rayos, Senal, Titular, Zetas, clamp, easeIO, mezclaV } from "./componentes";
-import { COLORES } from "./estilo";
+import { COLORES, useLayout } from "./estilo";
 import { CAMA, FRENTE, MINA, PUERTA, ULTIMOS } from "./mundo/mapa";
 import { cieloDe } from "./mundo/luz";
 import type { Luz } from "./mundo/mapa";
@@ -476,10 +476,12 @@ export const EranPhantoms: Animacion = {
     const alzado = Math.sin(0.18 + 0.55 * (ph.fuerzaAleteo ?? 1) * Math.sin(ph.aleteo));
     const ala = suma(suma(suma(ph.pos, derecha, 0.95 * k), delante, 0.05 * k), [0, 0.95 * k * alzado + 0.05, 0]);
     const ojos = suma(suma(ph.pos, delante, 0.95 * k), [0, 0.12 * k, 0]);
+    // en vertical no caben las dos etiquetas a la misma altura: «ALAS GRISES» va debajo del ala
+    const vertical = useLayout().vertical;
     return (
       <>
         <Titular texto="PHANTOMS" desde={R8.titular} hasta={R8.alas - 6} resalta="PHANTOMS" color={COLORES.principal} escala={1.15} />
-        <Senal plano={pl} en={ala} texto="ALAS GRISES" p={clamp((f - R8.alas) / 10)} dx={150} dy={-230} color="#C9CED8" />
+        <Senal plano={pl} en={ala} texto="ALAS GRISES" p={clamp((f - R8.alas) / 10)} dx={150} dy={vertical ? 300 : -230} color="#C9CED8" />
         <Senal plano={pl} en={ojos} texto="OJOS VERDES" p={clamp((f - R8.ojos) / 10)} dx={-170} dy={-250} color={COLORES.principal} />
       </>
     );
@@ -548,7 +550,7 @@ export const OtroYOtro: Animacion = {
     const cam: V3 = [-3.2, 0.75, 6.4];
     return {
       pos: sacude(mezclaV(cam, suma(cam, [0.5, 0.05, -0.4]), t), f, 1.2 * (pulso(f, R10.g1, 10) + pulso(f, R10.g2, 10))),
-      mira: [px - 0.6, 2.4, 1.4], miraV: [px - 0.4, 2.6, 1.6], fov: 52, kV: 1.2, fovV: 72,
+      mira: [px - 0.6, 2.4, 1.4], miraV: [px - 0.4, 2.6, 1.6], fov: 52, kV: 1, fovV: 80,
       pico: pico(p, mirarA(p, [-1, 0, 6]) + 0.6 * h1 - 0.6 * h2, h1 + h2 > 0.02 ? POSE.golpeado(f, Math.max(h1, h2), h1 > h2 ? -1 : 1) : POSE.huir(f, 0.6), { cara: "susto", dano: Math.max(pulso(f, R10.g1, 10), pulso(f, R10.g2, 10)) }),
       phantoms: [ph1, ...(f > R10.g2 - 16 ? [ph2] : [])],
       particulas: [...(f >= R10.g1 ? [golpe(cab, f - R10.g1, 72)] : []), ...(f >= R10.g2 ? [golpe(cab, f - R10.g2, 73)] : [])],
