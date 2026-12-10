@@ -54,6 +54,8 @@ Marca con `[x]` lo publicado y pon el número del vídeo.
 - [x] 046 · Cómo encontrar una mansión del bosque (Short animado, 09/12/2026)
 - [x] 047 · La armadura perfecta: el encantamiento de cada pieza (Short animado, 10/12/2026)
 - [x] 048 · 5 mobs peligrosos, del menos al más peligroso (Short animado, 10/12/2026)
+- [x] 049 · Cajas de shulker: cómo conseguirlas y por qué cambian el juego (Short animado, 11/12/2026)
+- [x] 050 · 4 comandos útiles para mundos de un jugador (Short animado, 11/12/2026)
 
 ## Próximos (en orden de prioridad)
 ### ⭐ Ideas del usuario (van primero) · guiones de ~1 minuto en guiones/guiones-1-minuto.md
@@ -65,7 +67,6 @@ Marca con `[x]` lo publicado y pon el número del vídeo.
 
 
 ### Supervivencia y principiantes
-- [ ] Cajas de shulker: cómo conseguirlas y por qué cambian el juego
 - [ ] Cómo sobrevivir en hardcore: 10 reglas
 
 
@@ -73,7 +74,7 @@ Marca con `[x]` lo publicado y pon el número del vídeo.
 - [ ] Los mobs más raros de encontrar
   Aplazado el 09/12/2026: hacen falta animaciones 3D de esos mobs (oveja rosa, ajolote azul, champiñaca marrón…) para cumplir las 3 escenas animadas.
 - [ ] Java vs Bedrock: todas las diferencias que importan
-- [ ] Los comandos más útiles para mundos de un jugador
+  Ojo: el Short 042 ya fue «Java vs. Bedrock». Si se hace, que sea con diferencias nuevas.
 - [ ] Todos los biomas, explicados en pocos minutos
 - [ ] Redstone para principiantes: puerta automática con 5 bloques
 

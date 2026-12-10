@@ -14,6 +14,8 @@ _k = None
 
 # Pronunciación: lo que se escribe en el subtítulo -> lo que se le pasa a la voz.
 PRON = [
+    ("keepInventory", "kip inventori"), ("gamerule", "guéim rul"), ("locate", "lokéit"), ("weather clear", "uéder clir"),
+    ("time set day", "táim set déi"), ("true", "tru"),
     ("Minecraft", "Máincraft"), ("Mojang", "Moyáng"), ("The Deep Freeze", "Di Dip Fríis"), ("Deep Freeze", "Dip Fríis"),
     ("TwitchCon", "Tuích Con"), ("snapshots", "esnápshots"), ("snapshot", "esnápshot"), ("Java", "Yava"),
     ("Bedrock", "Bédrok"), ("Preview", "Príviu"), ("game drop", "guéim drop"), ("game drops", "guéim drops"),

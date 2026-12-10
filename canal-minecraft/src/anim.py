@@ -602,8 +602,14 @@ class Build(Scene):
             out.append((spec[0], spec[1] - (0.1 if top == "lantern" else 0.0), spec[2], ease((t - tt - 0.3) / 0.5), r, fl))
         return out
 
+    def night_level(self, t):
+        """dawn=(t0, t1): la noche se va y se hace de día entre t0 y t1 (por ejemplo, para /time set day)."""
+        d = self.sc.get("dawn")
+        if not d: return self.night
+        return self.night * (1 - ease((t - d[0]) / max(0.05, d[1] - d[0])))
+
     def night_overlay(self, lay, t):
-        base = 255 * self.night; q = 4
+        base = 255 * self.night_level(t); q = 4
         w, h = lay.width // q, lay.height // q
         yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
         dk = np.full((h, w), base, np.float32)
@@ -621,7 +627,7 @@ class Build(Scene):
         lay.alpha_composite(warm)
 
     def overlay(self, lay, t):
-        if self.night: self.night_overlay(lay, t)
+        if self.night and self.night_level(t) > 0.01: self.night_overlay(lay, t)
         if not self.effect or t < self.t_fx: return
         a = clamp((t - self.t_fx) / 0.6); cam = self.cam
         if self.effect == "portal":
@@ -810,7 +816,8 @@ class Mob(Scene):
         return o
 
     def overlay(self, lay, t):
-        if self.sc.get("rain") or self.action == "storm":
+        # clear_t: en ese segundo se acaba la lluvia (por ejemplo, para /weather clear)
+        if (self.sc.get("rain") or self.action == "storm") and t < self.sc.get("clear_t", 1e9):
             rain(lay, t)
         if self.action == "storm" and self.tt <= t < self.tt + 0.45:
             x, y, z = self.mpos; sx, sy, _ = self.cam.p(x, y + 2.2, z)

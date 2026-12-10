@@ -320,6 +320,21 @@ def tex(name):
                 for x in range(16):
                     rr = max(abs(x - 7.5), abs(y - 7.5))
                     if int(rr) % 3 == 0: a[y, x] = (82, 54, 46)
+    elif name in ("shulker_top", "shulker_side"):
+        # caja de shulker morada: tapa con marco claro; en el lateral, la junta de la tapa en el centro
+        a = _noise(rng, (150, 100, 160), 5); hi = (186, 134, 192); lo = (104, 66, 116)
+        a[0, :] = hi; a[:, 0] = hi; a[15, :] = lo; a[:, 15] = lo
+        if name == "shulker_side":
+            a[6, :] = (86, 52, 96); a[7, :] = (120, 80, 132); a[5, 1:15] = hi
+        else:
+            a[5:11, 5:11] = (128, 84, 140); a[5, 5:11] = hi; a[5:11, 5] = hi
+    elif name in ("chest_top", "chest_side"):
+        # cofre: tablones con marco oscuro; en el lateral, el cierre
+        a = _noise(rng, (168, 116, 56), 6); dark = (82, 54, 26)
+        for y in (4, 9, 14): a[y, 1:15] = (140, 94, 44)
+        a[0, :] = dark; a[15, :] = dark; a[:, 0] = dark; a[:, 15] = dark
+        if name == "chest_side":
+            a[5, :] = dark; a[4:8, 7:9] = (196, 196, 204); a[7, 7:9] = (120, 120, 128)
     elif name == "purpur":
         a = _noise(rng, (168, 124, 168), 6)
         for k in (0, 8): a[k, :] = (196, 154, 196); a[:, k] = (196, 154, 196)
@@ -673,6 +688,8 @@ SPRITE_MAPS = {
                   dict(k=(120, 70, 10), y=(250, 190, 40), o=(220, 140, 20))),
     "trident": (["c..c..c", "c..c..c", "cc.c.cc", ".ccccc.", "...c...", "...s...", "...s...", "...s...", "...s...", "...c..."],
                 dict(c=(80, 190, 176), s=(60, 110, 120))),
+    "shulker_shell": (["...kkkkk...", ".kkpppppkk.", "kpplllllppk", "kplllllllpk", "kpppppppppk", "kdddddddddk", "kddkkkkkddk", ".kk.....kk."],
+                      dict(k=(60, 34, 70), p=(150, 100, 160), l=(190, 140, 196), d=(112, 70, 124))),
     "nautilus_shell": (["..kkkkk...", ".kwwwwwk..", "kwbbbbwwk.", "kwbkkkbwwk", "kwbkwwkbwk", "kwbbkkbbwk", ".kwbbbbwk.", "..kwwwwk..", "...kkkk..."],
                        dict(k=(70, 50, 40), w=(242, 228, 204), b=(206, 126, 84))),
     "heart_sea": (["...kkk...", "..kllmk..", ".kllmmdk.", "klwlmmddk", "kllmmdddk", "kmmmddddk", ".kmdddek.", "..kddek..", "...kkk..."],

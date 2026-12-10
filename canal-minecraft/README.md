@@ -55,6 +55,8 @@ Vídeo vertical de 1080x1920 que dura menos de 60 s. El diseño respeta las zona
 | 046 | 09/12 19:00 | La estructura MÁS RARA de Minecraft regala TÓTEMS: la mansión del bosque 🌲 | 36 s |
 | 047 | 10/12 14:00 | La ARMADURA PERFECTA de Minecraft: el encantamiento de cada pieza 🛡️ | 47 s |
 | 048 | 10/12 19:00 | 5 mobs que te MATAN de un golpe (o casi) en Minecraft 💀 | 43 s |
+| 049 | 11/12 14:00 | La CAJA que te da 27 huecos MÁS: así se consigue una caja de shulker 📦 | 44 s |
+| 050 | 11/12 19:00 | 4 COMANDOS que te SALVAN la partida en Minecraft (el 1º evita perderlo todo) ⌨️ | 38 s |
 
 - `shorts/NNN-....mp4`: el Short listo para subir.
 - `shorts/metadatos/NNN-....txt`: título (con #shorts), descripción, etiquetas y hora de publicación.
