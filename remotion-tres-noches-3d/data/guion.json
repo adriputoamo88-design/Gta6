@@ -1,0 +1,147 @@
+{
+  "config": {
+    "canal": "BLOQUE A BLOQUE",
+    "titulo": "Tres noches sin dormir",
+    "fecha": "2026-12-10",
+    "nicho": "Tecnología",
+    "audio": "audio/narracion.mp3",
+    "musica": "audio/musica.mp3",
+    "efectos": {
+      "chillido": "audio/efectos/chillido.mp3",
+      "aleteo": "audio/efectos/aleteo.mp3",
+      "picado": "audio/efectos/picado.mp3",
+      "golpe": "audio/efectos/golpe.mp3",
+      "dano": "audio/efectos/dano.mp3",
+      "fuego": "audio/efectos/fuego.mp3",
+      "maullido": "audio/efectos/maullido.mp3",
+      "bufido": "audio/efectos/bufido.mp3",
+      "puerta": "audio/efectos/puerta.mp3",
+      "bloque": "audio/efectos/bloque.mp3",
+      "bostezo": "audio/efectos/bostezo.mp3",
+      "latido": "audio/efectos/latido.mp3",
+      "viento": "audio/efectos/viento.mp3",
+      "paso": "audio/efectos/paso.mp3",
+      "carrera": "audio/efectos/carrera.mp3",
+      "brillo": "audio/efectos/brillo.mp3",
+      "pop": "audio/efectos/pop.mp3",
+      "acierto": "audio/efectos/acierto.mp3",
+      "susto": "audio/efectos/susto.mp3",
+      "zumbido": "audio/efectos/zumbido.mp3",
+      "amanecer": "audio/efectos/amanecer.mp3"
+    },
+    "fuente": "fonts/Montserrat-Black.ttf",
+    "colores": {
+      "fondo": "#0B1026",
+      "principal": "#5CF2B0",
+      "acento": "#FF8A3D",
+      "texto": "#F5F7FF"
+    }
+  },
+  "escenas": [
+    {
+      "id": "e01",
+      "texto": "¿Sabías que hay un monstruo en Minecraft que solo aparece si no duermes?",
+      "animacion": "SabiasQue"
+    },
+    {
+      "id": "e02",
+      "texto": "Y cuando llega… baja del cielo a por ti.",
+      "animacion": "BajaDelCielo"
+    },
+    {
+      "id": "e03",
+      "texto": "Pico tenía mucho trabajo: la mina, los cultivos, la casa nueva.",
+      "animacion": "MuchoTrabajo"
+    },
+    {
+      "id": "e04",
+      "texto": "La primera noche no durmió. «Mañana», pensó.",
+      "animacion": "PrimeraNoche"
+    },
+    {
+      "id": "e05",
+      "texto": "La segunda noche, tampoco.",
+      "animacion": "SegundaNoche"
+    },
+    {
+      "id": "e06",
+      "texto": "La tercera noche oyó un chillido, muy arriba.",
+      "animacion": "Chillido"
+    },
+    {
+      "id": "e07",
+      "texto": "Miró al cielo… y vio sombras dando vueltas.",
+      "animacion": "Sombras"
+    },
+    {
+      "id": "e08",
+      "texto": "Eran phantoms: alas grises y ojos verdes.",
+      "animacion": "EranPhantoms"
+    },
+    {
+      "id": "e09",
+      "texto": "Uno bajó en picado y le golpeó.",
+      "animacion": "EnPicado"
+    },
+    {
+      "id": "e10",
+      "texto": "Luego otro. Y otro más.",
+      "animacion": "OtroYOtro"
+    },
+    {
+      "id": "e11",
+      "texto": "Pico corrió hacia su casa, pero los phantoms no se cansan.",
+      "animacion": "CorreACasa"
+    },
+    {
+      "id": "e12",
+      "texto": "Entonces vio a su gato en la puerta.",
+      "animacion": "ElGato"
+    },
+    {
+      "id": "e13",
+      "texto": "Los phantoms dieron la vuelta… y se alejaron.",
+      "animacion": "SeAlejan"
+    },
+    {
+      "id": "e14",
+      "texto": "Pico entró, se metió en la cama… y por fin durmió.",
+      "animacion": "PorFinDurmio"
+    },
+    {
+      "id": "e15",
+      "texto": "Al amanecer, los phantoms que quedaban ardieron con el sol.",
+      "animacion": "Amanecer"
+    },
+    {
+      "id": "e16",
+      "texto": "Porque si pasas tres días sin dormir, aparecen.",
+      "animacion": "TresDias"
+    },
+    {
+      "id": "e17",
+      "texto": "Dormir en una cama pone la cuenta a cero.",
+      "animacion": "CuentaACero"
+    },
+    {
+      "id": "e18",
+      "texto": "Y si los derrotas, sueltan membranas, que reparan tus élitros.",
+      "animacion": "Membranas"
+    },
+    {
+      "id": "e19",
+      "texto": "¿Tú cuántas noches aguantas sin dormir?",
+      "animacion": "CuantasNoches"
+    },
+    {
+      "id": "e20",
+      "texto": "Dímelo en comentarios y sígueme.",
+      "animacion": "DimeloSigueme"
+    },
+    {
+      "id": "e21",
+      "texto": "Y esta noche, antes de jugar, recuerda…",
+      "animacion": "AntesDeJugar"
+    }
+  ]
+}
