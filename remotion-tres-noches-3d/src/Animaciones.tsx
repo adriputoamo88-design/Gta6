@@ -635,29 +635,30 @@ export const ElGato: Animacion = {
 
 // ================================================================= 13. Los phantoms dieron la vuelta… y se alejaron.
 // voz: «Los phantoms dieron la vuelta…» f 5–48 · «y se alejaron» f 58–76.
-// Desde detrás del gato: los phantoms bajan a por Pico, el gato se eriza y bufa… y ellos dan media vuelta y se van.
+// Plano lateral, bajo, desde el este: el gato en primer término; los phantoms pasan por encima de la cámara y bajan a por
+// Pico, el gato se eriza y bufa… y ellos dan media vuelta y se van por encima de la casa.
 const R13 = { bufa: 10, vuelta: 16 };
 const P13: V3 = [6.0, 0, 4.7];
 /** El gato sale un paso de la puerta para plantar cara. */
-const G13: V3 = [PUERTA[0] + 0.1, 0.02, PUERTA[2] + 1.15];
+const G13: V3 = [PUERTA[0] + 0.1, 0.02, PUERTA[2] + 1.6];
 export const SeAlejan: Animacion = {
   plano: (f, d) => {
     const t = easeIO(f / d);
     // llegan por el sureste, se acercan a Pico… y, al oír al gato, suben y se van por encima de la casa
     const phs = [0, 1, 2].map((i) => {
       const a: V3 = [P13[0] + 9 + 2 * i, 10 + i, P13[2] + 5 - 3 * i];
-      const cerca: V3 = [P13[0] - 0.8 + 1.4 * i, 3.9 + 0.4 * i, P13[2] + 1.3 - 0.6 * i];
-      const lejos: V3 = [P13[0] - 20 + 10 * i, 15 + 2 * i, P13[2] - 46];
+      const cerca: V3 = [P13[0] - 1.2 + 0.9 * i, 3.0 + 0.3 * i, P13[2] + 0.6 - 0.9 * i];
+      const lejos: V3 = [P13[0] - 40 + 6 * i, 24 + 2 * i, P13[2] + 3 + 2 * i];
       const fv = R13.vuelta + 4 * i;
       if (f < fv) return enLinea(a, cerca, easeIO(clamp(f / fv)), f + 9 * i, { ojos: 2, fuerzaAleteo: 0.4 });
-      return enCurva(cerca, suma(cerca, [0, 8, 2]), lejos, easeIO(clamp((f - fv) / 60)), f + 9 * i, { ojos: 1.6, fuerzaAleteo: 1.4 });
+      return enCurva(cerca, suma(cerca, [-3, 5, 1]), lejos, easeIO(clamp((f - fv) / 75)), f + 9 * i, { ojos: 1.6, fuerzaAleteo: 1.4 });
     });
-    const cam = mezclaV([8.75, 0.55, 6.6], [8.55, 0.6, 6.2], t);
-    const gk = clamp(f / 8);
+    const cam = mezclaV([9.8, 0.5, 3.75], [9.4, 0.55, 3.7], t);
+    const gk = clamp(f / 10);
     return {
-      pos: cam, mira: [6.5, 2.4, 3.4], miraV: [6.6, 2.3, 3.6], fov: 56, kV: 1.15, fovV: 80,
+      pos: cam, mira: [5.0, 1.9, 3.95], miraV: [5.2, 1.7, 3.9], fov: 60, kV: 1.1, fovV: 80,
       pico: pico(P13, mirarA(P13, [12, 3, 9]), POSE.mirarArriba(f, 0.5 + 0.3 * sube(f, 40, 20)), { cara: f > 40 ? "contento" : "susto" }),
-      gato: gato(mezclaV(G_PUERTA, G13, easeIO(gk)), 0.45, gk < 1 ? "andar" : f < R13.bufa ? "sentado" : "erizado", f + 80, { boca: f >= R13.bufa && f < R13.bufa + 26 ? 1 : 0 }),
+      gato: gato(mezclaV(G_PUERTA, G13, easeIO(gk)), lerp(0, mirarA(G13, [10, 0, 6.5]), sube(f, 6, 6)), gk < 1 ? "andar" : f < R13.bufa ? "sentado" : "erizado", f + 80, { boca: f >= R13.bufa && f < R13.bufa + 26 ? 1 : 0 }),
       phantoms: phs,
       puerta: 0,
       peligro: 0.45 * (1 - sube(f, R13.vuelta, 20)),
@@ -812,7 +813,7 @@ export const CuentaACero: Animacion = {
   plano: (f, d) => {
     const t = easeIO(f / d);
     return {
-      pos: mezclaV([7.3, 3.35, 0.1], [6.9, 3.3, -0.6], t), mira: [5.1, 0.4, -2.4], fov: 50, kV: 1, fovV: 76,
+      pos: mezclaV([7.3, 3.35, 0.1], [6.9, 3.3, -0.6], t), mira: [5.15, 0.95, -2.3], miraV: [5.1, 0.6, -2.35], fov: 50, kV: 1, fovV: 76,
       pico: pico(EN_CAMA, 0, POSE.cama(f), { tumbado: 1, cara: "dormido", lampara: false }),
       gato: gato(GATO_CAMA, GIRO_GATO_CAMA, "tumbado", f + 520),
       luces: [LUZ_CAMA],

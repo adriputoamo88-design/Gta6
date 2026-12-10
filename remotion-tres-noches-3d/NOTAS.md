@@ -17,7 +17,7 @@ El encargo pedía no hacer preguntas. Cuando algo no estaba claro, tomé la deci
   - una sombra que pasa junto a la cámara y, al entrar en la luz, se descubre como phantom;
   - cámara que persigue a un phantom en pleno picado, y planos bajos en los golpes, con sacudida;
   - travelling lateral sobre el trigo mientras Pico huye;
-  - plano por encima del hombro de Pico hacia el gato y contraplano desde detrás del gato;
+  - plano por encima del hombro de Pico hacia el gato y plano bajo y lateral con el gato en primer término cuando bufa;
   - cámara rápida de la noche al amanecer y de tres días y tres noches sobre todo el mundo;
   - plano cenital de la habitación, con Pico durmiendo y su gato en la alfombra.
 - **Montaje:**
