@@ -483,8 +483,10 @@ export const NadaALaOrilla: Animacion = {
   plano: (f, d) => {
     const p = pico9(f);
     const z = Math.max(p.pos[2], -11.2);
+    // al salir del agua, la cámara sube con Pico para que no se le corte la cabeza
+    const fuera = sube(f, R9.orilla, 14);
     return {
-      pos: [3.0, 0.6, z - 2.4], mira: [0, 0.3, z + 0.8], miraV: [0.3, 0.15, z + 0.3], fov: 50, kV: 1.3, fovV: 72,
+      pos: [3.0, lerp(0.6, 1.35, fuera), z - 2.4 - 0.6 * fuera], mira: [0, lerp(0.3, 1.15, fuera), z + 0.8], miraV: [0.3, lerp(0.15, 1.0, fuera), z + 0.3], fov: 50, kV: 1.3, fovV: 72,
       pico: p,
       ahogados: [0, 1, 2].map((i) => {
         const az = lerp(1.5 + i * 1.3, -6.2 + i * 1.1, clamp(f / 75));
@@ -731,7 +733,7 @@ export const HazUnPuente: Animacion = {
     const anda = clamp((f - R17.fin) / 20);
     const p: V3 = [P17[0], 0, lerp(P17[2], P17[2] - 3, anda)];
     return {
-      pos: mezclaV([12.0, 5.9, 16.4], [11.8, 6.9, 15.0], t), mira: [8.4, -0.5, 0.5], miraV: [8.9, -0.6, 4.5], fov: 50, kV: 1.15, fovV: 74,
+      pos: mezclaV([11.2, 6.2, 16.8], [11.0, 7.0, 15.3], t), mira: [8.3, -0.5, 0.5], miraV: [8.9, -0.6, 4.5], fov: 50, kV: 1.15, fovV: 74,
       pico: pico(p, Math.PI, f < R17.construye ? POSE.reposo(f) : f < R17.fin ? POSE.colocar(f) : POSE.andar(f), { mano: f < R17.fin ? "bloque" : null }),
       obra,
       ahogados: [sombra([7.6, fondo(2), 2], 0.3, f, 1.2), sombra([10.4, fondo(-3), -3], 2.6, f, 1.2, 2)],

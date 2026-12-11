@@ -204,3 +204,6 @@ El encargo pedía no hacer preguntas. Cuando algo no estaba claro, tomé la deci
   - que los textos, señales, la barra de vida y el cronómetro no toquen los bordes ni tapen a los personajes;
   - que los ojos y la silueta se lean bien en el agua oscura;
   - que el último fotograma enlace con el primero.
+- Se renderizó la versión horizontal completa (1874 fotogramas, 62,47 s, unos −15,6 LUFS) y se revisó fotograma a fotograma. Tras esa revisión se ajustaron dos cámaras:
+  - escena 9: la cámara sube cuando Pico sale del agua, para que no se le corte la cabeza;
+  - escena 17: el plano del puente ya no tiene la copa de un árbol en la esquina.
