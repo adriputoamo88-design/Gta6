@@ -412,6 +412,24 @@ def tex(name):
     elif name == "fence":
         a = _noise(rng, (176, 140, 88), 8)
     elif name == "sand": a = _specks(_noise(rng, (222, 210, 160), 8), rng, [(204, 190, 140), (236, 226, 182)], 30)
+    # biomas (Short 052): micelio, seta roja gigante, arena roja y terracota de las tierras baldías
+    elif name == "mycelium_top": a = _specks(_noise(rng, (118, 98, 112), 10), rng, [(140, 118, 136), (96, 80, 92), (160, 146, 160)], 34)
+    elif name == "mycelium_side":
+        a = _specks(_noise(rng, (134, 96, 67), 10), rng, [(110, 78, 52), (150, 110, 80)], 22)
+        m = _specks(_noise(rng, (118, 98, 112), 10), rng, [(140, 118, 136), (96, 80, 92)], 10)
+        for x in range(16):
+            d = 3 + (1 if rng.random() < 0.5 else 0)
+            a[:d, x] = m[:d, x]
+    elif name == "mushroom_red":
+        a = _noise(rng, (196, 40, 36), 8)
+        for (y, x) in ((2, 3), (3, 11), (7, 6), (10, 12), (12, 2), (6, 14), (13, 8)):
+            a[y:y + 2, x:x + 2] = (236, 232, 222)
+    elif name == "mushroom_stem":
+        a = _specks(_noise(rng, (212, 206, 190), 5), rng, [(196, 190, 172), (226, 222, 208)], 24)
+    elif name == "red_sand": a = _specks(_noise(rng, (190, 104, 44), 8), rng, [(172, 90, 36), (206, 122, 60)], 30)
+    elif name == "terracotta":
+        a = _noise(rng, (152, 94, 68), 4)
+        a[0:3, :] = (160, 84, 44); a[6:8, :] = (210, 178, 140); a[11:13, :] = (140, 70, 52)
     elif name == "crystal":
         a = _noise(rng, (110, 220, 255), 14)
         for k in range(16): a[k, k] = (230, 255, 255)

@@ -76,6 +76,8 @@ GROUNDS = {
     "end": (("end_stone", None), "end_stone", "end_stone"),
     "sand": (("sand", None), "sandstone", "sandstone"),
     "sculk": (("sculk", None), "deepslate", "deepslate"),
+    "mycelium": (("mycelium_top", "mycelium_side"), "dirt", "stone"),
+    "badlands": (("red_sand", None), "terracotta", "terracotta"),
 }
 
 
@@ -114,6 +116,7 @@ SKINS = {
     "ahogado": dict(skin=(86, 156, 150), shirt=(60, 112, 120), pants=(46, 84, 96), boots=(36, 60, 70), eyes=(160, 240, 255), hair=(50, 110, 100)),
     "saqueador": dict(skin=(128, 134, 132), shirt=(58, 58, 66), pants=(40, 40, 48), boots=(30, 30, 34), eyes=(40, 70, 50), hair=(36, 36, 40)),
     "aldeano": dict(skin=(196, 146, 112), shirt=(118, 84, 58), pants=(118, 84, 58), boots=(84, 60, 44), eyes=(40, 130, 60), hair=(92, 62, 40)),
+    "momificado": dict(skin=(176, 150, 104), shirt=(132, 112, 78), pants=(104, 88, 62), boots=(80, 66, 46), eyes=(52, 40, 24), hair=(140, 116, 80)),
     "frostbite": dict(skin=(140, 182, 212), shirt=(214, 232, 248), pants=(108, 140, 172), boots=(70, 96, 130), eyes=(120, 224, 255), hair=(242, 248, 255)),
 }
 
@@ -781,7 +784,7 @@ class Mob(Scene):
         if self.action == "walk":
             x = x + 0.5 * math.sin(t * 0.8)
             pose = walk_pose(t, 6, 0.6)
-            if self.sc.get("mob", "zombi") in ("zombi", "ahogado", "frostbite"): pose.update(arm_l=1.4, arm_r=1.4)
+            if self.sc.get("mob", "zombi") in ("zombi", "ahogado", "frostbite", "momificado"): pose.update(arm_l=1.4, arm_r=1.4)
         elif self.action == "throw" and self.sc.get("thrower") == "hero":
             pose = dict(arm_l=1.4, arm_r=1.4, head=0.05 * math.sin(t * 2))
         elif self.action == "throw":
@@ -908,6 +911,11 @@ class Walk(Scene):
                     for dz in (-1, 0, 1):
                         o.append(self.block_obj(x + dx, 4, pz + dz, "leaves", alpha=a))
                 o.append(self.block_obj(x, 5, pz, "leaves", alpha=a))
+            elif kind == "seta":  # champiñón gigante rojo: tallo y sombrero de 3x3
+                for k in range(1, 3): o.append(self.block_obj(x, k, pz, "mushroom_stem", alpha=a))
+                for dx in (-1, 0, 1):
+                    for dz in (-1, 0, 1):
+                        o.append(self.block_obj(x + dx, 3, pz + dz, "mushroom_red", alpha=a))
             else:
                 o.append(self.block_obj(x, 1, pz, kind[0], kind[1] if len(kind) > 1 else None, alpha=a))
         pose = walk_pose(t, 9, 0.7)

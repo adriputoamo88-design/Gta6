@@ -19,7 +19,7 @@ PRON = [
     ("Minecraft", "Máincraft"), ("Mojang", "Moyáng"), ("The Deep Freeze", "Di Dip Fríis"), ("Deep Freeze", "Dip Fríis"),
     ("TwitchCon", "Tuích Con"), ("snapshots", "esnápshots"), ("snapshot", "esnápshot"), ("Java", "Yava"),
     ("Bedrock", "Bédrok"), ("Preview", "Príviu"), ("game drop", "guéim drop"), ("game drops", "guéim drops"),
-    ("Brittle Ice", "Brítel Áis"), ("Frostbite", "Fróstbait"), ("Hyper Potions", "Jáiper Póshons"),
+    ("Brittle Ice", "Brítel Áis"), ("Frostbite", "Fróstbait"), ("hardcore", "járcor"), ("phantoms", "fántoms"), ("Hyper Potions", "Jáiper Póshons"),
     ("Warden", "Uórden"), ("sculk", "esculk"), ("F3", "efe tres"), ("1.18", "uno punto dieciocho"),
     ("1.17", "uno punto diecisiete"), ("Netherite", "Néziraít"), ("Nether", "Néder"), ("End", "End"),
     ("Ender Dragon", "Énder Drágon"), ("Anti-creepers", "Anti crípers"), ("Herobrine", "Jérobrain"), ("Ghast feliz", "Gást feliz"), ("Pre-Release", "Pri rilís"), ("slimes", "esláims"), ("slime", "esláim"), ("chunks", "chonks"), ("chunk", "chonk"), ("seed", "sid"), ("Breeze", "Bris"), ("breeze", "bris"), ("MineCon", "Máincon"), ("Notch", "Noch"), ("Markus Persson", "Márkus Pérson"), ("1.0", "uno punto cero"), ("Dinnerbone", "Díner bon"), ("jeb", "yeb"), ("shulkers", "shúlkers"), ("shulker", "shúlker"), ("piglins", "píglins"), ("piglin", "píglin"), ("ghasts", "gásts"), ("ghast", "gást"), ("netherita", "neterita"), ("Enderman", "Énderman"), ("blaze", "bléis"), ("blazes", "bléises"), ("creeper", "críper"), ("creepers", "crípers"), ("Ender", "Énder"), ("YouTube", "Yutub"), ("mods", "mods"),
