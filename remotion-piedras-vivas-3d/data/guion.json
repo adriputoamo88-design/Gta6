@@ -1,0 +1,145 @@
+{
+  "config": {
+    "canal": "BLOQUE A BLOQUE",
+    "titulo": "Piedras vivas",
+    "fecha": "2026-12-11",
+    "nicho": "Historias de Minecraft",
+    "audio": "audio/narracion.mp3",
+    "musica": "audio/musica.mp3",
+    "efectos": {
+      "picar": "audio/efectos/picar.mp3",
+      "romper": "audio/efectos/romper.mp3",
+      "siseo": "audio/efectos/siseo.mp3",
+      "correteo": "audio/efectos/correteo.mp3",
+      "golpe": "audio/efectos/golpe.mp3",
+      "dano": "audio/efectos/dano.mp3",
+      "susto": "audio/efectos/susto.mp3",
+      "latido": "audio/efectos/latido.mp3",
+      "espada": "audio/efectos/espada.mp3",
+      "encantamiento": "audio/efectos/encantamiento.mp3",
+      "puf": "audio/efectos/puf.mp3",
+      "pop": "audio/efectos/pop.mp3",
+      "acierto": "audio/efectos/acierto.mp3",
+      "brillo": "audio/efectos/brillo.mp3",
+      "temblor": "audio/efectos/temblor.mp3",
+      "viento": "audio/efectos/viento.mp3",
+      "zumbido": "audio/efectos/zumbido.mp3",
+      "paso": "audio/efectos/paso.mp3",
+      "error": "audio/efectos/error.mp3"
+    },
+    "fuente": "fonts/Montserrat-Black.ttf",
+    "colores": {
+      "fondo": "#12141A",
+      "principal": "#A98BFF",
+      "acento": "#FFB347",
+      "texto": "#F2F0EA"
+    }
+  },
+  "escenas": [
+    {
+      "id": "e01",
+      "texto": "¿Sabías que en Minecraft hay piedras vivas? Rompe la equivocada… y caerás en una trampa mortal.",
+      "animacion": "PiedrasVivas"
+    },
+    {
+      "id": "e02",
+      "texto": "Cada una solo te quita medio corazón. El problema es que nunca vienen solas.",
+      "animacion": "MedioCorazon"
+    },
+    {
+      "id": "e03",
+      "texto": "Pico estaba picando en una fortaleza, buscando el portal del End.",
+      "animacion": "EnLaFortaleza"
+    },
+    {
+      "id": "e04",
+      "texto": "Un bloque, otro, otro más.",
+      "animacion": "OtroBloque"
+    },
+    {
+      "id": "e05",
+      "texto": "Entonces rompió una piedra… y algo salió de dentro.",
+      "animacion": "AlgoSalio"
+    },
+    {
+      "id": "e06",
+      "texto": "Una lepisma: pequeña, gris y muy rápida.",
+      "animacion": "UnaLepisma"
+    },
+    {
+      "id": "e07",
+      "texto": "Pico le dio un golpe… pero no murió.",
+      "animacion": "NoMurio"
+    },
+    {
+      "id": "e08",
+      "texto": "Y ese fue su error.",
+      "animacion": "SuError"
+    },
+    {
+      "id": "e09",
+      "texto": "Cuando una lepisma recibe un golpe, despierta a las que hay escondidas cerca.",
+      "animacion": "Despierta"
+    },
+    {
+      "id": "e10",
+      "texto": "Las paredes empezaron a moverse.",
+      "animacion": "ParedesVivas"
+    },
+    {
+      "id": "e11",
+      "texto": "Una. Cinco. Veinte.",
+      "animacion": "UnaCincoVeinte"
+    },
+    {
+      "id": "e12",
+      "texto": "Pico bajó a tres corazones.",
+      "animacion": "TresCorazones"
+    },
+    {
+      "id": "e13",
+      "texto": "Entonces se acordó de su espada de hierro: tenía Perdición de los artrópodos.",
+      "animacion": "LaEspada"
+    },
+    {
+      "id": "e14",
+      "texto": "Una lepisma solo tiene 4 corazones de vida. Con ese encantamiento, caían de un solo golpe.",
+      "animacion": "UnSoloGolpe"
+    },
+    {
+      "id": "e15",
+      "texto": "Una tras otra, hasta la última.",
+      "animacion": "HastaLaUltima"
+    },
+    {
+      "id": "e16",
+      "texto": "Y las paredes se quedaron quietas.",
+      "animacion": "Quietas"
+    },
+    {
+      "id": "e17",
+      "texto": "Si ves una lepisma, no la dejes herida: o la matas de un golpe, o te alejas.",
+      "animacion": "NoLaDejesHerida"
+    },
+    {
+      "id": "e18",
+      "texto": "Y ojo: no solo viven en las fortalezas, también se esconden en las montañas.",
+      "animacion": "Montanas"
+    },
+    {
+      "id": "e19",
+      "texto": "¿Tú habrías seguido picando?",
+      "animacion": "SeguidoPicando"
+    },
+    {
+      "id": "e20",
+      "texto": "Dímelo en comentarios y sígueme.",
+      "animacion": "DimeloSigueme"
+    },
+    {
+      "id": "e21",
+      "texto": "Y la próxima vez que rompas una piedra… mira bien si está viva.",
+      "animacion": "MiraSiEstaViva"
+    }
+  ]
+}
