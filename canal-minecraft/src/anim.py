@@ -911,10 +911,10 @@ class Walk(Scene):
                     for dz in (-1, 0, 1):
                         o.append(self.block_obj(x + dx, 4, pz + dz, "leaves", alpha=a))
                 o.append(self.block_obj(x, 5, pz, "leaves", alpha=a))
-            elif kind == "seta":  # champiñón gigante rojo: tallo y sombrero de 3x3
+            elif kind == "seta":  # champiñón gigante rojo: tallo y sombrero de 3x2 que no tapa el camino (z mayor que pz)
                 for k in range(1, 3): o.append(self.block_obj(x, k, pz, "mushroom_stem", alpha=a))
                 for dx in (-1, 0, 1):
-                    for dz in (-1, 0, 1):
+                    for dz in (-1, 0):
                         o.append(self.block_obj(x + dx, 3, pz + dz, "mushroom_red", alpha=a))
             else:
                 o.append(self.block_obj(x, 1, pz, kind[0], kind[1] if len(kind) > 1 else None, alpha=a))

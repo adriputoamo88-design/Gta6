@@ -56,6 +56,8 @@ Marca con `[x]` lo publicado y pon el número del vídeo.
 - [x] 048 · 5 mobs peligrosos, del menos al más peligroso (Short animado, 10/12/2026)
 - [x] 049 · Cajas de shulker: cómo conseguirlas y por qué cambian el juego (Short animado, 11/12/2026)
 - [x] 050 · 4 comandos útiles para mundos de un jugador (Short animado, 11/12/2026)
+- [x] 051 · Hardcore: 5 reglas para no morir (Short animado, 12/12/2026)
+- [x] 052 · 4 biomas con un secreto (versión Short de «Todos los biomas»; Short animado, 12/12/2026)
 
 ## Próximos (en orden de prioridad)
 ### ⭐ Ideas del usuario (van primero) · guiones de ~1 minuto en guiones/guiones-1-minuto.md
@@ -67,7 +69,7 @@ Marca con `[x]` lo publicado y pon el número del vídeo.
 
 
 ### Supervivencia y principiantes
-- [ ] Cómo sobrevivir en hardcore: 10 reglas
+- (Hardcore hecho en el Short 051, con 5 reglas para que quepa en un Short.)
 
 
 ### Curiosidades (buenas para el segundo vídeo del día)
@@ -75,9 +77,10 @@ Marca con `[x]` lo publicado y pon el número del vídeo.
   Aplazado el 09/12/2026: hacen falta animaciones 3D de esos mobs (oveja rosa, ajolote azul, champiñaca marrón…) para cumplir las 3 escenas animadas.
 - [ ] Java vs Bedrock: todas las diferencias que importan
   Ojo: el Short 042 ya fue «Java vs. Bedrock». Si se hace, que sea con diferencias nuevas.
-- [ ] Todos los biomas, explicados en pocos minutos
+- [ ] Todos los biomas, explicados en pocos minutos (como vídeo largo; el Short 052 ya contó 4 biomas: tierras baldías, desierto, biomas helados y campos de champiñones)
 - [ ] Redstone para principiantes: puerta automática con 5 bloques
 
 ### Noticias (cuando toque)
 - [ ] The Deep Freeze ya disponible: cómo encontrar las cuevas de hielo
+  Revisado el 11/12/2026 y aplazado: las guías no coinciden en debajo de qué biomas salen ni a qué capa. Hace falta la página de la wiki o el registro de cambios de Mojang.
 - [ ] Resumen de cada snapshot o Preview nueva con cambios importantes
