@@ -77,7 +77,7 @@ El rojo (`#FF4D5E`) solo aparece en lo que hace daño: TRAMPA MORTAL, NUNCA VIEN
   - Caras: normal, susto y contento. Parpadea.
 - **Las lepismas:** un modelo original, construido bloque a bloque con colores y texturas propios. No usan ningún recurso del juego.
   - Cuerpo de seis segmentos grises que se estrechan hacia la cola, con placas en el lomo, dos púas, antenas, tres pares de patas y dos puntas en la cola.
-  - Ojos violetas que brillan con un halo, para que se vean en la oscuridad.
+  - Ojos que se encienden en violeta, con un halo, cuando acechan (en el hueco del que sale la primera y cuando la herida llama a las demás), para que se vean en la oscuridad.
   - Corren ondulando el cuerpo y haciendo eses, levantan la cabeza para sisear, saltan, se dan la vuelta al recibir un golpe y se tiñen de rojo con el daño.
   - Salen de los bloques: asoman, caen al suelo si el bloque está en alto y corren hacia Pico.
 - **El mundo:** todas las texturas son pixel art original dibujado por código.

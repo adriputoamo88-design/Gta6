@@ -420,7 +420,7 @@ export const UnaLepisma: Animacion = {
     const pl = plano(f);
     const l = pl.lepismas![0].pos;
     const etiqueta = (texto: string, desde: number, hasta: number, color: string) => (
-      <Etiqueta plano={pl} en={arriba(l, 0.75)} texto={texto} p={f >= desde && f < hasta ? clamp((f - desde) / 8) : 0} color={color} tam={78} />
+      <Etiqueta plano={pl} en={arriba(l, 0.5)} texto={texto} p={f >= desde && f < hasta ? clamp((f - desde) / 8) : 0} color={color} tam={78} />
     );
     return (
       <>

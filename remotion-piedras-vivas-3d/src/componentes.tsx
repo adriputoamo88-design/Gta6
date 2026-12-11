@@ -74,9 +74,14 @@ export const Etiqueta: React.FC<{ plano: Plano; en: V3; texto: string; p: number
   const q = usePunto(plano, en); const L = useLayout();
   if (p <= 0 || !q.delante) return null;
   const s = spring({ frame: Math.round(p * 20), fps: 30, config: { damping: 9, stiffness: 180 } });
+  // nunca se sale de los márgenes: si el punto queda fuera, la etiqueta se queda pegada por dentro
+  const fs = tam * (L.vertical ? 1.1 : 1);
+  const medioAncho = (fs * 0.72 * texto.length) / 2, medioAlto = fs * 0.75;
+  const x = Math.max(L.margen + medioAncho, Math.min(L.w - L.margen - medioAncho, q.x));
+  const y = Math.max(L.margen + medioAlto, Math.min(L.h - L.margen - medioAlto, q.y + dy));
   return (
-    <div style={{ position: "absolute", left: q.x, top: q.y + dy, transform: `translate(-50%, -50%) scale(${s})`, fontFamily: FUENTE,
-      fontSize: tam * (L.vertical ? 1.1 : 1), color, ...contorno(10), textShadow: `0 7px 0 ${TINTA}`, whiteSpace: "nowrap" }}>
+    <div style={{ position: "absolute", left: x, top: y, transform: `translate(-50%, -50%) scale(${s})`, fontFamily: FUENTE,
+      fontSize: fs, color, ...contorno(10), textShadow: `0 7px 0 ${TINTA}`, whiteSpace: "nowrap" }}>
       {texto}
       {tachado > 0 && (
         <div style={{ position: "absolute", left: "-6%", top: "50%", height: tam * 0.16, width: `${112 * ease(tachado)}%`, background: "#F2545B",
