@@ -51,3 +51,5 @@
 | 2026-12-09 | s22-33000-npcs | GTA 6 tiene más de 33.000 PERSONAJES ÚNICOS 🤯 #Shorts | Mié 09/12 · 21:00 |
 | 2026-12-10 | e23-game-awards-esta-noche | THE GAME AWARDS es ESTA NOCHE: horarios, dónde verlo y qué se juega GTA 6 | Jue 10/12 · 18:00 |
 | 2026-12-10 | s23-ver-gala-gratis | Cómo ver THE GAME AWARDS GRATIS esta noche 🏆 #Shorts | Jue 10/12 · 21:00 |
+| 2026-12-11 | e24-gta6-goty | GTA 6 GANA el GOTY: todos sus premios en The Game Awards 2026 | Vie 11/12 · 18:00 |
+| 2026-12-11 | s24-lucia-mejor-actriz | La actriz de LUCÍA gana MEJOR INTERPRETACIÓN en The Game Awards 🏆 #Shorts | Vie 11/12 · 21:00 |
