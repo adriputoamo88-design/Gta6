@@ -1,0 +1,146 @@
+{
+  "config": {
+    "canal": "BLOQUE A BLOQUE",
+    "titulo": "Algo mortal en el río",
+    "fecha": "2026-12-11",
+    "nicho": "Historia",
+    "audio": "audio/narracion.mp3",
+    "musica": "audio/musica.mp3",
+    "efectos": {
+      "burbujas": "audio/efectos/burbujas.mp3",
+      "chapoteo": "audio/efectos/chapoteo.mp3",
+      "nado": "audio/efectos/nado.mp3",
+      "grunido": "audio/efectos/grunido.mp3",
+      "tridente": "audio/efectos/tridente.mp3",
+      "clang": "audio/efectos/clang.mp3",
+      "roce": "audio/efectos/roce.mp3",
+      "golpe": "audio/efectos/golpe.mp3",
+      "dano": "audio/efectos/dano.mp3",
+      "susto": "audio/efectos/susto.mp3",
+      "latido": "audio/efectos/latido.mp3",
+      "paso": "audio/efectos/paso.mp3",
+      "brillo": "audio/efectos/brillo.mp3",
+      "pop": "audio/efectos/pop.mp3",
+      "acierto": "audio/efectos/acierto.mp3",
+      "amanecer": "audio/efectos/amanecer.mp3",
+      "fuego": "audio/efectos/fuego.mp3",
+      "bloque": "audio/efectos/bloque.mp3",
+      "zumbido": "audio/efectos/zumbido.mp3",
+      "viento": "audio/efectos/viento.mp3"
+    },
+    "fuente": "fonts/Montserrat-Black.ttf",
+    "colores": {
+      "fondo": "#071A24",
+      "principal": "#3CE6C8",
+      "acento": "#FFB23E",
+      "texto": "#F4F7F2"
+    }
+  },
+  "escenas": [
+    {
+      "id": "e01",
+      "texto": "Hay algo mortal escondido en este río… y te quita 4 corazones de un solo golpe.",
+      "animacion": "AlgoMortal"
+    },
+    {
+      "id": "e02",
+      "texto": "Pico lo descubrió de la peor manera.",
+      "animacion": "PeorManera"
+    },
+    {
+      "id": "e03",
+      "texto": "Quería cruzar el río para volver a casa.",
+      "animacion": "CruzarRio"
+    },
+    {
+      "id": "e04",
+      "texto": "Era de noche, pero solo eran 20 bloques.",
+      "animacion": "VeinteBloques"
+    },
+    {
+      "id": "e05",
+      "texto": "A mitad del río, algo le rozó el pie.",
+      "animacion": "RozaElPie"
+    },
+    {
+      "id": "e06",
+      "texto": "Miró abajo: una sombra subía desde el fondo.",
+      "animacion": "SombraDelFondo"
+    },
+    {
+      "id": "e07",
+      "texto": "Era un ahogado, un zombi cubierto de algas.",
+      "animacion": "EraUnAhogado"
+    },
+    {
+      "id": "e08",
+      "texto": "Y detrás venían más.",
+      "animacion": "VeniaMas"
+    },
+    {
+      "id": "e09",
+      "texto": "Pico nadó con todas sus fuerzas hasta la orilla.",
+      "animacion": "NadaALaOrilla"
+    },
+    {
+      "id": "e10",
+      "texto": "Uno de ellos levantó un tridente… y lo lanzó.",
+      "animacion": "ElTridente"
+    },
+    {
+      "id": "e11",
+      "texto": "Pico sacó su escudo justo a tiempo. ¡Clang!",
+      "animacion": "Escudo"
+    },
+    {
+      "id": "e12",
+      "texto": "Sin escudo, habría perdido 4 corazones.",
+      "animacion": "CuatroCorazones"
+    },
+    {
+      "id": "e13",
+      "texto": "Pero el ahogado salió del agua a por él.",
+      "animacion": "SaleDelAgua"
+    },
+    {
+      "id": "e14",
+      "texto": "Pico retrocedió… y justo entonces salió el sol.",
+      "animacion": "SaleElSol"
+    },
+    {
+      "id": "e15",
+      "texto": "Con la luz, el ahogado empezó a arder.",
+      "animacion": "Arde"
+    },
+    {
+      "id": "e16",
+      "texto": "Los demás se quedaron abajo, esperando.",
+      "animacion": "Esperando"
+    },
+    {
+      "id": "e17",
+      "texto": "Si cruzas de noche, haz un puente.",
+      "animacion": "HazUnPuente"
+    },
+    {
+      "id": "e18",
+      "texto": "¿Sabías que si un zombi pasa 30 segundos bajo el agua, empieza a convertirse en ahogado?",
+      "animacion": "TreintaSegundos"
+    },
+    {
+      "id": "e19",
+      "texto": "¿Tú te habrías metido en el agua?",
+      "animacion": "TeHabriasMetido"
+    },
+    {
+      "id": "e20",
+      "texto": "Dímelo en comentarios y sígueme.",
+      "animacion": "DimeloSigueme"
+    },
+    {
+      "id": "e21",
+      "texto": "Y esta noche, cuando cruces el río… escucha.",
+      "animacion": "Escucha"
+    }
+  ]
+}

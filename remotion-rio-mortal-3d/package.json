@@ -1,0 +1,28 @@
+{
+  "name": "algo-mortal-en-el-rio-3d",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vídeo «Algo mortal en el río»: Pico, los ahogados y su tridente en un mundo de bloques 3D (Remotion + three.js).",
+  "scripts": {
+    "preview": "remotion studio",
+    "render": "node scripts/render.mjs",
+    "validar": "node scripts/validar.mjs",
+    "timing": "node scripts/timing.mjs"
+  },
+  "dependencies": {
+    "@react-three/fiber": "8.17.14",
+    "@remotion/cli": "4.0.548",
+    "@remotion/fonts": "4.0.548",
+    "@remotion/three": "4.0.548",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.548",
+    "three": "0.169.0"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "@types/three": "0.169.0",
+    "typescript": "5.6.3"
+  }
+}

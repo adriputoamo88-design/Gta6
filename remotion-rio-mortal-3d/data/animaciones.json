@@ -1,0 +1,23 @@
+{
+  "AlgoMortal": "A ras del agua, de noche, con burbujas que suben; en «mortal» la cámara se hunde y en el fondo se encienden dos ojos (titular ALGO MORTAL). Corte a la orilla: un ahogado sale del agua, levanta el tridente y lo lanza a la cámara; la barra de vida avisa y pierde 4 corazones (−4) con un destello rojo.",
+  "PeorManera": "Pico, en la orilla sur junto al farol, mira el río (etiqueta PICO). En «de la peor manera» la cámara se acerca de golpe a su cara; bajo el agua, unos ojos.",
+  "CruzarRio": "Grúa desde detrás de Pico: camina hasta el borde del agua y, al otro lado del río, se ve su casa con las ventanas encendidas (señal CASA).",
+  "VeinteBloques": "La cámara baja desde la luna a una vista alta del río; una flecha cruza de orilla a orilla y cuenta hasta 20 BLOQUES. Pico se mete en el agua.",
+  "RozaElPie": "Travelling a ras del agua con Pico nadando; corte bajo el agua: una mano oscura sube del fondo y le roza el pie; corte a su cara de susto (¡!).",
+  "SombraDelFondo": "Por encima del hombro de Pico, que mira abajo; corte bajo el agua: una sombra con dos ojos turquesa sube despacio desde el fondo.",
+  "EraUnAhogado": "Retrato bajo el agua a la luz de la lámpara de Pico: la cámara gira alrededor del ahogado, que gruñe. Titular AHOGADO y señal ALGAS.",
+  "VeniaMas": "La cámara se aleja del primer ahogado: detrás, en la oscuridad, se encienden cuatro pares de ojos más, uno a uno.",
+  "NadaALaOrilla": "Travelling lateral a ras del agua: Pico nada a toda prisa con los ojos detrás de él bajo el agua, trepa a la orilla norte y se da la vuelta.",
+  "ElTridente": "Por encima del hombro de Pico: un ahogado asoma del agua, levanta el tridente (señal TRIDENTE, brillo) y lo lanza.",
+  "Escudo": "Plano lateral a cámara lenta: el tridente cruza el aire, Pico levanta el escudo y ¡CLANG! (chispas y destello). El tridente rebota y se clava en la arena.",
+  "CuatroCorazones": "Junto al tridente clavado: titular SIN ESCUDO…; la barra de vida avisa con 4 corazones en rojo, se rompen (−4) y vuelven a llenarse.",
+  "SaleDelAgua": "Plano bajo en la orilla: el ahogado sale del río chorreando y avanza; Pico retrocede con el escudo levantado.",
+  "SaleElSol": "Plano lateral mirando al este: Pico retrocede y el ahogado avanza; justo entonces el sol asoma sobre las colinas (rayos y destello cálido).",
+  "Arde": "A la luz del sol, el ahogado echa humo, arde y desaparece en una nube; Pico baja el escudo. Titular ARDE CON EL SOL.",
+  "Esperando": "Bajo el agua, de día: los otros ahogados esperan en el fondo mirando la luz; uno gira la cabeza hacia la cámara. Titular BAJO EL AGUA NO ARDEN.",
+  "HazUnPuente": "De noche, en la orilla sur: Pico coloca bloques y el puente cruza el río; abajo, los ojos no le alcanzan. Titular HAZ UN PUENTE y marca verde.",
+  "TreintaSegundos": "Bajo el agua: un zombi normal camina por el fondo (señal ZOMBI); un cronómetro cuenta 30 s y el zombi tiembla y cambia de color hasta ser un ahogado. Titulares ¿SABÍAS QUE…? y DE ZOMBI A AHOGADO.",
+  "TeHabriasMetido": "De noche, en la orilla sur: Pico mira el río (abajo brillan los ojos) y se vuelve hacia nosotros. Titular ¿TE HABRÍAS METIDO?",
+  "DimeloSigueme": "De día, Pico saluda desde su puente nuevo. Titular DÍMELO y botón ¡SÍGUEME!",
+  "Escucha": "De noche, la cámara baja hasta ras del agua; suben burbujas y en «escucha» salen ondas. Termina en el mismo encuadre con el que empieza el vídeo (bucle)."
+}
