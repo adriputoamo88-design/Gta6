@@ -582,7 +582,7 @@ export const Escudo: Animacion = {
     const f = useCurrentFrame();
     return <Impacto plano={plano(f)} en={suma(P_ESCUDO, [0, 0.25, 0])} p={clamp((f - R11.choque) / 26)} texto="¡CLANG!" />;
   },
-  sonidos: () => [...en([R11.saca], "brillo", 0.3), ...en([R11.saca + 2], "golpe", 0.25), ...en([4], "tridente", 0.35), ...en([30, 50], "latido", 0.5), ...en([R11.choque], "clang", 0.95), ...en([R11.clavado], "golpe", 0.5)],
+  sonidos: () => [...en([R11.saca], "brillo", 0.3), ...en([R11.saca + 2], "golpe", 0.25), ...en([4], "tridente", 0.35), ...en([30, 50], "latido", 0.5), ...en([R11.choque], "clang", 0.75), ...en([R11.clavado], "golpe", 0.5)],
 };
 
 // ================================================================= 12. Sin escudo, habría perdido 4 corazones.
@@ -856,8 +856,9 @@ export const Escucha: Animacion = {
     const f = useCurrentFrame();
     return (
       <>
-        <Titular texto="Y ESTA NOCHE…" desde={4} hasta={R21.escucha - 8} resalta="NOCHE…" />
-        <Titular texto="ESCUCHA…" desde={R21.escucha} resalta="ESCUCHA…" color={COLORES.principal} />
+        {/* en vertical la luna del bucle queda arriba, justo donde iría el titular: se baja sobre el agua */}
+        <Titular texto="Y ESTA NOCHE…" desde={4} hasta={R21.escucha - 8} resalta="NOCHE…" yV={1300} />
+        <Titular texto="ESCUCHA…" desde={R21.escucha} resalta="ESCUCHA…" color={COLORES.principal} yV={1300} />
         <Ondas plano={plano(f)} en={SUPERFICIE_RIO} p={clamp((f - R21.escucha) / 18)} />
       </>
     );

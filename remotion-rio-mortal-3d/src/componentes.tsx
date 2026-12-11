@@ -18,8 +18,8 @@ export const mezclaV = (a: V3, b: V3, t: number): V3 => [a[0] + (b[0] - a[0]) * 
 export const contorno = (px: number): React.CSSProperties => ({ WebkitTextStroke: `${px}px ${TINTA}`, paintOrder: "stroke fill" });
 
 // ---------------------------------------------------------------- titular (arriba y centrado, nunca en los bordes)
-export const Titular: React.FC<{ texto: string; desde?: number; hasta?: number; resalta?: string; escala?: number; color?: string }> = ({
-  texto, desde = 0, hasta, resalta, escala = 1, color,
+export const Titular: React.FC<{ texto: string; desde?: number; hasta?: number; resalta?: string; escala?: number; color?: string; yV?: number }> = ({
+  texto, desde = 0, hasta, resalta, escala = 1, color, yV,
 }) => {
   const f = useCurrentFrame(); const { fps } = useVideoConfig(); const L = useLayout();
   if (f < desde || (hasta !== undefined && f > hasta + 8)) return null;
@@ -30,7 +30,7 @@ export const Titular: React.FC<{ texto: string; desde?: number; hasta?: number; 
   const tam = Math.min(L.texto.tam * escala, (L.texto.ancho * 0.8) / (letras * 0.66));
   return (
     <div style={{
-      position: "absolute", left: L.texto.x - L.texto.ancho / 2, width: L.texto.ancho, top: L.texto.y,
+      position: "absolute", left: L.texto.x - L.texto.ancho / 2, width: L.texto.ancho, top: L.vertical && yV !== undefined ? yV : L.texto.y,
       transform: `translateY(-50%) scale(${s * fuera})`, textAlign: "center", fontFamily: FUENTE,
       fontSize: tam, lineHeight: 1.08, letterSpacing: 1,
       ...contorno(12), textShadow: `0 9px 0 ${TINTA}, 0 0 40px rgba(0,0,0,0.45)`,

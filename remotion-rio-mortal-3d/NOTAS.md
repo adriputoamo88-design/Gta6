@@ -204,6 +204,8 @@ El encargo pedía no hacer preguntas. Cuando algo no estaba claro, tomé la deci
   - que los textos, señales, la barra de vida y el cronómetro no toquen los bordes ni tapen a los personajes;
   - que los ojos y la silueta se lean bien en el agua oscura;
   - que el último fotograma enlace con el primero.
-- Se renderizó la versión horizontal completa (1874 fotogramas, 62,47 s, unos −15,6 LUFS) y se revisó fotograma a fotograma. Tras esa revisión se ajustaron dos cámaras:
+- Se renderizaron las dos versiones completas (1874 fotogramas, 62,47 s cada una) y se revisaron fotograma a fotograma. Después de esa revisión se hicieron estos ajustes:
   - escena 9: la cámara sube cuando Pico sale del agua, para que no se le corte la cabeza;
-  - escena 17: el plano del puente ya no tiene la copa de un árbol en la esquina.
+  - escena 17: el plano del puente ya no tiene la copa de un árbol en la esquina;
+  - escena 21, solo en vertical: «Y esta noche…» y «Escucha…» van sobre el agua, porque arriba la luna quedaba justo detrás de las letras;
+  - escena 11: el «¡clang!» baja de volumen (0,95 → 0,75). Al coincidir con la voz, el pico llegaba a +0,1 dB. Ahora la mezcla queda en unos −15,8 LUFS con picos de −0,5 dB.
