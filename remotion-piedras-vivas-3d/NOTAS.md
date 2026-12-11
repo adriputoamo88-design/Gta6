@@ -197,3 +197,13 @@ El rojo (`#FF4D5E`) solo aparece en lo que hace daño: TRAMPA MORTAL, NUNCA VIEN
   - que los tramos no se solapan;
   - que existen todos los archivos de `public/` a los que se hace referencia.
 - `tsc --noEmit` pasa sin errores.
+- Se revisaron fotogramas de todas las escenas en horizontal y en vertical:
+  - que la cámara no se meta en las paredes ni quede tapada por Pico;
+  - que las lepismas se lean bien aunque sean pequeñas y grises (planos a ras del suelo, de perfil);
+  - que se vea la cara de Pico en los momentos clave (susto, la idea, la pregunta, el saludo);
+  - que los titulares, etiquetas, barras de vida, el aspa y las marcas no toquen los bordes ni tapen a los personajes;
+  - que el último plano enlace con el primero.
+- Se renderizaron las dos versiones completas (2073 fotogramas, 69,1 s cada una) y se revisaron fotograma a fotograma. La mezcla queda en −15,7 LUFS con picos de −1,1 dB. Después de esa revisión se hicieron estos ajustes, comprobados con fotogramas sueltos en los dos formatos:
+  - escena 6: los rótulos PEQUEÑA y GRIS bajan y ya no se salen por arriba. Además, ahora todas las etiquetas ancladas al mundo se quedan siempre dentro de los márgenes;
+  - escena 5, solo en vertical: el primer plano de la cara abre el ángulo para que se vea entera;
+  - escena 14, solo en vertical: el primer plano de la lepisma se aleja para que se vea entera, con Pico y la espada detrás.

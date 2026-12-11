@@ -654,7 +654,7 @@ export const UnSoloGolpe: Animacion = {
     const otras = enCorro(f, 4, 14, P_LUCHA, 0.2).filter((l) => Math.hypot(l.pos[0] - L14[0], l.pos[2] - L14[2]) > 0.9);
     if (f < R14.corte) {
       return dentro(f, {
-        pos: mezclaV([1.9, 0.5, -2.75], [1.55, 0.42, -2.62], easeIO(f / R14.corte)), mira: [0.3, 0.3, -2.45], miraV: [0.3, 0.35, -2.45], fov: 42, fovV: 64,
+        pos: mezclaV([1.9, 0.5, -2.75], [1.55, 0.42, -2.62], easeIO(f / R14.corte)), mira: [0.3, 0.3, -2.45], miraV: [0.3, 0.35, -2.5], fov: 42, fovV: 70, kV: 1.7,
         pico: pico(P_LUCHA, 0.1, POSE.guardia(f), { mano: "espada", encanto: 0.5 }),
         lepismas: [...l14, ...otras.filter((l) => Math.hypot(l.pos[0] - L14[0], l.pos[2] - L14[2]) > 2.2)],
         quitados: abiertos(20),
