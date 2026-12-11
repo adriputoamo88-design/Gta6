@@ -372,11 +372,11 @@ export const AlgoSalio: Animacion = {
     if (f < R5.cara) {
       const t = easeIO(f / R5.cara);
       return dentro(f, {
-        ...base, pos: sacude(mezclaV([2.6, 0.6, -4.2], [2.15, 0.5, -4.75], t), f, 0.8 * pulso(f, R5.rompe, 10)), mira: [0, 0.5, -6.6], miraV: [-0.1, 0.55, -6.4], fov: 44, fovV: 66,
+        ...base, pos: sacude(mezclaV([2.8, 0.95, -4.0], [2.35, 0.85, -4.55], t), f, 0.8 * pulso(f, R5.rompe, 10)), mira: [0, 0.6, -6.6], miraV: [-0.1, 0.6, -6.4], fov: 44, fovV: 66,
       });
     }
     const g = f - R5.cara;
-    return dentro(f, { ...base, pos: mezclaV([0.95, 1.9, -6.2], [0.8, 1.88, -6.3], easeIO(g / 20)), mira: [-0.3, 1.72, -5.6], fov: 46, fovV: 66 });
+    return dentro(f, { ...base, pos: mezclaV([0.95, 1.9, -6.2], [0.8, 1.88, -6.3], easeIO(g / 20)), mira: [-0.3, 1.72, -5.6], miraV: [-0.4, 1.7, -5.75], fov: 46, fovV: 76 });
   },
   sonidos: () => [...en([R5.golpe1, R5.rompe], "picar", 0.6), ...en([R5.rompe + 1], "romper", 0.75), ...en([R5.ojos], "zumbido", 0.4), ...en([R5.asoma], "correteo", 0.35),
     ...en([R5.asoma + 12], "siseo", 0.45), ...en([R5.cara], "susto", 0.45), ...en([R5.cara + 1], "latido", 0.5)],
@@ -389,7 +389,7 @@ export const AlgoSalio: Animacion = {
 const R6 = { nombre: 6, pequena: 42, gris: 60, rapida: 80 };
 const L6: V3 = [0.05, 0, -5.55];
 /** Pico, apartado a la izquierda de la lepisma (fuera del primer plano). */
-const P6: V3 = [-0.75, 0, -4.35];
+const P6: V3 = [-1.2, 0, -4.0];
 const G6 = Math.atan2(L6[0] - P6[0], L6[2] - P6[2]);
 const giraL6 = (f: number) => {
   // vuelta rápida alrededor de Pico: de la pared al sitio de la pelea
@@ -445,7 +445,7 @@ export const NoMurio: Animacion = {
     const k = clamp((f - R7.golpe) / 10);
     const pos: V3 = f < R7.golpe ? L7 : [L7[0] + 0.1 * k, 0, L7[2] + 0.75 * easeIO(k)];
     return dentro(f, {
-      pos: sacude(mano([2.9, 1.15, -2.0], f), f, 1.0 * pulso(f, R7.golpe, 10)), mira: [0.1, 0.75, -3.25], miraV: [0.1, 0.7, -3.2], fov: 46, fovV: 72,
+      pos: sacude(mano([2.9, 1.15, -2.0], f), f, 1.0 * pulso(f, R7.golpe, 10)), mira: [0.2, 0.6, -2.95], miraV: [0.2, 0.6, -2.95], fov: 46, fovV: 72,
       pico: pico(P_LUCHA, 0.08, f < R7.golpe + 8 ? POSE.picar(f, R7.golpe, 22, 0.9) : POSE.reposo(f)),
       lepismas: [lep(pos, Math.PI, { dano: pulso(f, R7.golpe, 10), salto: f >= R7.golpe ? 0.35 * Math.sin(Math.PI * k) : 0, vuelco: f >= R7.golpe ? Math.PI * 2 * easeIO(k) : 0, alza: f >= R7.levanta ? 0.8 * sube(f, R7.levanta, 6) : 0.2, corre: f >= R7.levanta ? 0.4 : 0.15, fase: 2 })],
       quitados: abiertos(0),
@@ -619,7 +619,7 @@ export const LaEspada: Animacion = {
     const e = pico(P_LUCHA, 0.1, POSE.alzar(f, al), { mano: "espada", encanto: enc, cara: "contento" });
     const punta = arriba(manoAlzada(e), 0.55);
     return dentro(f, {
-      pos: mezclaV([-2.2, 0.6, -2.7], [-1.95, 0.55, -3.0], easeIO(g / 87)), mira: [-0.25, 2.0, -3.7], miraV: [-0.25, 1.9, -3.7], fov: 50, fovV: 76,
+      pos: mezclaV([-1.85, 0.6, -1.95], [-1.6, 0.55, -2.25], easeIO(g / 87)), mira: [-0.25, 2.0, -3.6], miraV: [-0.25, 1.9, -3.6], fov: 50, fovV: 76,
       pico: e,
       lepismas: enCorro(f, 0, 21, suma(P_LUCHA, [0, 0, 0]), 0).map((l) => ({ ...l, pos: suma(l.pos, [Math.sin(mirarA(P_LUCHA, l.pos)) * 0.5 * enc, 0, Math.cos(mirarA(P_LUCHA, l.pos)) * 0.5 * enc]) })),
       quitados: abiertos(20),
