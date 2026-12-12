@@ -254,3 +254,6 @@ El rojo (`#FF5A5F`) solo aparece en los problemas («Pero…»), en las aspas y 
 - **Cámaras:** un script recorrió todos los fotogramas de las 32 escenas en los dos formatos. Comprobó que la cámara no se mete en ningún bloque, no queda pegada a hojas de árbol ni bajo el suelo y no tiene un bloque delante que tape el plano. Con él se corrigieron cinco planos:
   - en vertical: el fuego que salta, la noche de los phantoms y el principio de la explosión;
   - en los dos formatos: la araña que trepa y las arañas pegadas.
+- **Renders completos:** se renderizaron las dos versiones completas (3453 fotogramas, 115,1 s cada una) y se revisaron a un fotograma por segundo.
+  - **Volumen de la mezcla:** queda en −15,4 LUFS.
+  - **Saturación:** el trueno y la explosión saturaban un poco (pico de +0,3 dB), así que se bajó su volumen. Con ese cambio, el pico calculado queda por debajo de −1 dB.
