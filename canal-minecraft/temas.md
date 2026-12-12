@@ -58,6 +58,8 @@ Marca con `[x]` lo publicado y pon el número del vídeo.
 - [x] 050 · 4 comandos útiles para mundos de un jugador (Short animado, 11/12/2026)
 - [x] 051 · Hardcore: 5 reglas para no morir (Short animado, 12/12/2026)
 - [x] 052 · 4 biomas con un secreto (versión Short de «Todos los biomas»; Short animado, 12/12/2026)
+- [x] 053 · Redstone para principiantes: puerta automática con placas de presión y botón (Short animado, 13/12/2026)
+- [x] 054 · Java vs Bedrock: 4 diferencias nuevas (Empalamiento, Filo arrasador, hacha contra espada y caldero; Short animado, 13/12/2026)
 
 ## Próximos (en orden de prioridad)
 ### ⭐ Ideas del usuario (van primero) · guiones de ~1 minuto en guiones/guiones-1-minuto.md
@@ -70,15 +72,14 @@ Marca con `[x]` lo publicado y pon el número del vídeo.
 
 ### Supervivencia y principiantes
 - (Hardcore hecho en el Short 051, con 5 reglas para que quepa en un Short.)
+- [ ] 5 usos del cubo de agua que te salvan (caída al agua, agua infinita con 2x2, obsidiana para el portal, ascensor de burbujas con arena de almas, apagar el fuego). Comprobar cada uso en la wiki antes de escribirlo.
 
 
 ### Curiosidades (buenas para el segundo vídeo del día)
 - [ ] Los mobs más raros de encontrar
   Aplazado el 09/12/2026: hacen falta animaciones 3D de esos mobs (oveja rosa, ajolote azul, champiñaca marrón…) para cumplir las 3 escenas animadas.
-- [ ] Java vs Bedrock: todas las diferencias que importan
-  Ojo: el Short 042 ya fue «Java vs. Bedrock». Si se hace, que sea con diferencias nuevas.
+- (Java vs Bedrock hecho dos veces: Short 042 y Short 054. Si se repite, que sea con diferencias que no salgan en ninguno de los dos.)
 - [ ] Todos los biomas, explicados en pocos minutos (como vídeo largo; el Short 052 ya contó 4 biomas: tierras baldías, desierto, biomas helados y campos de champiñones)
-- [ ] Redstone para principiantes: puerta automática con 5 bloques
 
 ### Noticias (cuando toque)
 - [ ] The Deep Freeze ya disponible: cómo encontrar las cuevas de hielo

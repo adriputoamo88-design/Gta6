@@ -59,6 +59,8 @@ Vídeo vertical de 1080x1920 que dura menos de 60 s. El diseño respeta las zona
 | 050 | 11/12 19:00 | 4 COMANDOS que te SALVAN la partida en Minecraft (el 1º evita perderlo todo) ⌨️ | 38 s |
 | 051 | 12/12 14:00 | HARDCORE: 5 reglas para NO MORIR (la última te da una segunda vida) 💀 | 49 s |
 | 052 | 12/12 19:00 | El BIOMA donde los monstruos NO aparecen (y 3 secretos más) 🍄 | 40 s |
+| 053 | 13/12 14:00 | Puerta AUTOMÁTICA con 3 cosas (y el error que deja entrar a los zombis) 🚪 | 44 s |
+| 054 | 13/12 19:00 | 4 DIFERENCIAS SECRETAS entre Java y Bedrock (la 1ª cambia tu tridente) 🔱 | 42 s |
 
 - `shorts/NNN-....mp4`: el Short listo para subir.
 - `shorts/metadatos/NNN-....txt`: título (con #shorts), descripción, etiquetas y hora de publicación.

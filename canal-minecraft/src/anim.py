@@ -475,7 +475,12 @@ class Build(Scene):
     """Los bloques caen uno a uno y forman una estructura. effect: portal, beam, obsidian.
     night=0.75: escena de noche; los bloques de luz (piedra luminosa, antorchas, faroles, ventanas encendidas)
     abren un círculo de luz cálida en la oscuridad, aunque queden tapados (luz escondida).
-    Tipos extra: (x, y, z, "carpet", textura) alfombra; (x, y, z, "lantern", n) farol colgado de n bloques de cadena."""
+    Tipos extra: (x, y, z, "carpet", textura) alfombra; (x, y, z, "lantern", n) farol colgado de n bloques de cadena.
+    Redstone sencilla: (x, y, z, "door") puerta de hierro de 2 bloques (bisagra a la izquierda, se abre hacia -z);
+    (x, y, z, "plate"[, "wood"]) placa de presión; (x, y, z, "button") botón en la cara +z del bloque (x, y, z).
+    walkers=[dict(skin, path=[(frac, x, z[, yaw]), ...], press=[frac...], punch=[frac...], held)]: personajes que
+    caminan (frac = fracción de la duración). La puerta se abre mientras alguien pisa una placa o durante 1 s tras
+    pulsar el botón (press). punch: golpea la puerta con la mano (no pasa nada)."""
     def __init__(self, sc, th, dur, W, H):
         self.night = sc.get("night", 0.0)
         if self.night: sc = dict(sc, dark=sc.get("dark", 0.0))
@@ -485,7 +490,10 @@ class Build(Scene):
         self.drop = sc.get("drop", 3.0)  # desde cuántos bloques de altura caen (menos en construcciones altas, para no pasar por el texto)
         n = len(self.blocks); end = sc.get("end_frac", 0.6) * dur
         self.times = [0.5 + i * (end - 0.5) / max(1, n - 1) for i in range(n)] if n > 1 else [0.6]
-        self.sfx += [(tt + 0.25, "place") for tt in self.times]
+        pre = sc.get("prebuilt", 0)  # los primeros «pre» bloques ya están puestos (True: todos)
+        pre = n if pre is True else pre
+        self.times = [-1.0] * pre + ([0.5 + i * (end - 0.5) / max(1, n - pre - 1) for i in range(n - pre)] if n - pre > 1 else [0.6] * (n - pre))
+        self.sfx += [(tt + 0.25, "place") for tt in self.times if tt >= 0]
         self.effect = sc.get("effect"); self.t_fx = self.times[-1] + 0.5
         if self.effect: self.sfx.append((self.t_fx, "ding"))
         self.fig = Figure("minero", held=sc.get("tool")) if sc.get("char", True) else None
@@ -503,6 +511,91 @@ class Build(Scene):
                 self.sfx.append((it["tb"], "break"))
             self.sfx.append((it["t0"] + 0.4, "pop"))
             self.items.append(it)
+        # personajes que caminan y redstone sencilla (placas, botón, puerta de hierro)
+        self.walkers = []
+        for w in sc.get("walkers", []):
+            path = [(k[0] * dur, k[1], k[2], k[3] if len(k) > 3 else None) for k in w["path"]]
+            self.walkers.append(dict(fig=Figure(w.get("skin", "minero"), held=w.get("held")), skin=w.get("skin", "minero"), path=path,
+                                     press=[f * dur for f in w.get("press", [])], punch=[f * dur for f in w.get("punch", [])]))
+        if self.walkers: self.fig = None
+        self.plates = [(b[0], b[2], tt, b[4] if len(b) > 4 else None) for b, tt in zip(self.blocks, self.times) if b[3] == "plate"]
+        self.presses = [p for w in self.walkers for p in w["press"]]
+        self.has_door = any(b[3] == "door" for b in self.blocks)
+        prev = False; red = [(255, 40, 30), (210, 10, 10), (255, 120, 90)]
+        for i in range(int(dur * 30)):
+            tt = i / 30; a = self.active(tt)
+            if a != prev:
+                if self.has_door: self.sfx.append((tt + 0.05, "place"))
+                if a and (self.plates or self.presses): self.sfx.append((tt, "click"))
+                if a:  # chispas de redstone donde llega la señal
+                    for b in self.blocks:
+                        if b[3] in ("plate", "button", "door"):
+                            p = (b[0], b[1] - 0.4, b[2]) if b[3] == "plate" else ((b[0], b[1], b[2] + 0.6) if b[3] == "button" else (b[0], b[1] + 0.2, b[2] + 0.5))
+                            self.parts.burst(tt, p, red, n=10, speed=0.35, up=1.2, size=(5, 9), life=(0.35, 0.7), g=-1.5)
+            prev = a
+        for w in self.walkers:
+            self.sfx += [(p, "click") for p in w["punch"]]
+
+    def walker_at(self, w, t):
+        """Posición (x, z), yaw y si se está moviendo en el segundo t."""
+        P = w["path"]
+        yaw = P[0][3] if P[0][3] is not None else 45
+        if t <= P[0][0]: return P[0][1], P[0][2], yaw, False
+        for (t0, x0, z0, y0), (t1, x1, z1, y1) in zip(P, P[1:]):
+            mv = abs(x1 - x0) + abs(z1 - z0) > 1e-6
+            if mv: yaw = math.degrees(math.atan2(z1 - z0, x1 - x0))
+            elif y1 is not None: yaw = y1
+            if t <= t1:
+                a = (t - t0) / max(1e-6, t1 - t0)
+                return x0 + (x1 - x0) * a, z0 + (z1 - z0) * a, yaw, mv
+        return P[-1][1], P[-1][2], (P[-1][3] if P[-1][3] is not None else yaw), False
+
+    def touch(self, px, pz, t, wood=False):
+        for w in self.walkers:
+            x, z, _, _ = self.walker_at(w, t)
+            if abs(x - px) < 0.5 and abs(z - pz) < 0.5: return True
+        if wood:  # la placa de madera también la activa un objeto que cae encima
+            for it in self.items:
+                if t >= it["t0"] + 0.45 and abs(it["pos"][0] - px) < 0.5 and abs(it["pos"][2] - pz) < 0.5: return True
+        return False
+
+    def plate_on(self, px, pz, t, wood=False):
+        """Pisada ahora o hace menos de medio segundo (la placa tarda un poco en soltarse)."""
+        return any(self.touch(px, pz, t - k * 0.1, wood) for k in range(6))
+
+    def active(self, t):
+        """La puerta recibe señal: alguien pisa una placa o el botón está pulsado (1 s, como el de piedra)."""
+        if any(p <= t < p + 1.0 for p in self.presses): return True
+        return any(self.plate_on(px, pz, t, k == "wood") for (px, pz, tp, k) in self.plates if t >= tp + 0.3)
+
+    def door_open(self, t):
+        s = sum(self.active(t - k * 0.05) for k in range(6)) / 6
+        return s * s * (3 - 2 * s)
+
+    def box(self, lay, pos, boxes, yaw=0):
+        f = Figure.__new__(Figure); f.scale = 1.0; f.held = None; f.shield = False; f.aura = None
+        f.boxes = [(b[0], b[1], b[2], b[3], None) for b in boxes]
+        f.dec = {b[0]: (b[4] if len(b) > 4 else {}) for b in boxes}
+        f.draw(lay, self.cam, pos, yaw, {})
+
+    def door(self, lay, x, y, z, t):
+        """Puerta de hierro: gris claro, dos ventanitas arriba y franjas abajo."""
+        k = 1 - self.dark
+        c = tuple(int(v * k) for v in (214, 216, 222)); dk = tuple(int(v * k) for v in (92, 96, 108)); md = tuple(int(v * k) for v in (170, 172, 182))
+        dec = [(0.12, 0.06, 0.44, 0.3, dk), (0.56, 0.06, 0.88, 0.3, dk), (0.06, 0.38, 0.94, 0.41, md),
+               (0.06, 0.6, 0.94, 0.63, md), (0.06, 0.8, 0.94, 0.83, md), (0.0, 0.0, 0.05, 1.0, md), (0.95, 0.0, 1.0, 1.0, md)]
+        self.box(lay, (x - 0.5, y, z + 0.4), [("d", (0, -8, -1.5), (16, 32, 3), c, {"+z": dec, "-z": dec})], yaw=-88 * self.door_open(t))
+
+    def plate(self, lay, x, y, z, t, kind=None):
+        on = self.plate_on(x, z, t, kind == "wood")
+        c = (176, 138, 86) if kind == "wood" else (150, 150, 152)
+        c = tuple(int(v * (1 - self.dark)) for v in c)
+        self.box(lay, (x, y, z), [("p", (-7, -8, -7), (14, 0.5 if on else 1.2, 14), c)])
+
+    def button(self, lay, x, y, z, t):
+        on = any(p <= t < p + 1.0 for p in self.presses)
+        c = tuple(int(v * (1 - self.dark)) for v in (150, 150, 152))
+        self.box(lay, (x, y, z + 0.5), [("b", (-4, -2.5, 0), (8, 5, 1.0 if on else 2.6), c)])
 
     def objects(self, t):
         o = []; cam = self.cam
@@ -527,11 +620,27 @@ class Build(Scene):
                 o.append((cam.depth(x, y - 0.45, z), lambda lay, x=x, y=y, z=z, dy=dy, tx=side or "wool_red": self.carpet(lay, x, y + dy, z, tx)))
             elif top == "lantern":
                 o.append((cam.depth(x, y, z) + 0.2, lambda lay, x=x, y=y, z=z, dy=dy, ch=(side or 0): self.lantern(lay, x, y + dy, z, t, ch)))
+            elif top == "door":
+                a = math.radians(-88 * self.door_open(t))
+                cx, cz = x - 0.5 + 0.5 * math.cos(a), z + 0.4 + 0.5 * math.sin(a)
+                o.append((cam.depth(cx, y + 0.5, cz), lambda lay, x=x, y=y, z=z, dy=dy: self.door(lay, x, y + dy, z, t)))
+            elif top == "plate":
+                o.append((cam.depth(x, y - 0.5, z), lambda lay, x=x, y=y, z=z, dy=dy, k=side: self.plate(lay, x, y + dy, z, t, k)))
+            elif top == "button":
+                o.append((cam.depth(x, y, z + 0.5) + 0.1, lambda lay, x=x, y=y, z=z, dy=dy: self.button(lay, x, y + dy, z, t)))
             else:
                 o.append(self.block_obj(x, y, z, top, side, dy=dy))
         if self.fig:
             pose = dict(arm_r=0.3 + 0.15 * math.sin(t * 2), arm_l=-0.1, head=0.05 * math.sin(t))
             o.append((cam.depth(*self.cpos) + 0.5, lambda lay, pose=pose: self.fig.draw(lay, cam, self.cpos, 45, pose)))
+        for w in self.walkers:
+            x, z, yaw, mv = self.walker_at(w, t)
+            pose = walk_pose(t, 9, 0.6) if mv else dict(arm_r=0.15 + 0.1 * math.sin(t * 2), arm_l=-0.1, head=0.05 * math.sin(t))
+            if w["skin"] in ("zombi", "ahogado", "frostbite", "momificado"): pose.update(arm_l=1.4, arm_r=1.4)
+            for p in w["press"] + w["punch"]:
+                if p - 0.3 <= t < p + 0.25: pose["arm_r"] = 1.5 * math.sin(math.pi * clamp((t - p + 0.3) / 0.55))
+            o.append((cam.depth(x, 0.5, z) + 0.5, lambda lay, w=w, p=(x, 0.5 + (0.03 * abs(math.sin(t * 9)) if mv else 0), z), yaw=yaw, pose=pose:
+                      w["fig"].draw(lay, cam, p, yaw, pose)))
         if self.cat:
             cp = tuple(self.sc.get("cat_pos", (1.4, 0.5, 1.6)))
             o.append((cam.depth(*cp) + 0.5, lambda lay: self.cat.draw(lay, cam, cp, 200, t)))
@@ -778,6 +887,10 @@ class Mob(Scene):
             self.parts.smoke(tc + 1.55, (self.mpos[0], 0.6, self.mpos[2]), n=10, col=(220, 220, 230))
             self.sfx += [(tc, "ding"), (tc + 1.6, "pop")]
         if self.action == "storm": self.sfx += [(self.tt, "break"), (self.tt + 0.05, "ding")]
+        if sc.get("hit"):  # el proyectil del héroe impacta: el mob se pone rojo y saltan chispas
+            th_ = self.tt + 0.7
+            self.parts.burst(th_, (self.mpos[0], 1.3, self.mpos[2]), [(255, 60, 50), (255, 160, 140), (200, 20, 20)], n=18, speed=1.4, up=1.6, size=(5, 10), life=(0.3, 0.6), g=-4.0)
+            self.sfx.append((th_, "break"))
 
     def objects(self, t):
         o = []; cam = self.cam; x, y, z = self.mpos
@@ -799,6 +912,7 @@ class Mob(Scene):
             self.fig.sk = SKINS["aldeano"] if t >= tc + 1.6 else SKINS[self.sc.get("mob", "zombi")]
             self.fig.boxes = _part_boxes(self.fig.sk); self.fig.dec = {b[0]: _decals(b[0], self.fig.sk) for b in self.fig.boxes}
             if t >= tc + 1.6: pose = dict(arm_l=0.6, arm_r=0.6, head=0.1 * math.sin(t * 2))
+        if self.sc.get("hit") and self.tt + 0.7 <= t < self.tt + 1.1: aura = (255, 40, 40)
         self.fig.aura = aura
         o.append((cam.depth(x, y, z) + 0.5, lambda lay, pose=pose, p=(x, y, z): self.fig.draw(lay, cam, p, self.sc.get("mob_yaw", 45), pose,
                                                                                          flash=max(0, 1 - (t - self.tt) / 0.3) if self.action == "storm" and t > self.tt else 0)))
@@ -845,9 +959,12 @@ class Horde(Scene):
             for i in range(self.n):
                 start = (-2.0 + r.uniform(-0.2, 0.3), 0.5, -2.0 + i * 1.3 + r.uniform(-0.2, 0.2))
                 tk = t0 + self.wd * (0.45 + 0.45 * i / max(1, self.n - 1))
+                if sc.get("sweep"): tk = t0 + self.wd * 0.7  # barrido: caen todos a la vez
                 self.mobs.append((t0, tk, start))
                 self.parts.smoke(tk, (start[0] + 1.0, 0.7, start[2] + 0.5), n=7, col=(200, 200, 210))
-                self.sfx += [(tk - 0.15, "click"), (tk, "pop")]
+                if sc.get("sweep"):
+                    self.parts.burst(tk - 0.1, (start[0] + 1.0, 1.2, start[2] + 0.5), [(255, 255, 255), (220, 230, 255)], n=10, speed=1.6, up=0.8, size=(5, 10), life=(0.25, 0.5), g=0.0)
+                if not sc.get("sweep") or i == 0: self.sfx += [(tk - 0.15, "click"), (tk, "pop")]
             self.sfx.append((t0, "ding"))
         self.labels = [art.text_img(f"OLEADA {w + 1}", art.SILK, 54, fill=GOLD, glow=(0, 0, 0), glow_r=8) for w in range(self.waves)]
 
@@ -869,6 +986,7 @@ class Horde(Scene):
         return o
 
     def overlay(self, lay, t):
+        if not self.sc.get("labels", True): return
         w = min(self.waves - 1, int(max(0.0, t - 0.4) // self.wd))
         a = (t - 0.4 - w * self.wd)
         if 0 <= a < 1.4:
