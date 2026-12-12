@@ -1,0 +1,208 @@
+{
+  "config": {
+    "canal": "BLOQUE A BLOQUE",
+    "titulo": "De hoyo a castillo",
+    "fecha": "2026-12-12",
+    "nicho": "Tecnología (contado como una historia de Minecraft)",
+    "audio": "audio/narracion.mp3",
+    "musica": "audio/musica.mp3",
+    "efectos": {
+      "acierto": "audio/efectos/acierto.mp3",
+      "aleteo": "audio/efectos/aleteo.mp3",
+      "arana": "audio/efectos/arana.mp3",
+      "brillo": "audio/efectos/brillo.mp3",
+      "chillido": "audio/efectos/chillido.mp3",
+      "clic": "audio/efectos/clic.mp3",
+      "crac": "audio/efectos/crac.mp3",
+      "dormir": "audio/efectos/dormir.mp3",
+      "error": "audio/efectos/error.mp3",
+      "explosion": "audio/efectos/explosion.mp3",
+      "fanfarria": "audio/efectos/fanfarria.mp3",
+      "fuego": "audio/efectos/fuego.mp3",
+      "golpe": "audio/efectos/golpe.mp3",
+      "grunido": "audio/efectos/grunido.mp3",
+      "lluvia": "audio/efectos/lluvia.mp3",
+      "metal": "audio/efectos/metal.mp3",
+      "paso": "audio/efectos/paso.mp3",
+      "picar": "audio/efectos/picar.mp3",
+      "pop": "audio/efectos/pop.mp3",
+      "puf": "audio/efectos/puf.mp3",
+      "romper": "audio/efectos/romper.mp3",
+      "siseo": "audio/efectos/siseo.mp3",
+      "susto": "audio/efectos/susto.mp3",
+      "tele": "audio/efectos/tele.mp3",
+      "temblor": "audio/efectos/temblor.mp3",
+      "trueno": "audio/efectos/trueno.mp3",
+      "viento": "audio/efectos/viento.mp3"
+    },
+    "fuente": "fonts/Montserrat-Black.ttf",
+    "colores": {
+      "fondo": "#141A24",
+      "principal": "#7CD65A",
+      "acento": "#FFB347",
+      "texto": "#F4F1E8"
+    }
+  },
+  "escenas": [
+    {
+      "id": "e01",
+      "texto": "Si cavas tres bloques hacia abajo y tapas el hueco de arriba, ya tienes una base en Minecraft.",
+      "animacion": "HoyoTresBloques"
+    },
+    {
+      "id": "e02",
+      "texto": "Pero es un hoyo de un bloque y no cabe nada.",
+      "animacion": "NoCabeNada"
+    },
+    {
+      "id": "e03",
+      "texto": "Entonces cavas hacia los lados y la agrandas.",
+      "animacion": "LaAgrandas"
+    },
+    {
+      "id": "e04",
+      "texto": "Pero mientras te vas a minar lejos, tu cueva se queda a oscuras.",
+      "animacion": "CuevaOscura"
+    },
+    {
+      "id": "e05",
+      "texto": "Y desde la versión 1.18 los monstruos aparecen en cualquier bloque con luz cero que esté a más de 24 bloques de ti, aunque sea dentro de tu propia cueva.",
+      "animacion": "LuzCero"
+    },
+    {
+      "id": "e06",
+      "texto": "Vuelves y hay un zombie esperándote.",
+      "animacion": "ZombieEsperando"
+    },
+    {
+      "id": "e07",
+      "texto": "Entonces pones antorchas, dan luz 14 y donde llega su luz ningún monstruo puede aparecer.",
+      "animacion": "Antorchas"
+    },
+    {
+      "id": "e08",
+      "texto": "Te cansas de vivir bajo tierra y te haces una casita de tierra.",
+      "animacion": "CasitaDeTierra"
+    },
+    {
+      "id": "e09",
+      "texto": "Pero los Enderman pueden agarrar los bloques de tierra y de pasto que ven y llevárselos y te dejan un hueco en la pared.",
+      "animacion": "EndermanSeLaLleva"
+    },
+    {
+      "id": "e10",
+      "texto": "Entonces la haces de tablas de madera que los Enderman no pueden cargar.",
+      "animacion": "CasaDeMadera"
+    },
+    {
+      "id": "e11",
+      "texto": "Pero la madera se quema.",
+      "animacion": "LaMaderaArde"
+    },
+    {
+      "id": "e12",
+      "texto": "Un rayo prende fuego y la lava puede encender la madera que tiene cerca sin tocarla.",
+      "animacion": "RayoYLava"
+    },
+    {
+      "id": "e13",
+      "texto": "El fuego salta de bloque en bloque.",
+      "animacion": "FuegoSalta"
+    },
+    {
+      "id": "e14",
+      "texto": "Entonces la haces de piedra que no arde.",
+      "animacion": "CasaDePiedra"
+    },
+    {
+      "id": "e15",
+      "texto": "Pero la puerta sigue siendo de madera y en dificultad difícil un zombie la tumba a golpes.",
+      "animacion": "PuertaDeMadera"
+    },
+    {
+      "id": "e16",
+      "texto": "Entonces pones una puerta de hierro.",
+      "animacion": "PuertaDeHierro"
+    },
+    {
+      "id": "e17",
+      "texto": "Ningún zombie la rompe y ni tú la abres con la mano.",
+      "animacion": "NadieLaAbre"
+    },
+    {
+      "id": "e18",
+      "texto": "Necesitas un botón.",
+      "animacion": "UnBoton"
+    },
+    {
+      "id": "e19",
+      "texto": "Pero llevas tres noches sin dormir y del cielo bajan los phantoms.",
+      "animacion": "TresNoches"
+    },
+    {
+      "id": "e20",
+      "texto": "Solo vienen por los que no duermen.",
+      "animacion": "SoloInsomnes"
+    },
+    {
+      "id": "e21",
+      "texto": "Entonces te haces una cama.",
+      "animacion": "UnaCama"
+    },
+    {
+      "id": "e22",
+      "texto": "Dormir pone ese contador en cero.",
+      "animacion": "ContadorACero"
+    },
+    {
+      "id": "e23",
+      "texto": "Pero llega un Creeper y explota.",
+      "animacion": "LlegaUnCreeper"
+    },
+    {
+      "id": "e24",
+      "texto": "Su explosión arranca la tierra como nada y aún la piedra que aguanta 12 veces más se rompe.",
+      "animacion": "Explosion"
+    },
+    {
+      "id": "e25",
+      "texto": "Entonces no dejas que lleguen a la casa.",
+      "animacion": "QueNoLleguen"
+    },
+    {
+      "id": "e26",
+      "texto": "Levantas una muralla alrededor.",
+      "animacion": "Muralla"
+    },
+    {
+      "id": "e27",
+      "texto": "Pero las arañas trepan cualquier muro recto hasta arriba.",
+      "animacion": "AranasTrepan"
+    },
+    {
+      "id": "e28",
+      "texto": "Entonces le pones arriba un borde que sobresale hacia fuera.",
+      "animacion": "BordeSaliente"
+    },
+    {
+      "id": "e29",
+      "texto": "Las arañas trepan paredes, pero no caminan por debajo de un techo.",
+      "animacion": "NoBajoTecho"
+    },
+    {
+      "id": "e30",
+      "texto": "Llegan al borde y se quedan pegadas ahí.",
+      "animacion": "Pegadas"
+    },
+    {
+      "id": "e31",
+      "texto": "Felicidades, construiste un castillo.",
+      "animacion": "Castillo"
+    },
+    {
+      "id": "e32",
+      "texto": "Y debajo de todo sigue el hoyo de la primera noche.",
+      "animacion": "ElHoyoSigue"
+    }
+  ]
+}
