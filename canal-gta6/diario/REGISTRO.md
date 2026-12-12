@@ -53,3 +53,5 @@
 | 2026-12-10 | s23-ver-gala-gratis | Cómo ver THE GAME AWARDS GRATIS esta noche 🏆 #Shorts | Jue 10/12 · 21:00 |
 | 2026-12-11 | e24-gta6-goty | GTA 6 GANA el GOTY: todos sus premios en The Game Awards 2026 | Vie 11/12 · 18:00 |
 | 2026-12-11 | s24-lucia-mejor-actriz | La actriz de LUCÍA gana MEJOR INTERPRETACIÓN en The Game Awards 🏆 #Shorts | Vie 11/12 · 21:00 |
+| 2026-12-12 | e25-navidad-en-gta6 | ¿Habrá NAVIDAD en GTA 6? Las PISTAS que han encontrado los jugadores | Sáb 12/12 · 12:00 |
+| 2026-12-12 | s25-record-game-awards | GTA 6 ROMPIÓ un RÉCORD en The Game Awards 🏆 #Shorts | Sáb 12/12 · 20:00 |

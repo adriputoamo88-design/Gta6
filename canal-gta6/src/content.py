@@ -342,4 +342,5 @@ PRON = [
  ("Fully Catered", "Fuli Kéiterd"), ("Power Play", "Páuer Pléi"), ("The Cartel Heist", "Ze Cartel Jáist"),
  ("Twitch", "Tuich"), ("Steam", "Estím"), ("YouTube", "Yutub"),
  ("GOTY", "góti"), ("Peacock Theater", "Pícok Zíater"), ("VGC", "uve ge ce"), ("Deadline", "Dédlain"),
+ ("Game Informer", "Guéim Infórmer"), ("Variety", "Varáieti"),
 ]
