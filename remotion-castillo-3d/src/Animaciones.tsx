@@ -512,7 +512,7 @@ export const RayoYLava: Animacion = {
       </>
     );
   },
-  sonidos: () => [...en([0], "lluvia", 0.35), ...en([8], "trueno", 0.85), ...en([16], "fuego", 0.5), ...en([84], "fuego", 0.6)],
+  sonidos: () => [...en([0], "lluvia", 0.35), ...en([8], "trueno", 0.55), ...en([16], "fuego", 0.5), ...en([84], "fuego", 0.6)],
 };
 
 // ================================================================= 13 · «El fuego salta de bloque en bloque.»
@@ -757,7 +757,7 @@ export const LlegaUnCreeper: Animacion = {
     });
   },
   Capa: () => <Pero texto="¡CREEPER!" resalta="CREEPER" desde={6} hasta={46} />,
-  sonidos: () => [...en([4, 12, 20, 28], "paso", 0.3), ...en([31], "siseo", 0.75), ...en([F_BOOM], "explosion", 0.95)],
+  sonidos: () => [...en([4, 12, 20, 28], "paso", 0.3), ...en([31], "siseo", 0.75), ...en([F_BOOM], "explosion", 0.6)],
 };
 
 // ================================================================= 24 · «Su explosión arranca la tierra como nada y aún la piedra que aguanta 12 veces más se rompe.»
