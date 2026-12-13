@@ -343,4 +343,5 @@ PRON = [
  ("Twitch", "Tuich"), ("Steam", "Estím"), ("YouTube", "Yutub"),
  ("GOTY", "góti"), ("Peacock Theater", "Pícok Zíater"), ("VGC", "uve ge ce"), ("Deadline", "Dédlain"),
  ("Game Informer", "Guéim Infórmer"), ("Variety", "Varáieti"),
+ ("Niko Bellic", "Níko Bélik"),
 ]

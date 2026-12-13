@@ -55,3 +55,5 @@
 | 2026-12-11 | s24-lucia-mejor-actriz | La actriz de LUCÍA gana MEJOR INTERPRETACIÓN en The Game Awards 🏆 #Shorts | Vie 11/12 · 21:00 |
 | 2026-12-12 | e25-navidad-en-gta6 | ¿Habrá NAVIDAD en GTA 6? Las PISTAS que han encontrado los jugadores | Sáb 12/12 · 12:00 |
 | 2026-12-12 | s25-record-game-awards | GTA 6 ROMPIÓ un RÉCORD en The Game Awards 🏆 #Shorts | Sáb 12/12 · 20:00 |
+| 2026-12-13 | e26-rumores-verdad-o-mentira | 3 RUMORES de GTA 6 que circulan: ¿VERDAD o MENTIRA? (Niko Bellic, Online, PC) | Dom 13/12 · 12:00 |
+| 2026-12-13 | s26-banda-sonora-ya-disponible | Ya puedes ESCUCHAR la banda sonora de GTA 6 🎧 #Shorts | Dom 13/12 · 20:00 |
