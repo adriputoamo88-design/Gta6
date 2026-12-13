@@ -16,7 +16,7 @@
 _RING = [(x, 1, z, "grass_top", "grass_side") for x in (-1, 0, 1, 2) for z in (-1, 0, 1, 2) if not (x in (0, 1) and z in (0, 1))]
 _FRAME = [(0, 1, -1, "obsidian"), (1, 1, -1, "obsidian")] + [(x, y, -1, "obsidian") for y in (2, 3, 4) for x in (-1, 2)] \
          + [(0, 5, -1, "obsidian"), (1, 5, -1, "obsidian")]
-_TUBE = [(-1, y, 0, "glass") for y in range(1, 6)] + [(0, y, -1, "glass") for y in range(1, 6)]
+_TUBE = [(-1, y, 0, "glass") for y in range(1, 5)] + [(0, y, -1, "glass") for y in range(1, 5)]
 SHORT = dict(
     slug="055-cubo-de-agua",
     date="2026-12-14",
@@ -27,24 +27,24 @@ SHORT = dict(
     hashtags="#minecraft #shorts #minecraftespañol #trucosminecraft",
     scenes=[
         dict(t="title", h="5 USOS DEL CUBO DE AGUA", badge="GUÍA", splash="¡El 1º salva vidas!", hero=("sprite", "bucket_water"),
-             say="¿Sabías que un simple cubo de agua te salva de una caída mortal, desde cualquier altura? Te enseño cinco usos que te salvan la partida."),
-        dict(t="scene", anim="build", bs=120, oy=0.7, water=[(0, 0), (1, 0), (0, 1)], blocks=[(-1, y, -1, "stone") for y in range(1, 6)], prebuilt=True,
-             tool="bucket_water", char_path=[(0.0, -1.0, 5.5, -1.0), (0.3, -1.0, 5.5, -1.0), (0.36, -0.5, 5.9, -0.5), (0.55, 0.4, 0.5, 0.4)],
+             say="¿Sabías que un simple cubo de agua te salva de una caída mortal, desde cualquier altura? Y tiene cuatro usos más."),
+        dict(t="scene", anim="build", bs=115, oy=0.7, water=[(0, 0), (1, 0), (0, 1), (1, 1)], blocks=[(-1, y, -1, "stone") for y in range(1, 5)], prebuilt=True,
+             tool="bucket_water", char_path=[(0.0, -1.0, 4.5, -1.0), (0.3, -1.0, 4.5, -1.0), (0.36, -0.4, 4.9, -0.4), (0.55, 0.5, 0.5, 0.5)],
              char_depth=3.0, char_yaw=45, splash=[0.55],
-             badge="1 · CAÍDAS", h="AGUA ABAJO: 0 DAÑO", s="Da igual la altura",
-             say="Uno: si caes desde muy alto, pon el agua justo antes de tocar el suelo. Caer en agua no hace daño, da igual la altura."),
+             badge="1 · CAÍDAS", h="AGUA = 0 DAÑO", s="Da igual la altura",
+             say="Uno: si caes desde muy alto, pon el agua justo antes de tocar el suelo. No te harás daño, da igual la altura."),
         dict(t="scene", anim="build", bs=150, oy=0.6, blocks=_RING + [(0, 1, 0, "water"), (1, 1, 1, "water"), (1, 1, 0, "water", "fill"), (0, 1, 1, "water", "fill")],
              prebuilt=len(_RING), at=[0.2, 0.38, 0.52, 0.52], drop=1.5, tool="bucket_water", char_pos=(-1.6, 0.5, 2.6),
              badge="2 · AGUA INFINITA", h="HOYO DE 2×2", s="2 cubos en esquinas opuestas",
              say="Dos: agua infinita. Cava un hoyo de dos por dos y echa dos cubos en esquinas opuestas. Se llena solo, y nunca se acaba."),
         dict(t="scene", anim="build", bs=120, oy=0.7, lava=[(0, 1), (1, 1)], water=[(-1, 1)], blocks=_FRAME, drop=2.0, end_frac=0.55,
              effect="portal", portal=(0, 1, 2, 4, -1), tool="bucket_water", char_pos=(-1.6, 0.5, 1.8),
-             badge="3 · OBSIDIANA", h="AGUA + LAVA = OBSIDIANA", s="El portal, sin pico de diamante",
+             badge="3 · OBSIDIANA", h="AGUA + LAVA", s="= Obsidiana, sin pico de diamante",
              say="Tres: echa agua sobre lava quieta y se convierte en obsidiana. Así haces el portal del Nether sin pico de diamante."),
-        dict(t="scene", anim="build", bs=120, oy=0.7, blocks=_TUBE + [(0, 1, 0, "soul_sand")] + [(0, y, 0, "water", "fill") for y in range(2, 6)],
-             prebuilt=len(_TUBE), at=[0.12, 0.25, 0.29, 0.33, 0.37], drop=2.0, bubbles=(0, 0, 1.5, 5.5),
-             char_path=[(0.0, 0.0, 1.5, 0.0), (0.45, 0.0, 1.5, 0.0), (0.8, 0.0, 6.0, 0.0)], char_depth=4.0, char_yaw=45,
-             badge="4 · ASCENSOR", h="ASCENSOR DE BURBUJAS", s="Arena de almas abajo: ¡sube!",
+        dict(t="scene", anim="build", bs=120, oy=0.7, blocks=_TUBE + [(0, 1, 0, "soul_sand")] + [(0, y, 0, "water", "fill") for y in range(2, 5)],
+             prebuilt=len(_TUBE), at=[0.12, 0.25, 0.3, 0.35], drop=2.0, bubbles=(0, 0, 1.5, 4.5),
+             char_path=[(0.0, 0.0, 1.5, 0.0), (0.45, 0.0, 1.5, 0.0), (0.75, 0.0, 5.0, 0.0)], char_depth=4.0, char_yaw=45,
+             badge="4 · ASCENSOR", h="¡ASCENSOR!", s="Arena de almas + agua: burbujas que suben",
              say="Cuatro: pon arena de almas debajo de una columna de agua, y tendrás un ascensor de burbujas que te sube a toda velocidad."),
         dict(t="card", badge="5 · FUEGO", h="¿EN LLAMAS? ¡AL AGUA!", s="El agua te apaga al momento", hero=("sprite", "bucket_water"), glowcol=(90, 160, 255),
              say="Cinco: si estás en llamas, pon agua a tus pies y el fuego se apaga al momento."),
