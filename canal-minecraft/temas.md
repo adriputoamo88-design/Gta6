@@ -60,6 +60,8 @@ Marca con `[x]` lo publicado y pon el número del vídeo.
 - [x] 052 · 4 biomas con un secreto (versión Short de «Todos los biomas»; Short animado, 12/12/2026)
 - [x] 053 · Redstone para principiantes: puerta automática con placas de presión y botón (Short animado, 13/12/2026)
 - [x] 054 · Java vs Bedrock: 4 diferencias nuevas (Empalamiento, Filo arrasador, hacha contra espada y caldero; Short animado, 13/12/2026)
+- [x] 055 · 5 usos del cubo de agua: caídas, agua infinita, obsidiana, ascensor de burbujas y fuego (Short animado, 14/12/2026)
+- [x] 056 · El escudo: lo que bloquea y su punto débil, el hacha (Short animado, 14/12/2026)
 
 ## Próximos (en orden de prioridad)
 ### ⭐ Ideas del usuario (van primero) · guiones de ~1 minuto en guiones/guiones-1-minuto.md
@@ -72,12 +74,13 @@ Marca con `[x]` lo publicado y pon el número del vídeo.
 
 ### Supervivencia y principiantes
 - (Hardcore hecho en el Short 051, con 5 reglas para que quepa en un Short.)
-- [ ] 5 usos del cubo de agua que te salvan (caída al agua, agua infinita con 2x2, obsidiana para el portal, ascensor de burbujas con arena de almas, apagar el fuego). Comprobar cada uso en la wiki antes de escribirlo.
+- (5 usos del cubo de agua hecho en el Short 055.)
 
 
 ### Curiosidades (buenas para el segundo vídeo del día)
 - [ ] Los mobs más raros de encontrar
   Aplazado el 09/12/2026: hacen falta animaciones 3D de esos mobs (oveja rosa, ajolote azul, champiñaca marrón…) para cumplir las 3 escenas animadas.
+- (El escudo hecho en el Short 056. No usar lo del rugido sónico del Warden contra el escudo: la wiki y el informe de errores MC-250171 se contradicen.)
 - (Java vs Bedrock hecho dos veces: Short 042 y Short 054. Si se repite, que sea con diferencias que no salgan en ninguno de los dos.)
 - [ ] Todos los biomas, explicados en pocos minutos (como vídeo largo; el Short 052 ya contó 4 biomas: tierras baldías, desierto, biomas helados y campos de champiñones)
 

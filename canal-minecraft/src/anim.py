@@ -493,11 +493,32 @@ class Build(Scene):
         pre = sc.get("prebuilt", 0)  # los primeros «pre» bloques ya están puestos (True: todos)
         pre = n if pre is True else pre
         self.times = [-1.0] * pre + ([0.5 + i * (end - 0.5) / max(1, n - pre - 1) for i in range(n - pre)] if n - pre > 1 else [0.6] * (n - pre))
-        self.sfx += [(tt + 0.25, "place") for tt in self.times if tt >= 0]
+        if sc.get("at"):  # at=[frac, ...]: momento exacto de cada bloque que no está ya puesto
+            self.times = [-1.0] * pre + [f * dur for f in sc["at"]]
+        # (x, y, z, "water", "fill"): el agua aparece sola (se rellena), sin caer ni sonar a bloque
+        self.sfx += [(tt + 0.25, "place") for b, tt in zip(self.blocks, self.times) if tt >= 0 and not (len(b) > 4 and b[4] == "fill")]
         self.effect = sc.get("effect"); self.t_fx = self.times[-1] + 0.5
         if self.effect: self.sfx.append((self.t_fx, "ding"))
         self.fig = Figure("minero", held=sc.get("tool")) if sc.get("char", True) else None
         self.cpos = tuple(sc.get("char_pos", (-1.6, 0.5, 1.6)))
+        # char_path=[(frac, x, y, z), ...]: el minero se mueve; al bajar cae con gravedad (salto al vacío) y al subir va
+        # a velocidad constante (columna de burbujas). char_depth: cuánto se adelanta al dibujarlo (dentro de una columna).
+        self.cpath = [(f * dur, x, y, z) for f, x, y, z in sc.get("char_path", [])]
+        self.cdepth = sc.get("char_depth", 0.5)
+        # splash=[frac, ...]: salpicadura de agua a los pies del minero en ese momento
+        for f in sc.get("splash", []):
+            p = self.char_at(f * dur)[0]
+            self.parts.burst(f * dur, (p[0], p[1] + 0.1, p[2]), [(90, 150, 255), (150, 200, 255), (230, 245, 255)], n=34, speed=1.6, up=4.5, size=(6, 12), life=(0.4, 0.8), g=-12.0)
+            self.sfx.append((f * dur, "splash"))
+        # bubbles=(x, z, y0, y1): columna de burbujas (arena de almas debajo): suben desde y0 hasta y1
+        bub = sc.get("bubbles")
+        if bub:
+            bx, bz, y0, y1 = bub; r = random.Random(11); h = y1 - y0; tt = self.times[-1] + 0.3
+            self.sfx.append((tt, "splash"))
+            while tt < dur:
+                self.parts.burst(tt, (bx + r.uniform(-0.32, 0.32), y0, bz + r.uniform(-0.32, 0.32)), [(240, 250, 255), (180, 225, 255), (130, 195, 250)],
+                                 n=1, speed=0.04, up=0.6, size=(8, 14), life=(h / 3.4, h / 3.0), g=4.0)
+                tt += 0.045
         self.cat = Cat() if sc.get("cat") else None
         # objetos sueltos que caen (p. ej. a la lava). burn=True: se queman y desaparecen.
         self.items = []
@@ -535,6 +556,17 @@ class Build(Scene):
             prev = a
         for w in self.walkers:
             self.sfx += [(p, "click") for p in w["punch"]]
+
+    def char_at(self, t):
+        """Posición del minero en el segundo t y si está subiendo o bajando."""
+        P = self.cpath
+        if not P: return self.cpos, False
+        if t <= P[0][0]: return P[0][1:], False
+        for (t0, x0, y0, z0), (t1, x1, y1, z1) in zip(P, P[1:]):
+            if t <= t1:
+                a = (t - t0) / max(1e-6, t1 - t0); ay = a * a if y1 < y0 else a
+                return (x0 + (x1 - x0) * a, y0 + (y1 - y0) * ay, z0 + (z1 - z0) * a), abs(y1 - y0) > 1e-6
+        return P[-1][1:], False
 
     def walker_at(self, w, t):
         """Posición (x, z), yaw y si se está moviendo en el segundo t."""
@@ -628,11 +660,15 @@ class Build(Scene):
                 o.append((cam.depth(x, y - 0.5, z), lambda lay, x=x, y=y, z=z, dy=dy, k=side: self.plate(lay, x, y + dy, z, t, k)))
             elif top == "button":
                 o.append((cam.depth(x, y, z + 0.5) + 0.1, lambda lay, x=x, y=y, z=z, dy=dy: self.button(lay, x, y + dy, z, t)))
+            elif side == "fill":
+                o.append(self.block_obj(x, y, z, top, None, alpha=clamp(a * 1.4)))
             else:
                 o.append(self.block_obj(x, y, z, top, side, dy=dy))
         if self.fig:
+            cp, moving = self.char_at(t)
             pose = dict(arm_r=0.3 + 0.15 * math.sin(t * 2), arm_l=-0.1, head=0.05 * math.sin(t))
-            o.append((cam.depth(*self.cpos) + 0.5, lambda lay, pose=pose: self.fig.draw(lay, cam, self.cpos, 45, pose)))
+            if moving: pose = dict(arm_r=2.7, arm_l=2.7, leg_l=0.25, leg_r=-0.25, head=-0.1)
+            o.append((cam.depth(*cp) + self.cdepth, lambda lay, pose=pose, cp=cp: self.fig.draw(lay, cam, cp, self.sc.get("char_yaw", 45), pose)))
         for w in self.walkers:
             x, z, yaw, mv = self.walker_at(w, t)
             pose = walk_pose(t, 9, 0.6) if mv else dict(arm_r=0.15 + 0.1 * math.sin(t * 2), arm_l=-0.1, head=0.05 * math.sin(t))

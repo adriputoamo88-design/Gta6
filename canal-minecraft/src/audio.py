@@ -247,4 +247,12 @@ def sfx(name, seed=1):
     if name == "click":
         n = int(0.03 * MSR); t = np.arange(n) / MSR
         return _norm(np.sin(2 * np.pi * 1800 * t) * np.exp(-t * 200), 0.25)
+    if name == "splash":     # caer al agua / columna de burbujas: ruido filtrado + burbujeo
+        n = int(0.6 * MSR); t = np.arange(n) / MSR
+        b, a = butter(2, [250 / (MSR / 2), 3000 / (MSR / 2)], btype="band")
+        x = lfilter(b, a, rng.standard_normal(n)) * (1 - np.exp(-t * 300)) * np.exp(-t * 7)
+        for k in range(6):
+            s = int(rng.uniform(0.05, 0.45) * MSR); tt = np.arange(min(int(0.04 * MSR), n - s)) / MSR
+            x[s:s + len(tt)] += 0.4 * np.sin(2 * np.pi * (500 + 900 * tt / 0.04 + rng.uniform(0, 300)) * tt) * np.exp(-tt * 80)
+        return _norm(x, 0.4)
     raise ValueError(name)
