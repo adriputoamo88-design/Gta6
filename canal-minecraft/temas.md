@@ -62,6 +62,8 @@ Marca con `[x]` lo publicado y pon el número del vídeo.
 - [x] 054 · Java vs Bedrock: 4 diferencias nuevas (Empalamiento, Filo arrasador, hacha contra espada y caldero; Short animado, 13/12/2026)
 - [x] 055 · 5 usos del cubo de agua: caídas, agua infinita, obsidiana, ascensor de burbujas y fuego (Short animado, 14/12/2026)
 - [x] 056 · El escudo: lo que bloquea y su punto débil, el hacha (Short animado, 14/12/2026)
+- [x] 057 · La capa de cada mineral: hierro, oro, diamante y redstone, esmeralda (Short animado, 15/12/2026)
+- [x] 058 · 4 secretos de la lava: netherita, combustible, el Nether y la resistencia al fuego (Short animado, 15/12/2026)
 
 ## Próximos (en orden de prioridad)
 ### ⭐ Ideas del usuario (van primero) · guiones de ~1 minuto en guiones/guiones-1-minuto.md
@@ -75,11 +77,13 @@ Marca con `[x]` lo publicado y pon el número del vídeo.
 ### Supervivencia y principiantes
 - (Hardcore hecho en el Short 051, con 5 reglas para que quepa en un Short.)
 - (5 usos del cubo de agua hecho en el Short 055.)
+- (La capa de cada mineral hecho en el Short 057. Falta la capa del carbón: las fuentes dicen 95, 96 o 136.)
 
 
 ### Curiosidades (buenas para el segundo vídeo del día)
 - [ ] Los mobs más raros de encontrar
   Aplazado el 09/12/2026: hacen falta animaciones 3D de esos mobs (oveja rosa, ajolote azul, champiñaca marrón…) para cumplir las 3 escenas animadas.
+- (Secretos de la lava hecho en el Short 058. No decir que la netherita flota en Bedrock ni que la lava del Nether fluye más rápido: las fuentes no coinciden.)
 - (El escudo hecho en el Short 056. No usar lo del rugido sónico del Warden contra el escudo: la wiki y el informe de errores MC-250171 se contradicen.)
 - (Java vs Bedrock hecho dos veces: Short 042 y Short 054. Si se repite, que sea con diferencias que no salgan en ninguno de los dos.)
 - [ ] Todos los biomas, explicados en pocos minutos (como vídeo largo; el Short 052 ya contó 4 biomas: tierras baldías, desierto, biomas helados y campos de champiñones)

@@ -536,7 +536,7 @@ class Build(Scene):
         self.walkers = []
         for w in sc.get("walkers", []):
             path = [(k[0] * dur, k[1], k[2], k[3] if len(k) > 3 else None) for k in w["path"]]
-            self.walkers.append(dict(fig=Figure(w.get("skin", "minero"), held=w.get("held")), skin=w.get("skin", "minero"), path=path,
+            self.walkers.append(dict(fig=Figure(w.get("skin", "minero"), held=w.get("held"), aura=w.get("aura")), skin=w.get("skin", "minero"), path=path,
                                      press=[f * dur for f in w.get("press", [])], punch=[f * dur for f in w.get("punch", [])]))
         if self.walkers: self.fig = None
         self.plates = [(b[0], b[2], tt, b[4] if len(b) > 4 else None) for b, tt in zip(self.blocks, self.times) if b[3] == "plate"]

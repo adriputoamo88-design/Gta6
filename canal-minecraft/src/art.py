@@ -233,6 +233,7 @@ def tex(name):
     elif name == "deep_diamond_ore": a = _ore(deep, rng, (18, 140, 132), (88, 232, 218), (200, 255, 250))
     elif name == "iron_ore": a = _ore(stone, rng, (150, 110, 84), (216, 176, 148), (240, 214, 196))
     elif name == "gold_ore": a = _ore(stone, rng, (190, 140, 20), (250, 214, 60), (255, 246, 160))
+    elif name == "deep_gold_ore": a = _ore(deep, rng, (190, 140, 20), (250, 214, 60), (255, 246, 160))
     elif name == "coal_ore": a = _ore(stone, rng, (24, 24, 24), (46, 46, 48), (70, 70, 72))
     elif name == "redstone_ore": a = _ore(stone, rng, (130, 10, 10), (220, 30, 30), (255, 120, 110))
     elif name == "emerald_ore": a = _ore(stone, rng, (10, 120, 50), (40, 210, 100), (170, 255, 200), 4)
@@ -587,6 +588,10 @@ def sprite_tool(kind, material="diamond"):
 
 
 SPRITE_MAPS = {
+    "raw_iron": (["...kkkk...", "..kllmmk..", ".kllwlmmk.", "kllmmlmmdk", "kmlmmmmdmk", "kmmmdmmmdk", ".kmmmmddk.", "..kkdddk..", "....kkk..."],
+                 dict(k=(60, 44, 36), d=(150, 112, 88), m=(196, 156, 128), l=(226, 196, 170), w=(246, 228, 210))),
+    "raw_gold": (["...kkkk...", "..kllmmk..", ".kllwlmmk.", "kllmmlmmdk", "kmlmmmmdmk", "kmmmdmmmdk", ".kmmmmddk.", "..kkdddk..", "....kkk..."],
+                 dict(k=(90, 60, 10), d=(200, 140, 20), m=(240, 190, 40), l=(255, 226, 100), w=(255, 246, 180))),
     "netherite_scrap": (["...kkkk...", "..kmllmk..", ".kmlwlmdk.", "kmmllmmddk", "kdmmmmdmdk", "kmdmmdmmdk", ".kdmmmmdk.", "..kkdddk..", "....kkk..."],
                         dict(k=(30, 22, 24), d=(70, 52, 50), m=(98, 74, 68), l=(132, 104, 94), w=(176, 150, 136))),
     "diamond": (["....kkkkkk....", "...kwllmmmk...", "..kwlllmmmdk..", ".kwllllmmmmdk.", "kkkkkkkkkkkkkk",
