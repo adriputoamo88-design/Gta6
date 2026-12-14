@@ -57,3 +57,5 @@
 | 2026-12-12 | s25-record-game-awards | GTA 6 ROMPIÓ un RÉCORD en The Game Awards 🏆 #Shorts | Sáb 12/12 · 20:00 |
 | 2026-12-13 | e26-rumores-verdad-o-mentira | 3 RUMORES de GTA 6 que circulan: ¿VERDAD o MENTIRA? (Niko Bellic, Online, PC) | Dom 13/12 · 12:00 |
 | 2026-12-13 | s26-banda-sonora-ya-disponible | Ya puedes ESCUCHAR la banda sonora de GTA 6 🎧 #Shorts | Dom 13/12 · 20:00 |
+| 2026-12-14 | e27-irak-prohibe-gta6 | IRAK PROHÍBE GTA 6: el primer país que lo veta (y por qué) | Lun 14/12 · 18:00 |
+| 2026-12-14 | s27-metacritic-98 | GTA 6 ya NO tiene un 99 en Metacritic 📉 #Shorts | Lun 14/12 · 21:00 |

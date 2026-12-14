@@ -344,4 +344,5 @@ PRON = [
  ("GOTY", "góti"), ("Peacock Theater", "Pícok Zíater"), ("VGC", "uve ge ce"), ("Deadline", "Dédlain"),
  ("Game Informer", "Guéim Infórmer"), ("Variety", "Varáieti"),
  ("Niko Bellic", "Níko Bélik"),
+ ("Roblox", "Róblox"),
 ]
