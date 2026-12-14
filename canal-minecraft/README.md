@@ -63,6 +63,8 @@ Vídeo vertical de 1080x1920 que dura menos de 60 s. El diseño respeta las zona
 | 054 | 13/12 19:00 | 4 DIFERENCIAS SECRETAS entre Java y Bedrock (la 1ª cambia tu tridente) 🔱 | 42 s |
 | 055 | 14/12 14:00 | 5 USOS SECRETOS del cubo de agua (el 1º te salva de una caída MORTAL) 🪣 | 49 s |
 | 056 | 14/12 19:00 | Tu ESCUDO tiene un PUNTO DÉBIL peligroso (y casi nadie lo sabe) 🛡️ | 42 s |
+| 057 | 15/12 14:00 | La CAPA SECRETA de cada mineral en Minecraft (el oro NO está donde crees) ⛏️ | 44 s |
+| 058 | 15/12 19:00 | Lo ÚNICO que la LAVA no puede quemar en Minecraft (y 3 secretos más) 🔥 | 41 s |
 
 - `shorts/NNN-....mp4`: el Short listo para subir.
 - `shorts/metadatos/NNN-....txt`: título (con #shorts), descripción, etiquetas y hora de publicación.
