@@ -59,3 +59,5 @@
 | 2026-12-13 | s26-banda-sonora-ya-disponible | Ya puedes ESCUCHAR la banda sonora de GTA 6 🎧 #Shorts | Dom 13/12 · 20:00 |
 | 2026-12-14 | e27-irak-prohibe-gta6 | IRAK PROHÍBE GTA 6: el primer país que lo veta (y por qué) | Lun 14/12 · 18:00 |
 | 2026-12-14 | s27-metacritic-98 | GTA 6 ya NO tiene un 99 en Metacritic 📉 #Shorts | Lun 14/12 · 21:00 |
+| 2026-12-15 | e28-online-verano-2027 | ¿Cuándo sale GTA 6 ONLINE? Un informe apunta a VERANO de 2027 | Mar 15/12 · 18:00 |
+| 2026-12-15 | s28-xbox-chat-logro | Xbox BLOQUEÓ el chat a jugadores por un LOGRO de GTA 6 😅 #Shorts | Mar 15/12 · 21:00 |
