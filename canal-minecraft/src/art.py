@@ -637,6 +637,8 @@ SPRITE_MAPS = {
     "zombie_gen": (["hhhhhhhhhh", "hhhhhhhhhh", "ssssssssss", "skkssssskk", "skwssssskw", "ssssssssss", "sssddsssss",
                     "ssdkkkdsss", "ssssssssss", "ssssssssss"],
                    dict(h=(60, 90, 50), s=(96, 140, 80), k=(20, 26, 18), w=(200, 40, 40), d=(70, 104, 60))),
+    "wither_skull": ([".kkkkkkkk.", "kwwwwwwwwk", "kwwwwwwwwk", "kwkkwwkkwk", "kwkkwwkkwk", "kwwwkkwwwk", ".kwwwwwwk.", ".kwkwkwkk.", "..kkkkkk.."],
+                     dict(k=(12, 12, 14), w=(64, 66, 70))),
     "skull": ([".kkkkkkkk.", "kwwwwwwwwk", "kwwwwwwwwk", "kwkkwwkkwk", "kwkkwwkkwk", "kwwwkkwwwk", ".kwwwwwwk.", ".kwkwkwkk.", "..kkkkkk.."],
               dict(k=(30, 30, 34), w=(230, 230, 220))),
     "xp": ([".kkkk.", "kyglyk", "kgllgk", "kgllgk", "kyggyk", ".kkkk."],

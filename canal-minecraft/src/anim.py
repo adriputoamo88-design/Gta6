@@ -117,6 +117,7 @@ SKINS = {
     "saqueador": dict(skin=(128, 134, 132), shirt=(58, 58, 66), pants=(40, 40, 48), boots=(30, 30, 34), eyes=(40, 70, 50), hair=(36, 36, 40)),
     "aldeano": dict(skin=(196, 146, 112), shirt=(118, 84, 58), pants=(118, 84, 58), boots=(84, 60, 44), eyes=(40, 130, 60), hair=(92, 62, 40)),
     "momificado": dict(skin=(176, 150, 104), shirt=(132, 112, 78), pants=(104, 88, 62), boots=(80, 66, 46), eyes=(52, 40, 24), hair=(140, 116, 80)),
+    "esqueleto_wither": dict(skin=(52, 54, 58), shirt=(40, 42, 46), pants=(34, 36, 40), boots=(24, 24, 28), eyes=(14, 14, 16), hair=(44, 46, 50)),
     "frostbite": dict(skin=(140, 182, 212), shirt=(214, 232, 248), pants=(108, 140, 172), boots=(70, 96, 130), eyes=(120, 224, 255), hair=(242, 248, 255)),
 }
 
@@ -847,10 +848,16 @@ class Torch(Scene):
 
 
 class Explode(Scene):
-    """Una caja explosiva parpadea y explota. wall: bloques cercanos; los de madera saltan, los de piedra aguantan."""
+    """Una caja explosiva parpadea y explota. wall: bloques cercanos; los de madera saltan, los de piedra aguantan.
+    no_crate=True: explota sin caja (por ejemplo, el Wither al aparecer). weak=[texturas]: cambia qué bloques saltan.
+    in_water=True: la explosión es dentro del agua: no rompe ningún bloque y salpica. water=[(x, z)]: suelo de agua."""
     def __init__(self, sc, th, dur, W, H):
-        super().__init__(sc, th, dur, W, H, kind=sc.get("ground", "grass"))
+        super().__init__(sc, th, dur, W, H, kind=sc.get("ground", "grass"), water=tuple(sc.get("water", ())))
         self.cr = tuple(sc.get("crate", (-0.5, 1, -0.5)))
+        self.no_crate = sc.get("no_crate", False); self.in_water = sc.get("in_water", False)
+        self.weak = set(sc.get("weak", ("planks", "dirt", "grass_top", "log", "sand", "glass")))
+        if self.in_water:
+            self.parts.burst(sc.get("boom_t", min(2.2, dur * 0.45)) + 0.02, self.cr, [(90, 150, 255), (150, 200, 255), (230, 245, 255)], n=40, speed=2.2, up=6, g=-12.0)
         self.te = sc.get("boom_t", min(2.2, dur * 0.45))
         self.wall = sc.get("wall", [])
         # shield=True: el minero se protege con el escudo. hero=True: el minero, sin escudo, no aguanta la
@@ -864,12 +871,13 @@ class Explode(Scene):
         self.parts.burst(self.te, self.cr, [(255, 220, 120), (255, 150, 40), (90, 90, 90), (200, 40, 40)], n=46, speed=5, up=5)
         self.parts.smoke(self.te + 0.05, self.cr, n=18)
         self.sfx += [(self.te - 1.0, "click"), (self.te - 0.5, "click"), (self.te, "break"), (self.te + 0.02, "break")]
+        if self.in_water: self.sfx.append((self.te + 0.05, "splash"))
         r = random.Random(4)
         self.fly = {i: (r.uniform(-1, 1) * 4, r.uniform(3, 6), r.uniform(-1, 1) * 4) for i in range(len(self.wall))}
 
     def objects(self, t):
         o = []; cam = self.cam
-        if t < self.te:
+        if t < self.te and not self.no_crate:
             fl = (0.5 + 0.5 * math.sin(t * (8 + 14 * t / self.te))) if t > 0.5 else 0
             sc_ = 1 + 0.12 * clamp((t - self.te + 0.6) / 0.6)
             def fn(lay):
@@ -881,7 +889,7 @@ class Explode(Scene):
             o.append((cam.depth(*self.cr), fn))
         for i, spec in enumerate(self.wall):
             x, y, z, top = spec[:4]; side = spec[4] if len(spec) > 4 else None
-            weak = top in ("planks", "dirt", "grass_top", "log", "sand", "glass")
+            weak = top in self.weak and not self.in_water
             if weak and t > self.te:
                 a = t - self.te; v = self.fly[i]
                 if a > 1.4: continue
