@@ -21,9 +21,9 @@ SHORT = dict(
     scenes=[
         dict(t="title", h="INVOCA AL WITHER", badge="GUÍA", splash="¡Peligro!", hero=("sprite", "wither_skull"),
              say="¿Sabías que puedes invocar al jefe más peligroso de Minecraft con solo siete bloques? Así se hace."),
-        dict(t="scene", anim="horde", ground="nether", bs=160, oy=0.558, mob="esqueleto_wither", mob_held="sword_stone", waves=2, per_wave=2,
-             held="sword_diamond", labels=False,
-             badge="1 · LAS 3 CABEZAS", h="SOLO UN 2,5 %", s="Esqueletos wither, en fortalezas del Nether",
+        dict(t="scene", anim="horde", ground="nether", bs=150, oy=0.6, mob="esqueleto_wither", mob_held="sword_stone", waves=2, per_wave=2,
+             held="sword_diamond", labels=False, hero_pos=(1.7, 0.5, -0.3),
+             badge="1 · LAS 3 CABEZAS", h="SOLO UN 2,5 %", s="En las fortalezas del Nether",
              say="Primero, tres cabezas de esqueleto wither. Están en las fortalezas del Nether, y solo sueltan la cabeza un dos coma cinco por ciento de las veces. Con Botín, caen más."),
         dict(t="scene", anim="build", ground="grass", bs=150, oy=0.6, dark=0.25, blocks=_T, drop=2.0, end_frac=0.35, char_pos=(-1.6, 0.5, 1.8),
              items=[dict(name="wither_skull", pos=(-1, 2.95, 0), t0=0.45), dict(name="wither_skull", pos=(1, 2.95, 0), t0=0.55), dict(name="wither_skull", pos=(0, 2.95, 0), t0=0.65)],
