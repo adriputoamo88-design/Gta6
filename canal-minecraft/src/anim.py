@@ -935,6 +935,25 @@ class Mob(Scene):
             th_ = self.tt + 0.7
             self.parts.burst(th_, (self.mpos[0], 1.3, self.mpos[2]), [(255, 60, 50), (255, 160, 140), (200, 20, 20)], n=18, speed=1.4, up=1.6, size=(5, 10), life=(0.3, 0.6), g=-4.0)
             self.sfx.append((th_, "break"))
+        # helmet=(r, g, b): el mob lleva casco. burn=True: arde al sol (llamas y humo) desde burn_t.
+        # die_t: en ese segundo muere (nube de humo) y desaparece.
+        if sc.get("helmet"):
+            sk = dict(SKINS[sc.get("mob", "zombi")], helmet=tuple(sc["helmet"]))
+            self.fig.sk = sk; self.fig.boxes = _part_boxes(sk); self.fig.dec = {b[0]: _decals(b[0], sk) for b in self.fig.boxes}
+        self.burn = sc.get("burn", False); self.burn_t = sc.get("burn_t", 0.6); self.die_t = sc.get("die_t")
+        mx, _, mz = self.mpos
+        if self.burn:
+            tt = self.burn_t; r = random.Random(5); end = self.die_t if self.die_t else dur
+            while tt < end:
+                self.parts.burst(tt, (mx + r.uniform(-0.28, 0.28), 0.6 + r.uniform(0, 1.4), mz + r.uniform(-0.28, 0.28)),
+                                 [(255, 150, 30), (255, 210, 70), (235, 80, 20)], n=2, speed=0.15, up=1.0, size=(7, 13), life=(0.3, 0.6), g=2.5)
+                if r.random() < 0.15: self.parts.smoke(tt, (mx, 1.8, mz), n=1, col=(90, 86, 84))
+                tt += 0.05
+            k = self.burn_t + 0.3
+            while k < end:
+                self.sfx.append((k, "click")); k += 0.9
+        if self.die_t:
+            self.parts.smoke(self.die_t, (mx, 0.9, mz), n=16, col=(236, 236, 240)); self.sfx.append((self.die_t, "pop"))
 
     def objects(self, t):
         o = []; cam = self.cam; x, y, z = self.mpos
@@ -957,6 +976,8 @@ class Mob(Scene):
             self.fig.boxes = _part_boxes(self.fig.sk); self.fig.dec = {b[0]: _decals(b[0], self.fig.sk) for b in self.fig.boxes}
             if t >= tc + 1.6: pose = dict(arm_l=0.6, arm_r=0.6, head=0.1 * math.sin(t * 2))
         if self.sc.get("hit") and self.tt + 0.7 <= t < self.tt + 1.1: aura = (255, 40, 40)
+        if self.burn and t >= self.burn_t: aura = (255, 120 + int(40 * math.sin(t * 12)), 30)
+        if self.die_t and t >= self.die_t: return o
         self.fig.aura = aura
         o.append((cam.depth(x, y, z) + 0.5, lambda lay, pose=pose, p=(x, y, z): self.fig.draw(lay, cam, p, self.sc.get("mob_yaw", 45), pose,
                                                                                          flash=max(0, 1 - (t - self.tt) / 0.3) if self.action == "storm" and t > self.tt else 0)))

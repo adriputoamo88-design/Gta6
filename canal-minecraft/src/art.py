@@ -372,6 +372,14 @@ def tex(name):
         a[6:10, 6:10] = (255, 255, 255)
     elif name == "wool_red":
         a = _specks(_noise(rng, (170, 40, 44), 8), rng, [(140, 28, 34), (196, 60, 62), (150, 34, 38)], 40)
+    elif name == "ench_top":  # mesa de encantamientos: tela roja, esquinas de diamante y borde de obsidiana
+        a = _specks(_noise(rng, (150, 30, 40), 8), rng, [(120, 20, 30), (180, 50, 60)], 30)
+        a[0, :] = a[:, 0] = a[15, :] = a[:, 15] = (24, 18, 36); a[1, :] = a[:, 1] = a[14, :] = a[:, 14] = (40, 30, 60)
+        for (y0, x0) in ((1, 1), (1, 12), (12, 1), (12, 12)): a[y0:y0 + 3, x0:x0 + 3] = (90, 230, 214)
+    elif name == "ench_side":
+        a = _specks(_noise(rng, (22, 16, 34), 6), rng, [(52, 34, 80), (12, 8, 18), (70, 50, 110)], 24, (1, 3))
+        a[:4, :] = _specks(_noise(rng, (150, 30, 40), 8), rng, [(120, 20, 30), (180, 50, 60)], 10)[:4, :]
+        a[4, :] = (90, 230, 214)
     elif name == "beacon":
         a = np.zeros((16, 16, 3), np.int64) + np.array((180, 236, 240))
         a[0, :] = (240, 255, 255); a[:, 0] = (240, 255, 255); a[15, :] = (120, 190, 200); a[:, 15] = (120, 190, 200)
@@ -637,6 +645,9 @@ SPRITE_MAPS = {
     "zombie_gen": (["hhhhhhhhhh", "hhhhhhhhhh", "ssssssssss", "skkssssskk", "skwssssskw", "ssssssssss", "sssddsssss",
                     "ssdkkkdsss", "ssssssssss", "ssssssssss"],
                    dict(h=(60, 90, 50), s=(96, 140, 80), k=(20, 26, 18), w=(200, 40, 40), d=(70, 104, 60))),
+    "lapis": (["....kkkk....", "...kwllmk...", "..kwllmmdk..", ".kwlllmmmdk.", ".klllmmmmdk.", ".kllmmmmmdk.", ".klmmmmmmdk.",
+               "..klmmmmdk..", "...klmmdk...", "....kkkk...."],
+              dict(k=(10, 20, 70), w=(200, 220, 255), l=(90, 130, 240), m=(40, 80, 200), d=(20, 44, 130))),
     "wither_skull": ([".kkkkkkkk.", "kwwwwwwwwk", "kwwwwwwwwk", "kwkkwwkkwk", "kwkkwwkkwk", "kwwwkkwwwk", ".kwwwwwwk.", ".kwkwkwkk.", "..kkkkkk.."],
                      dict(k=(12, 12, 14), w=(64, 66, 70))),
     "skull": ([".kkkkkkkk.", "kwwwwwwwwk", "kwwwwwwwwk", "kwkkwwkkwk", "kwkkwwkkwk", "kwwwkkwwwk", ".kwwwwwwk.", ".kwkwkwkk.", "..kkkkkk.."],
