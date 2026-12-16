@@ -366,6 +366,7 @@ class Scene:
         self.sc, self.th, self.dur = sc, th, dur
         oy = sc.get("oy", oy)  # altura de la isla en pantalla (más alto = más abajo), para no pisar los textos
         bs = sc.get("bs", bs)
+        nx, nz = sc.get("nx", nx), sc.get("nz", nz)  # tamaño de la isla (2 = 5x5; 1 = 3x3, para ver el mob más grande)
         dark = sc.get("dark", dark if dark else (0.28 if th.get("music") == "noche" else 0.0))
         self.W, self.H = W, H
         self.cam = Cam(bs, W / 2, H * oy)

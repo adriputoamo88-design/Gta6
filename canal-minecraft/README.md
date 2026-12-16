@@ -67,6 +67,8 @@ Vídeo vertical de 1080x1920 que dura menos de 60 s. El diseño respeta las zona
 | 058 | 15/12 19:00 | Lo ÚNICO que la LAVA no puede quemar en Minecraft (y 3 secretos más) 🔥 | 41 s |
 | 059 | 16/12 14:00 | Así se INVOCA al jefe más PELIGROSO de Minecraft (con solo 7 bloques) 💀 | 43 s |
 | 060 | 16/12 19:00 | El SITIO SECRETO donde la dinamita NO rompe NADA en Minecraft 🧨 | 32 s |
+| 061 | 17/12 14:00 | Tu mesa de ENCANTAMIENTOS está a MEDIO GAS (el truco del nivel 30) 📚 | 40 s |
+| 062 | 17/12 19:00 | Hay ZOMBIS que el sol NO puede matar en Minecraft (4 secretos) ☀️ | 34 s |
 
 - `shorts/NNN-....mp4`: el Short listo para subir.
 - `shorts/metadatos/NNN-....txt`: título (con #shorts), descripción, etiquetas y hora de publicación.
