@@ -345,4 +345,5 @@ PRON = [
  ("Game Informer", "Guéim Infórmer"), ("Variety", "Varáieti"),
  ("Niko Bellic", "Níko Bélik"),
  ("Roblox", "Róblox"),
+ ("Vice City Dreamin'", "Váis Síti Drímin"), ("CircoLoco Records Radio", "Círcolóco Récords Rádio"), ("Larry Latenight", "Lári Léitnait"), ("Addicted", "Adícted"), ("Alinea", "Alínea"),
 ]

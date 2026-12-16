@@ -61,3 +61,5 @@
 | 2026-12-14 | s27-metacritic-98 | GTA 6 ya NO tiene un 99 en Metacritic 📉 #Shorts | Lun 14/12 · 21:00 |
 | 2026-12-15 | e28-online-verano-2027 | ¿Cuándo sale GTA 6 ONLINE? Un informe apunta a VERANO de 2027 | Mar 15/12 · 18:00 |
 | 2026-12-15 | s28-xbox-chat-logro | Xbox BLOQUEÓ el chat a jugadores por un LOGRO de GTA 6 😅 #Shorts | Mar 15/12 · 21:00 |
+| 2026-12-16 | e29-marzo-2027-es-un-disco | Lo de GTA 6 en MARZO de 2027 NO es el PC: es esto | Mié 16/12 · 18:00 |
+| 2026-12-16 | s29-60-millones | ¿GTA 6 ya ha vendido 60 MILLONES? 💰 #Shorts | Mié 16/12 · 21:00 |
